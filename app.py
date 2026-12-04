@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent
 load_dotenv(ROOT / ".env")
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 log = logging.getLogger("faktops")
-RECIPIENT = "Pavel@faktops.ru"
+RECIPIENT = "Pavel@FaktOps.ru"
 MAX_BYTES = 16000
 attempts = defaultdict(deque)
 global_attempts = deque()
@@ -55,8 +55,8 @@ def validated(data):
         raise ValueError("Проверьте форму и согласие на обратную связь.")
     values = {}
     for key, limit, required in [
-        ("company", 120, True), ("contact", 160, True),
-        ("scenario", 180, True), ("systems", 200, False), ("note", 600, False),
+        ("company", 120, False), ("contact", 160, True),
+        ("scenario", 180, False), ("systems", 200, False), ("note", 600, False),
     ]:
         value = data.get(key, "")
         if not isinstance(value, str):
@@ -68,9 +68,11 @@ def validated(data):
             raise ValueError("Проверьте длину и содержание полей.")
         values[key] = value
     contact = values["contact"]
-    if not (re.fullmatch(r"@[A-Za-z0-9_]{5,32}", contact) or
-            re.fullmatch(r"[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+", contact)):
-        raise ValueError("Укажите рабочий email или Telegram в формате @username.")
+    is_email = bool(re.fullmatch(r"[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+", contact))
+    is_telegram = bool(re.fullmatch(r"@[A-Za-z0-9_]{5,32}", contact))
+    is_phone = bool(re.fullmatch(r"\+?[0-9() .-]+", contact)) and 7 <= len(re.sub(r"[^0-9]", "", contact)) <= 15
+    if not (is_email or is_telegram or is_phone):
+        raise ValueError("Укажите рабочий email, Telegram в формате @username или телефон.")
     return values
 
 
@@ -87,13 +89,13 @@ def send_lead(values):
     msg["From"] = sender
     msg["To"] = RECIPIENT
     msg["Subject"] = "FaktOps — новая заявка на пилот"
-    if not values["contact"].startswith("@"):
+    if re.fullmatch(r"[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+", values["contact"]):
         msg["Reply-To"] = values["contact"]
     msg.set_content("\n".join([
         "Новая заявка с сайта FaktOps", "",
-        "Компания: " + values["company"],
+        "Компания: " + (values["company"] or "Не указана"),
         "Контакт: " + values["contact"],
-        "Сценарий: " + values["scenario"],
+        "Сценарий: " + (values["scenario"] or "Не указан"),
         "Системы: " + (values["systems"] or "Не указаны"),
         "Описание: " + (values["note"] or "Не указано"),
         "", "Согласие на обратную связь: да",
