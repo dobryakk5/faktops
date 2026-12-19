@@ -1,0 +1,51 @@
+{
+  "voiceover": "voice.mp3",
+  "subtitles": "subs.ass",
+  "freesound": {
+    "sfx_newspaper.mp3": {"id": 360646, "max_duration": 4},
+    "sfx_stamp.mp3": {"id": 470710, "max_duration": 2}
+  },
+  "fonts": {"serif": "fonts/PTSerif-Bold.ttf", "mono": "fonts/JetBrainsMono-Bold.ttf"},
+  "scenes": [
+    {
+      "file": "frame1.png", "frames": 90, "motion": "none",
+      "headline": "ИСЧЕЗНУВШИЕ КЛИЕНТЫ", "headline_height": 152,
+      "sfx": [{"file": "sfx_newspaper.mp3", "volume": 0.30}]
+    },
+    {
+      "file": "frame2.png", "frames": 180, "motion": "none",
+      "sfx": [{"file": "sfx_phone.wav", "volume": 0.35}]
+    },
+    {
+      "file": "frame3.png", "frames": 120, "motion": "none",
+      "note": {"text": "Перезвонить", "bounds": [335, 875, 745, 985]},
+      "sfx": [{"file": "sfx_clock.wav", "volume": 0.25}]
+    },
+    {
+      "file": "frame4.png", "frames": 180, "motion": "none",
+      "sfx": [{"file": "sfx_page_turn.wav", "volume": 0.45}],
+      "stamp": {
+        "text": "ДАННЫЕ СОПОСТАВЛЕНЫ", "frame": 75, "angle": -4,
+        "sfx": {"file": "sfx_stamp_soft.wav", "volume": 0.55}
+      }
+    },
+    {
+      "file": "frame5.png", "frames": 180, "motion": "none",
+      "headline": "ОБЕЩАННЫХ ЗВОНКОВ НЕ БЫЛО", "headline_height": 86,
+      "steam_origin": [252, 1296],
+      "sfx": [{"file": "sfx_newspaper.mp3", "volume": 0.30}],
+      "stamp": {
+        "text": "ВЫЯВЛЕНО АВТОМАТИЧЕСКИ", "frame": 36, "angle": -5, "width": 480, "x": 478, "y": 1350,
+        "sfx": {"file": "sfx_stamp.mp3", "volume": 0.90}
+      }
+    },
+    {
+      "file": "frame6.png", "frames": 120, "motion": "none",
+      "end_card": {
+        "brand": "FaktOps", "tagline": "Бизнес без слепых зон", "url": "faktops.ru",
+        "stamp": "ВЫЯВЛЕНО АВТОМАТИЧЕСКИ"
+      },
+      "sfx": [{"file": "sfx_typewriter.wav", "volume": 0.5}]
+    }
+  ]
+}
