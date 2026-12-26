@@ -1,0 +1,64 @@
+id: customer_service.repeat_contacts
+name: Повторные обращения и жалобы
+domain: customer_service
+problem: Повторные звонки по одной проблеме учитываются как отдельные события.
+approach: Группировка по клиенту, теме и периоду с проверкой события решения.
+deliverables:
+- Перечень повторных проблем, частые причины и примеры обращений
+expected_benefits:
+- Выявление системных проблем обслуживания
+goals:
+- service
+- quality
+industries:
+- services
+- rental
+- branch_network
+buyers:
+- service_head
+- operations_head
+data_requirements:
+- source: telephony
+  requirement: Журнал обращений
+- source: transcripts
+  requirement: Расшифровки с источником
+- source: crm
+  requirement: Привязка клиента и обращения
+capabilities:
+- data_connectors
+- asr
+- structured_extraction
+- classification
+- entity_resolution
+- analytics
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: repeat_share
+    measurement: Повторные по теме обращения / проверяемые обращения
+  - id: rule_agreement
+    measurement: Совпадение группировки с ручной разметкой
+limitations:
+- Одинаковая тема не всегда означает одну проблему; нужны согласованные окна и правила связи.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: high
+delivery_scope: priority_pilot
+publication_status: existing
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence:
+- kind: website_offer
+  reference: use-cases.html#repeat
+  note: Подтверждает наличие предложения на сайте; не подтверждает техническую готовность или эффект.
+pilot_formats:
+- contact_audit
+related_solutions: []
+legacy_anchor: repeat

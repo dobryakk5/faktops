@@ -1,0 +1,57 @@
+id: sales.prospect_research
+name: Поиск и квалификация потенциальных клиентов
+domain: sales
+problem: Менеджеры тратят время на компании без подходящего профиля.
+approach: Собрать разрешённые публичные сведения о компании, сопоставить с ICP и зафиксировать основания.
+deliverables:
+- Список компаний с подтверждёнными признаками соответствия и пробелами данных
+expected_benefits:
+- Сокращение ручного исследования организаций
+goals:
+- revenue
+- time
+industries:
+- cross_industry
+- wholesale
+- professional_services
+buyers:
+- commercial_director
+- sales_head
+data_requirements:
+- source: company_sources
+  requirement: Публичные сайты и разрешённые источники о компаниях
+- source: crm
+  requirement: Исключения, существующие клиенты и критерии ICP
+capabilities:
+- data_connectors
+- structured_extraction
+- classification
+- business_rules
+- analytics
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: precision
+    measurement: Подходящие по согласованному ICP компании / предложенные компании
+  - id: time_per_item
+    measurement: Среднее время исследования одной компании
+limitations:
+- Не собирать лишние персональные сведения; доступность и свежесть источников проверяются; не обещается
+  конверсия.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: medium
+delivery_scope: discovery
+publication_status: draft
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence: []
+pilot_formats: []
+related_solutions: []

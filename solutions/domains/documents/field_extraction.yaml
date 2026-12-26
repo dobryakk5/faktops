@@ -1,0 +1,55 @@
+id: documents.field_extraction
+name: Извлечение данных из документов
+domain: documents
+problem: Сотрудники вручную переносят реквизиты и поля из документов в системы.
+approach: OCR/разбор электронных файлов; извлечение и валидация полей по заданной схеме.
+deliverables:
+- Структурированные данные с указанием страницы/фрагмента и ошибок
+expected_benefits:
+- Сокращение ручного ввода
+goals:
+- time
+- quality
+industries:
+- cross_industry
+- wholesale
+- manufacturing
+buyers:
+- operations_head
+- accountant
+- it_head
+data_requirements:
+- source: documents
+  requirement: Согласованные типы PDF, сканы и электронные исходники
+- source: erp
+  requirement: Схема обязательных полей и справочники
+capabilities:
+- document_parsing
+- structured_extraction
+- business_rules
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: field_accuracy
+    measurement: Верные извлечённые поля / размеченные обязательные поля
+  - id: time_per_item
+    measurement: Время проверки и переноса полей
+limitations:
+- Не дополняет отсутствующие реквизиты догадками; плохо читаемые документы эскалируются.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: high
+delivery_scope: discovery
+publication_status: draft
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence: []
+pilot_formats: []
+related_solutions: []

@@ -1,0 +1,59 @@
+id: procurement.sku_matching
+name: Сопоставление товарных номенклатур
+domain: procurement
+problem: Разные поставщики используют несогласованные названия, артикулы и единицы.
+approach: Нормализация атрибутов, ранжирование кандидатов, проверка точных идентификаторов и параметров.
+deliverables:
+- Таблица соответствий с оценкой и основаниями; очередь спорных совпадений
+expected_benefits:
+- Снижение ручного сопоставления и дублей
+goals:
+- quality
+- time
+industries:
+- wholesale
+- manufacturing
+- retail
+buyers:
+- procurement_head
+- assortment_head
+- it_head
+data_requirements:
+- source: product_catalog
+  requirement: Эталонный справочник SKU и атрибуты
+- source: supplier_offers
+  requirement: Внешние прайсы и артикулы
+capabilities:
+- data_connectors
+- structured_extraction
+- semantic_matching
+- entity_resolution
+- business_rules
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: precision
+    measurement: Корректные соответствия / предложенные на размеченной выборке
+  - id: recall
+    measurement: Найденные верные соответствия / все известные
+  - id: false_match_share
+    measurement: Доля ложных автоматических соответствий
+limitations:
+- Не объединять автоматически неоднозначные позиции; важны фасовка, размер и технические признаки.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: medium
+delivery_scope: discovery
+publication_status: draft
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence: []
+pilot_formats: []
+related_solutions: []

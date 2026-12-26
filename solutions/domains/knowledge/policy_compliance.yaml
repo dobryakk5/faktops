@@ -1,0 +1,61 @@
+id: knowledge.policy_compliance
+name: Контроль соблюдения регламентов
+domain: knowledge
+problem: Неочевидно, какие пункты регламентов фактически соблюдаются.
+approach: Формализовать проверяемые требования, извлечь свидетельства из событий и сопоставить по правилам.
+deliverables:
+- Реестр отклонений с пунктами регламента и источниками действий
+expected_benefits:
+- Снижение ошибок исполнения правил
+goals:
+- risk
+- quality
+industries:
+- cross_industry
+- branch_network
+- services
+buyers:
+- operations_head
+- knowledge_owner
+- service_head
+data_requirements:
+- source: policies
+  requirement: Версии регламентов и экспертные трактовки
+- source: service_logs
+  requirement: Проверяемые события процесса
+- source: crm
+  requirement: Согласованные статусы и задачи
+capabilities:
+- document_parsing
+- structured_extraction
+- retrieval
+- data_connectors
+- entity_resolution
+- business_rules
+- reconciliation
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: rule_agreement
+    measurement: Совпадение с экспертным аудитом пунктов
+  - id: coverage
+    measurement: Доля проверяемых требований
+limitations:
+- Не все требования наблюдаемы; не считать отсутствие данных нарушением.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: medium
+delivery_scope: discovery
+publication_status: draft
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence: []
+pilot_formats: []
+related_solutions: []

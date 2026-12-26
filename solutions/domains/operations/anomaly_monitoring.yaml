@@ -1,0 +1,58 @@
+id: operations.anomaly_monitoring
+name: Выявление аномалий в процессах
+domain: operations
+problem: Отклонения от нормального хода операций выявляются поздно.
+approach: Сравнить метрики по устойчивой базе, учесть сезонность и сформировать проверяемые сигналы.
+deliverables:
+- Очередь аномалий с периодом, базой сравнения и примерами
+expected_benefits:
+- Раннее обнаружение потенциальных проблем
+goals:
+- risk
+- quality
+industries:
+- cross_industry
+- branch_network
+- retail
+buyers:
+- operations_head
+- it_head
+- finance_head
+data_requirements:
+- source: erp
+  requirement: История сопоставимых операций
+- source: crm
+  requirement: Статусы и объёмы
+- source: api_logs
+  requirement: Временные метки и события при наличии
+capabilities:
+- data_connectors
+- analytics
+- anomaly_detection
+- monitoring
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: precision
+    measurement: Подтверждённые экспертами значимые сигналы / отмеченные
+  - id: discrepancy_time
+    measurement: Время обнаружения на ретроспективной выборке
+limitations:
+- Сезонность, изменение состава данных и редкие события требуют отдельной настройки.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: medium
+delivery_scope: discovery
+publication_status: draft
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence: []
+pilot_formats: []
+related_solutions: []

@@ -1,0 +1,64 @@
+id: operations.payment_reconciliation
+name: Расхождения в оплатах и счетах
+domain: operations
+problem: В платёжной системе оплата есть, в учётной системе счёт неоплачен.
+approach: Сопоставление счетов, сумм, дат, статусов и допустимых лагов обмена.
+deliverables:
+- Реестр несверенных платежей и суммы отклонений
+expected_benefits:
+- Выявление ошибок учёта и обмена
+goals:
+- risk
+- cost
+industries:
+- rental
+- retail
+- services
+- wholesale
+buyers:
+- finance_head
+- accountant
+- it_head
+data_requirements:
+- source: erp
+  requirement: Счета, зачисления, идентификаторы
+- source: payments
+  requirement: Операции, суммы, возвраты
+- source: crm
+  requirement: 'При наличии: статусы счетов'
+capabilities:
+- data_connectors
+- entity_resolution
+- reconciliation
+- analytics
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: unmatched_amount
+    measurement: Сумма подтверждённых несверенных операций без двойного учёта
+  - id: exception_count
+    measurement: Число расхождений после допустимого лага
+limitations:
+- Действия по учёту и исправлению согласуются с бухгалтерией; ИИ не меняет проводки.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: high
+delivery_scope: custom_pilot
+publication_status: existing
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence:
+- kind: website_offer
+  reference: use-cases.html#payments
+  note: Подтверждает наличие предложения на сайте; не подтверждает техническую готовность или эффект.
+pilot_formats:
+- sales_funnel
+related_solutions: []
+legacy_anchor: payments

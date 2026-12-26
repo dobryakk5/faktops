@@ -1,0 +1,55 @@
+id: knowledge.document_conflicts
+name: Поиск противоречий в документации
+domain: knowledge
+problem: Регламенты и инструкции расходятся между версиями или подразделениями.
+approach: Извлечь сопоставимые утверждения, найти потенциальные противоречия и предъявить обе ссылки эксперту.
+deliverables:
+- Реестр конфликтующих формулировок с версиями и контекстом
+expected_benefits:
+- Актуализация и согласованность базы знаний
+goals:
+- knowledge
+- quality
+industries:
+- cross_industry
+- branch_network
+buyers:
+- knowledge_owner
+- legal_head
+data_requirements:
+- source: policies
+  requirement: Регламенты, версии и область действия
+- source: knowledge_base
+  requirement: Инструкции и опубликованные правила
+capabilities:
+- document_parsing
+- structured_extraction
+- retrieval
+- semantic_matching
+- business_rules
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: precision
+    measurement: Подтверждённые экспертом конфликты / отмеченные
+  - id: recall
+    measurement: Найденные заранее размеченные конфликты / все размеченные
+limitations:
+- Разные области действия не обязательно противоречат друг другу; историю версий проверяет владелец.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: medium
+delivery_scope: discovery
+publication_status: draft
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence: []
+pilot_formats: []
+related_solutions: []

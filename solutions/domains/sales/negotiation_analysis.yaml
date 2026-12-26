@@ -1,0 +1,60 @@
+id: sales.negotiation_analysis
+name: Анализ переговоров и причин отказов
+domain: sales
+problem: Причины отказов и узкие места в переговорах теряются в записях.
+approach: Извлечение намерения, возражений и причины обращения с доказательными фрагментами; проверка
+  результата по CRM.
+deliverables:
+- Карта причин отказов и возражений с цитатами и привязкой к сделкам
+expected_benefits:
+- Понимание причин потерь сделок
+goals:
+- revenue
+- quality
+industries:
+- services
+- rental
+- wholesale
+- branch_network
+buyers:
+- sales_head
+- commercial_director
+data_requirements:
+- source: transcripts
+  requirement: Разговоры с ролями и таймкодами
+- source: crm
+  requirement: Результаты сделок и согласованные причины отказа
+capabilities:
+- asr
+- structured_extraction
+- classification
+- data_connectors
+- entity_resolution
+- analytics
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: rule_agreement
+    measurement: Совпадение классов причин с независимой разметкой
+  - id: coverage
+    measurement: Доля разговоров с достаточным контекстом
+limitations:
+- Причина отказа не выводится из предположений; неизвестная причина выделяется отдельно.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: high
+delivery_scope: discovery
+publication_status: draft
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence: []
+pilot_formats:
+- contact_audit
+related_solutions: []

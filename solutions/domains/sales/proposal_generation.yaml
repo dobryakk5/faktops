@@ -1,0 +1,63 @@
+id: sales.proposal_generation
+name: Подготовка коммерческих предложений
+domain: sales
+problem: Менеджер вручную собирает предложение из заявки, каталога и шаблона.
+approach: Извлечь требования, подобрать подтверждённые позиции, рассчитать цены по утверждённым правилам
+  и собрать черновик.
+deliverables:
+- Черновик КП с источниками характеристик, цен и неопределёнными позициями
+expected_benefits:
+- Сокращение времени подготовки КП
+goals:
+- time
+- revenue
+industries:
+- wholesale
+- manufacturing
+- services
+buyers:
+- sales_head
+- commercial_director
+data_requirements:
+- source: technical_specs
+  requirement: Требования из запроса клиента
+- source: product_catalog
+  requirement: Проверенный ассортимент и характеристики
+- source: price_lists
+  requirement: Актуальные цены и скидочные правила
+- source: templates
+  requirement: Разрешённый шаблон КП
+capabilities:
+- document_parsing
+- structured_extraction
+- semantic_matching
+- business_rules
+- document_generation
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: human_acceptance
+    measurement: Доля черновиков, принятых менеджером без существенного изменения
+  - id: time_per_item
+    measurement: Время подготовки готового к проверке КП
+limitations:
+- Цены и расчёты проверяются детерминированно; отправка только после одобрения.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: medium
+delivery_scope: discovery
+publication_status: draft
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence: []
+pilot_formats: []
+related_solutions:
+- sales.offer_delivery
+- documents.technical_specs

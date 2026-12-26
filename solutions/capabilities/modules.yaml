@@ -1,0 +1,133 @@
+capabilities:
+  data_connectors:
+    name: Интеграции и загрузка данных
+    kind: integration
+    requires: []
+    output: Нормализованные записи с происхождением и временем
+    limitations: Нужны разрешённые выгрузки или API; доступ по минимальным правам.
+    implementation_status: unverified
+  asr:
+    name: Распознавание речи и разделение ролей
+    kind: ml
+    requires: []
+    output: Транскрипт с таймкодами и ролями при достаточных данных
+    limitations: Качество зависит от каналов, шума и языка; роли проверяются.
+    implementation_status: unverified
+  document_parsing:
+    name: Разбор документов и OCR
+    kind: ml
+    requires: []
+    output: Текст, таблицы и ссылки на страницы
+    limitations: Сложные сканы и таблицы требуют проверки полноты.
+    implementation_status: unverified
+  structured_extraction:
+    name: Извлечение структурированных фактов
+    kind: llm
+    requires: []
+    output: Валидированные поля и ссылки на исходные фрагменты
+    limitations: Неизвестные значения остаются неизвестными; проверка на размеченных данных.
+    implementation_status: unverified
+  classification:
+    name: Классификация и тематическая группировка
+    kind: ml
+    requires:
+    - structured_extraction
+    output: Классы и группы с примерами
+    limitations: Таксономия согласуется; редкие классы оцениваются отдельно.
+    implementation_status: unverified
+  entity_resolution:
+    name: Сопоставление сущностей и записей
+    kind: rules_ml
+    requires:
+    - data_connectors
+    output: Связанные записи и основания соответствия
+    limitations: Сомнительные соответствия идут на ручную проверку.
+    implementation_status: unverified
+  retrieval:
+    name: Поиск и RAG по источникам
+    kind: llm
+    requires:
+    - document_parsing
+    output: Релевантные фрагменты и ссылки
+    limitations: Права доступа, версии документов, цитирование и отказ при отсутствии данных.
+    implementation_status: unverified
+  business_rules:
+    name: Проверка формализованных правил
+    kind: rules
+    requires: []
+    output: Результат проверки с правилом и основанием
+    limitations: Правила и исключения утверждаются заказчиком.
+    implementation_status: unverified
+  reconciliation:
+    name: Межсистемная сверка
+    kind: rules
+    requires:
+    - entity_resolution
+    - business_rules
+    output: Подтверждённые расхождения или недостаток данных
+    limitations: Учитывает полноту, допустимые лаги и периоды.
+    implementation_status: unverified
+  semantic_matching:
+    name: Семантическое сопоставление требований и каталога
+    kind: ml
+    requires:
+    - structured_extraction
+    output: Ранжированные соответствия с объяснением
+    limitations: Числовые параметры и жёсткие ограничения проверяются отдельно.
+    implementation_status: unverified
+  document_generation:
+    name: Подготовка черновиков документов
+    kind: llm
+    requires:
+    - structured_extraction
+    output: Черновик по шаблону и источникам
+    limitations: Без автоматического утверждения, расчёта невалидированных сумм или отправки.
+    implementation_status: unverified
+  monitoring:
+    name: Регулярный мониторинг и уведомления
+    kind: integration
+    requires:
+    - data_connectors
+    - business_rules
+    output: Очередь событий с ответственным и статусом
+    limitations: Автоматическое изменение рабочих систем требует отдельного согласования.
+    implementation_status: unverified
+  analytics:
+    name: Расчёт показателей и отчётность
+    kind: analytics
+    requires:
+    - data_connectors
+    output: Показатели с знаменателями, периодами и источниками
+    limitations: Расчёты выполняются кодом/SQL; интерпретация отделена от фактов.
+    implementation_status: unverified
+  anomaly_detection:
+    name: Обнаружение аномалий
+    kind: ml
+    requires:
+    - analytics
+    output: Сигналы необычных значений с контекстом
+    limitations: Не является доказательством нарушения; нужна база сравнения.
+    implementation_status: unverified
+  forecasting:
+    name: Прогнозирование временных рядов
+    kind: ml
+    requires:
+    - analytics
+    output: Прогноз и оценка ошибки
+    limitations: Нужны достаточная история и тест на отложенном периоде.
+    implementation_status: unverified
+  optimization:
+    name: Математическая оптимизация
+    kind: optimization
+    requires:
+    - analytics
+    output: Допустимые варианты по целям и ограничениям
+    limitations: Нужны формальная целевая функция, ограничения и экспертная проверка.
+    implementation_status: unverified
+  quality_evaluation:
+    name: Оценка качества и доказательности
+    kind: evaluation
+    requires: []
+    output: Контрольная выборка, метрики, ошибки, ссылки
+    limitations: Отдельная проверочная выборка; пороги приёмки согласуются заранее.
+    implementation_status: unverified

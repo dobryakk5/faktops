@@ -1,0 +1,58 @@
+id: knowledge.knowledge_gaps
+name: Выявление пробелов в базе знаний
+domain: knowledge
+problem: Частые вопросы остаются без актуальных или доступных ответов.
+approach: Группировка реальных вопросов, проверка полноты источников и передача пробелов владельцу знаний.
+deliverables:
+- Очередь тем без подтверждённых ответов с примерами и частотой
+expected_benefits:
+- Приоритетное пополнение базы знаний
+goals:
+- knowledge
+- service
+industries:
+- services
+- branch_network
+- cross_industry
+buyers:
+- knowledge_owner
+- service_head
+data_requirements:
+- source: knowledge_base
+  requirement: Утверждённая база и история обновления
+- source: transcripts
+  requirement: Обезличенные или разрешённые вопросы клиентов/сотрудников
+capabilities:
+- asr
+- structured_extraction
+- classification
+- document_parsing
+- retrieval
+- analytics
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: precision
+    measurement: Подтверждённые владельцем пробелы / предложенные
+  - id: coverage
+    measurement: Доля вопросов, сопоставленных с разделами
+limitations:
+- Отсутствие ответа при неполном индексе не означает пробел в исходных документах.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: medium
+delivery_scope: discovery
+publication_status: draft
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence: []
+pilot_formats: []
+related_solutions:
+- knowledge.corporate_search

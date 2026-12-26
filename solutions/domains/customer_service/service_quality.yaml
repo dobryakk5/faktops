@@ -1,0 +1,56 @@
+id: customer_service.service_quality
+name: Контроль качества обслуживания
+domain: customer_service
+problem: Ручная оценка разговоров охватывает малую часть обращений.
+approach: Проверка согласованных пунктов чек-листа с цитатами и исключениями.
+deliverables:
+- Реестр проверок и спорных пунктов с источниками
+expected_benefits:
+- Сокращение ручной проверки
+- Выявление тем для обучения
+goals:
+- quality
+- time
+industries:
+- services
+- rental
+- branch_network
+buyers:
+- service_head
+- branch_head
+data_requirements:
+- source: transcripts
+  requirement: Записи с ролями и таймкодами
+- source: policies
+  requirement: Утверждённые чек-листы и исключения
+capabilities:
+- asr
+- structured_extraction
+- business_rules
+- analytics
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: rule_agreement
+    measurement: Совпадение оценки пунктов с ручным аудитом
+  - id: coverage
+    measurement: Доля пунктов, оценимых по источникам
+limitations:
+- Не применяется как автоматическое дисциплинарное решение; требуется учёт контекста и ручная проверка.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: high
+delivery_scope: discovery
+publication_status: draft
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence: []
+pilot_formats: []
+related_solutions: []

@@ -1,0 +1,59 @@
+id: customer_service.support_assistant
+name: ИИ-ассистент поддержки
+domain: customer_service
+problem: Операторы повторно ищут одинаковые ответы на типовые вопросы.
+approach: Поиск в утверждённой базе и регламентах; подготовка черновиков ответов с источниками.
+deliverables:
+- Черновики ответов операторам и эскалация неизвестных вопросов
+expected_benefits:
+- Снижение трудозатрат операторов
+goals:
+- service
+- time
+industries:
+- services
+- rental
+- retail
+- branch_network
+buyers:
+- service_head
+- knowledge_owner
+data_requirements:
+- source: knowledge_base
+  requirement: Утверждённые ответы и актуальные версии
+- source: policies
+  requirement: Регламенты обслуживания
+- source: service_logs
+  requirement: Разрешённые тестовые обращения
+capabilities:
+- document_parsing
+- retrieval
+- document_generation
+- business_rules
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: grounded_answer_share
+    measurement: Корректные ответы с подтверждённой ссылкой / тестовые вопросы
+  - id: time_per_item
+    measurement: Время ответа сотрудника с ассистентом и без него
+limitations:
+- На пилоте черновики без автоотправки; неизвестные вопросы эскалируются.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: medium
+delivery_scope: discovery
+publication_status: draft
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence: []
+pilot_formats: []
+related_solutions:
+- knowledge.corporate_search

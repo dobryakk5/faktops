@@ -1,0 +1,66 @@
+id: operations.manual_work_audit
+name: Поиск ручных операций для автоматизации
+domain: operations
+problem: Сотрудники многократно выполняют однотипные действия и объяснения.
+approach: Классификация операций и обращений, расчёт частоты, верификация с сотрудниками и замеры времени.
+deliverables:
+- Приоритетный список сценариев автоматизации с основаниями для расчёта экономии
+expected_benefits:
+- Выбор задач с измеримой трудоёмкостью
+goals:
+- time
+- cost
+industries:
+- cross_industry
+- services
+- branch_network
+buyers:
+- operations_head
+- executive
+- it_head
+data_requirements:
+- source: transcripts
+  requirement: Обращения и примеры операций
+- source: crm
+  requirement: События рабочего процесса
+- source: policies
+  requirement: Регламенты
+- source: time_study
+  requirement: Замеры времени или наблюдение
+capabilities:
+- asr
+- structured_extraction
+- classification
+- data_connectors
+- analytics
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: manual_effort
+    measurement: Частота × измеренное время операции; допущения указаны явно
+  - id: coverage
+    measurement: Доля подтверждённых типовых операций
+limitations:
+- Потенциал экономии не равен реализованному эффекту; учитываются расходы внедрения.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: high
+delivery_scope: priority_pilot
+publication_status: existing
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence:
+- kind: website_offer
+  reference: use-cases.html#routine
+  note: Подтверждает наличие предложения на сайте; не подтверждает техническую готовность или эффект.
+pilot_formats:
+- contact_audit
+related_solutions: []
+legacy_anchor: routine

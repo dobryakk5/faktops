@@ -1,0 +1,34 @@
+# Шаблон вне каталога. Скопируйте, замените ID, подробности и ссылки; добавьте путь в catalog.yaml.
+id: sales.example
+name: Название решения понятным бизнес-языком
+domain: sales
+problem: Описать конкретную повторяющуюся проблему бизнеса.
+approach: Описать входные данные, проверку и ожидаемый результат.
+deliverables:
+  - Описать конкретный артефакт для ответственного сотрудника.
+expected_benefits:
+  - Описать ожидаемую пользу без обещания неподтверждённого эффекта.
+goals: [revenue]
+industries: [cross_industry]
+buyers: [sales_head]
+data_requirements:
+  - source: crm
+    requirement: Указать обязательные поля, события, связи и необходимый период.
+capabilities: [data_connectors, quality_evaluation]
+pilot:
+  method: Согласовать контрольную выборку, источники и пороги до начала работ.
+  metrics:
+    - id: precision
+      measurement: Указать числитель, знаменатель и источник эталонной разметки.
+limitations:
+  - Перечислить исключения, риски, условия достаточности данных.
+maturity: concept
+maturity_note: Проверяемые артефакты ещё не зарегистрированы.
+priority: medium
+delivery_scope: discovery
+publication_status: draft
+deployment_options: [local, isolated_cloud, hybrid]
+deployment_note: Выбор после проверки доступов, инфраструктуры, данных и требований.
+evidence: []
+pilot_formats: []
+related_solutions: []
