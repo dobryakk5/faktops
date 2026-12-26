@@ -1,0 +1,58 @@
+id: documents.invoice_document_check
+name: Сверка счетов и накладных
+domain: documents
+process: financial_reconciliation
+problem: Позиции, суммы или реквизиты расходятся между связанными документами.
+approach: Извлечь поля, нормализовать единицы и идентификаторы; сверить по правилам.
+deliverables:
+- Список несогласованных полей и позиций со ссылками на документы
+expected_benefits:
+- Сокращение ошибок сверки
+goals:
+- quality
+- risk
+industries:
+- wholesale
+- retail
+- manufacturing
+buyers:
+- accountant
+- finance_head
+- procurement_head
+data_requirements:
+- source: documents
+  requirement: Счета, накладные и приемочные документы
+- source: erp
+  requirement: Заказы и справочник контрагентов/товаров
+capabilities:
+- document_parsing
+- structured_extraction
+- data_connectors
+- entity_resolution
+- reconciliation
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: field_accuracy
+    measurement: Точность извлечения обязательных реквизитов
+  - id: precision
+    measurement: Подтверждённые расхождения / отмеченные
+limitations:
+- Учитывать округление, единицы, НДС, частичные поставки и версии.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: medium
+delivery_scope: custom_pilot
+publication_status: approved
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence: []
+pilot_formats: []
+related_solutions: []

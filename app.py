@@ -172,7 +172,19 @@ def old_cases():
     return RedirectResponse("/use-cases.html", status_code=301)
 
 
-PUBLIC = {"pilot.html", "use-cases.html", "local-ai.html", "privacy.html", "site.js", "robots.txt", "sitemap.xml"}
+PUBLIC = {"pilot.html", "use-cases.html", "local-ai.html", "privacy.html", "site.js", "catalog.js", "solutions-site.css", "robots.txt", "sitemap.xml"}
+
+
+@app.get("/solutions/{domain}/")
+@app.get("/solutions/{domain}/{slug}/")
+def solution_page(domain: str, slug: str | None = None):
+    parts = [domain] if slug is None else [domain, slug]
+    if not all(re.fullmatch(r"[a-z][a-z0-9_]*", part) for part in parts):
+        return error(404, "Страница не найдена.")
+    path = ROOT.joinpath("public-solutions", *parts, "index.html")
+    if not path.is_file():
+        return error(404, "Страница не найдена.")
+    return FileResponse(path)
 
 
 @app.get("/{filename}")

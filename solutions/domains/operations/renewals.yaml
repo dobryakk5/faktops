@@ -1,0 +1,62 @@
+id: operations.renewals
+name: Продления договоров и начисления
+domain: operations
+process: contract_lifecycle
+problem: Договор истекает без продления или предусмотренное начисление отсутствует.
+approach: Сверить сроки, статусы и события начисления с утверждёнными правилами.
+deliverables:
+- Реестр исключений до или после контрольного срока
+expected_benefits:
+- Снижение пропусков продлений и начислений
+goals:
+- revenue
+- risk
+industries:
+- rental
+- services
+buyers:
+- operations_head
+- finance_head
+data_requirements:
+- source: erp
+  requirement: Договоры и начисления
+- source: crm
+  requirement: Статусы, действия и ответственные
+- source: contracts
+  requirement: Актуальные сроки и применимые условия
+capabilities:
+- data_connectors
+- entity_resolution
+- reconciliation
+- monitoring
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: exception_count
+    measurement: Количество подтверждённых исключений по правилу
+  - id: precision
+    measurement: Подтверждённые исключения / отмеченные
+limitations:
+- Согласуются исключения по расторжению, изменению условий и типам начислений.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: high
+delivery_scope: custom_pilot
+publication_status: existing
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence:
+- kind: website_offer
+  reference: use-cases.html#renewals
+  note: Подтверждает наличие предложения на сайте; не подтверждает техническую готовность или эффект.
+pilot_formats:
+- sales_funnel
+related_solutions: []
+legacy_anchor: renewals

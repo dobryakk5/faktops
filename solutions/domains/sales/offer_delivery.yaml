@@ -1,0 +1,68 @@
+id: sales.offer_delivery
+name: Коммерческие предложения и документы
+domain: sales
+process: commercial_offers
+problem: Сотрудник обещал отправить КП, счёт или договор, но отправка не проверяется.
+approach: Извлечение договорённости; сверка с журналом писем, ЭДО и CRM.
+deliverables:
+- Реестр просроченных и неподтверждённых отправок с исходной договорённостью
+expected_benefits:
+- Снижение потерь на этапе документооборота
+goals:
+- revenue
+- risk
+industries:
+- wholesale
+- manufacturing
+- professional_services
+- rental
+buyers:
+- sales_head
+- commercial_director
+data_requirements:
+- source: transcripts
+  requirement: Записи или расшифровки
+- source: crm
+  requirement: Сделки, сроки и события
+- source: email
+  requirement: Доступные подтверждения отправки документов
+capabilities:
+- asr
+- structured_extraction
+- data_connectors
+- entity_resolution
+- reconciliation
+- monitoring
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: confirmed_execution_share
+    measurement: Отправки, подтверждённые в срок / все проверяемые обещания отправки
+  - id: coverage
+    measurement: Доля обещаний с достаточными данными
+limitations:
+- Проверка отправки не равна подтверждению доставки или качества содержания КП.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: high
+delivery_scope: custom_pilot
+publication_status: existing
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence:
+- kind: website_offer
+  reference: use-cases.html#offers
+  note: Подтверждает наличие предложения на сайте; не подтверждает техническую готовность или эффект.
+pilot_formats:
+- obligation_control
+- sales_funnel
+related_solutions:
+- sales.proposal_generation
+legacy_anchor: offers

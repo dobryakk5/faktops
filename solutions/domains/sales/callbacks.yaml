@@ -1,0 +1,69 @@
+id: sales.callbacks
+name: Обещанные обратные звонки
+domain: sales
+process: lead_management
+problem: Менеджер обещал перезвонить, но факт и срок не проверяются.
+approach: Извлечение обещания и срока из разговора, сопоставление исходящих звонков и задач CRM.
+deliverables:
+- Реестр обещаний с состоянием исполнения, сроком и ссылкой на запись
+expected_benefits:
+- Сокращение пропущенных обратных звонков
+goals:
+- revenue
+- service
+industries:
+- rental
+- services
+- branch_network
+- wholesale
+buyers:
+- sales_head
+- commercial_director
+data_requirements:
+- source: telephony
+  requirement: Входящие/исходящие события, время, связь с сотрудником и клиентом
+- source: transcripts
+  requirement: Записи или расшифровки с таймкодами
+- source: crm
+  requirement: Задачи, сделки и охват иных каналов
+capabilities:
+- data_connectors
+- asr
+- structured_extraction
+- entity_resolution
+- reconciliation
+- monitoring
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: confirmed_execution_share
+    measurement: Подтверждённые по доступным полным источникам обещания в срок / все проверяемые обещания
+  - id: precision
+    measurement: Доля подтверждённых отклонений среди отмеченных на ручной проверке
+  - id: coverage
+    measurement: Проверяемые обязательства / извлечённые обязательства
+limitations:
+- Отсутствие записи не доказывает невыполнение, если охват каналов неполный.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: high
+delivery_scope: priority_pilot
+publication_status: existing
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence:
+- kind: website_offer
+  reference: use-cases.html#callbacks
+  note: Подтверждает наличие предложения на сайте; не подтверждает техническую готовность или эффект.
+pilot_formats:
+- obligation_control
+- contact_audit
+related_solutions: []
+legacy_anchor: callbacks

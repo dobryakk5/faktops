@@ -1,0 +1,59 @@
+id: operations.management_reporting
+name: Управленческие отчёты с объяснением отклонений
+domain: operations
+process: management_reporting
+problem: Руководитель вручную собирает сведения из разных систем.
+approach: Детерминированный расчёт KPI и формирование текстовых пояснений по подтверждённым изменениям.
+deliverables:
+- Отчёт с KPI, источниками, отклонениями и вопросами для анализа
+expected_benefits:
+- Меньше времени на сбор информации
+goals:
+- time
+- quality
+industries:
+- cross_industry
+- branch_network
+buyers:
+- executive
+- operations_head
+- finance_head
+data_requirements:
+- source: erp
+  requirement: Согласованные показатели и периоды
+- source: crm
+  requirement: Показатели продаж и сервиса
+- source: policies
+  requirement: Определения KPI и правила расчёта
+capabilities:
+- data_connectors
+- analytics
+- reconciliation
+- structured_extraction
+- document_generation
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: rule_agreement
+    measurement: Совпадение чисел с эталонным расчётом
+  - id: time_per_item
+    measurement: Время подготовки отчёта до и после
+limitations:
+- Не устанавливает причинность по корреляциям; финансовые вычисления выполняются кодом.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: medium
+delivery_scope: custom_pilot
+publication_status: approved
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence: []
+pilot_formats: []
+related_solutions: []

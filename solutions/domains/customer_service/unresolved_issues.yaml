@@ -1,0 +1,66 @@
+id: customer_service.unresolved_issues
+name: Нерешённые вопросы клиентов
+domain: customer_service
+process: service_requests
+problem: В CRM заявка закрыта, хотя клиент повторно сообщает о проблеме.
+approach: Сопоставить смысл обращения, статус CRM и доступные события устранения.
+deliverables:
+- Очередь случаев для повторной проверки с основаниями
+expected_benefits:
+- Меньше формально закрытых, но нерешённых обращений
+goals:
+- service
+- risk
+industries:
+- rental
+- services
+- branch_network
+buyers:
+- service_head
+- operations_head
+data_requirements:
+- source: transcripts
+  requirement: Тексты обращений и роли
+- source: crm
+  requirement: Статусы, задачи и идентификаторы
+- source: service_logs
+  requirement: Доступные события исполнения
+capabilities:
+- asr
+- structured_extraction
+- data_connectors
+- entity_resolution
+- reconciliation
+- monitoring
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: repeat_share
+    measurement: Повторные обращения по теме после закрытия / закрытые проверяемые обращения
+  - id: precision
+    measurement: Подтверждённые нерешённые случаи / отмеченные
+limitations:
+- Повторное обращение не доказывает вину сотрудника; учитываются новые обстоятельства.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: high
+delivery_scope: custom_pilot
+publication_status: existing
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence:
+- kind: website_offer
+  reference: use-cases.html#service-issue
+  note: Подтверждает наличие предложения на сайте; не подтверждает техническую готовность или эффект.
+pilot_formats:
+- contact_audit
+- obligation_control
+related_solutions: []
+legacy_anchor: service-issue

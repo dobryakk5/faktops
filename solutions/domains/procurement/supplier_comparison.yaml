@@ -1,0 +1,59 @@
+id: procurement.supplier_comparison
+name: Сравнение предложений поставщиков
+domain: procurement
+process: supplier_selection
+problem: Предложения разнородны, ручное сравнение цен и условий занимает время.
+approach: Извлечь позиции и условия, нормализовать единицы, сравнить стоимость по согласованным правилам.
+deliverables:
+- Сопоставимая таблица предложений и ограничений
+expected_benefits:
+- Экономия времени закупщиков
+goals:
+- time
+- cost
+industries:
+- wholesale
+- manufacturing
+- retail
+buyers:
+- procurement_head
+- finance_head
+data_requirements:
+- source: supplier_offers
+  requirement: КП поставщиков и условия
+- source: product_catalog
+  requirement: Требуемая номенклатура и единицы
+- source: delivery_constraints
+  requirement: Сроки и требования поставки
+capabilities:
+- document_parsing
+- structured_extraction
+- semantic_matching
+- business_rules
+- analytics
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: field_accuracy
+    measurement: Точность извлечения сравниваемых условий
+  - id: time_per_item
+    measurement: Время подготовки сравнения одного комплекта
+limitations:
+- Расчёты с налогами, валютами и доставкой проверяются кодом; выбор остаётся за закупщиком.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: medium
+delivery_scope: custom_pilot
+publication_status: approved
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence: []
+pilot_formats: []
+related_solutions: []

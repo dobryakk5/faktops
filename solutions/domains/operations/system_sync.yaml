@@ -1,0 +1,65 @@
+id: operations.system_sync
+name: Ошибки обмена между системами
+domain: operations
+process: system_integration
+problem: CRM, сайт и 1С расходятся; ошибку замечают после жалобы.
+approach: Сверить согласованные поля, журналы событий и допустимые интервалы синхронизации.
+deliverables:
+- Перечень несогласованных записей с источником и временем обнаружения
+expected_benefits:
+- Раннее выявление ошибок интеграции
+goals:
+- risk
+- quality
+industries:
+- cross_industry
+- rental
+- wholesale
+buyers:
+- it_head
+- operations_head
+data_requirements:
+- source: crm
+  requirement: Поля, события и идентификаторы
+- source: erp
+  requirement: Эталонные записи и время обновления
+- source: website
+  requirement: Отображаемые данные или выгрузка
+- source: api_logs
+  requirement: Время и статус обмена
+capabilities:
+- data_connectors
+- entity_resolution
+- reconciliation
+- monitoring
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: exception_count
+    measurement: Число подтверждённых расхождений
+  - id: discrepancy_time
+    measurement: Медианное время от появления до обнаружения/устранения, если наблюдается
+limitations:
+- Источник истины и допустимая задержка определяются для каждого поля.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: high
+delivery_scope: custom_pilot
+publication_status: existing
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence:
+- kind: website_offer
+  reference: use-cases.html#sync
+  note: Подтверждает наличие предложения на сайте; не подтверждает техническую готовность или эффект.
+pilot_formats:
+- sales_funnel
+related_solutions: []
+legacy_anchor: sync

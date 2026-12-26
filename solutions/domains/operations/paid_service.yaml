@@ -1,0 +1,66 @@
+id: operations.paid_service
+name: Оплаченная, но не предоставленная услуга
+domain: operations
+process: process_control
+problem: Оплата получена, а доступ или услуга не активированы.
+approach: Сверить оплату, действующий договор и фактический статус услуги по срокам.
+deliverables:
+- Реестр несогласованных статусов и источников
+expected_benefits:
+- Снижение сервисных и финансовых потерь
+goals:
+- service
+- risk
+industries:
+- rental
+- services
+- branch_network
+buyers:
+- operations_head
+- finance_head
+- it_head
+data_requirements:
+- source: erp
+  requirement: Договоры и счета
+- source: payments
+  requirement: Подтверждённые оплаты
+- source: crm
+  requirement: Связь заказа с клиентом
+- source: access_system
+  requirement: Статусы доступа или выполнения услуги
+capabilities:
+- data_connectors
+- entity_resolution
+- reconciliation
+- monitoring
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: exception_count
+    measurement: Подтверждённые оплаты без активации в срок при полном охвате
+  - id: precision
+    measurement: Подтверждённые отклонения / отмеченные
+limitations:
+- Учитываются отсрочки, возвраты, допустимые задержки и ручные исключения.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: high
+delivery_scope: custom_pilot
+publication_status: existing
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence:
+- kind: website_offer
+  reference: use-cases.html#paid-access
+  note: Подтверждает наличие предложения на сайте; не подтверждает техническую готовность или эффект.
+pilot_formats:
+- sales_funnel
+related_solutions: []
+legacy_anchor: paid-access

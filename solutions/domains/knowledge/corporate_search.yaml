@@ -1,0 +1,63 @@
+id: knowledge.corporate_search
+name: Корпоративная база знаний
+domain: knowledge
+process: knowledge_management
+problem: Сотрудники дают разнородные ответы или долго ищут документы.
+approach: Поиск ответов в утверждённых источниках (RAG или другой проверяемый поиск), указание источника
+  и отказ при отсутствии подтверждения.
+deliverables:
+- Ответы со ссылкой на документ и перечень пробелов базы знаний
+expected_benefits:
+- Сокращение времени поиска и согласование ответов
+goals:
+- knowledge
+- time
+industries:
+- cross_industry
+- branch_network
+buyers:
+- knowledge_owner
+- it_head
+- service_head
+data_requirements:
+- source: policies
+  requirement: Актуальные регламенты и версии
+- source: knowledge_base
+  requirement: FAQ и утверждённые документы
+- source: permissions
+  requirement: Роли и доступность документов
+capabilities:
+- document_parsing
+- retrieval
+- business_rules
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: grounded_answer_share
+    measurement: Корректные подтверждённые ответы / все тестовые вопросы
+  - id: coverage
+    measurement: Доля вопросов с достаточными источниками
+limitations:
+- Проверять актуальность, права доступа и отрицательные ответы; не обещать отсутствие ошибок.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: high
+delivery_scope: custom_pilot
+publication_status: existing
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence:
+- kind: website_offer
+  reference: use-cases.html#knowledge
+  note: Подтверждает наличие предложения на сайте; не подтверждает техническую готовность или эффект.
+pilot_formats: []
+related_solutions:
+- customer_service.support_assistant
+legacy_anchor: knowledge

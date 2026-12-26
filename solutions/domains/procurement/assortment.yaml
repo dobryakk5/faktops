@@ -1,0 +1,60 @@
+id: procurement.assortment
+name: Управление товарной матрицей
+domain: procurement
+process: product_catalog
+problem: Трудно определить, какие позиции целесообразно добавить, сохранить или пересмотреть.
+approach: Ретроспективный анализ спроса, оборачиваемости, маржи, доступности и ограничений; рекомендации
+  для эксперта.
+deliverables:
+- Список кандидатов на изменение ассортимента с допущениями и показателями
+expected_benefits:
+- Поиск возможностей улучшить матрицу
+goals:
+- cost
+- revenue
+industries:
+- retail
+- wholesale
+buyers:
+- assortment_head
+- procurement_head
+data_requirements:
+- source: sales_history
+  requirement: История по SKU и периодам
+- source: inventory
+  requirement: Остатки, списания и отсутствие товара
+- source: costs
+  requirement: Себестоимость и маржа
+- source: product_catalog
+  requirement: Категории и ограничения ассортимента
+capabilities:
+- data_connectors
+- analytics
+- forecasting
+- optimization
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: margin_delta
+    measurement: Ретроспективный эффект на сопоставимом периоде с явно заданными допущениями
+  - id: human_acceptance
+    measurement: Доля обоснованных экспертами рекомендаций
+limitations:
+- Требует предметного эксперта, причинной проверки; ретроспективная модель не гарантирует рост маржи.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: low
+delivery_scope: discovery
+publication_status: approved
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence: []
+pilot_formats: []
+related_solutions: []

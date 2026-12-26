@@ -1,0 +1,57 @@
+id: documents.template_drafting
+name: Подготовка типовых документов
+domain: documents
+process: document_processing
+problem: Типовые документы оформляются вручную из повторяющихся данных.
+approach: Собрать проверенные поля, выбрать утверждённый шаблон и создать черновик.
+deliverables:
+- Черновик документа и список недостающих полей
+expected_benefits:
+- Экономия времени оформления
+goals:
+- time
+- quality
+industries:
+- cross_industry
+- professional_services
+buyers:
+- operations_head
+- legal_head
+- accountant
+data_requirements:
+- source: templates
+  requirement: Утверждённые шаблоны и правила заполнения
+- source: erp
+  requirement: Согласованные структурированные данные
+- source: documents
+  requirement: Разрешённые исходные документы при необходимости
+capabilities:
+- structured_extraction
+- document_generation
+- business_rules
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: human_acceptance
+    measurement: Доля черновиков без существенных правок
+  - id: time_per_item
+    measurement: Время оформления на сопоставимой выборке
+limitations:
+- Только черновик; подпись, утверждение и запись в системы отдельно согласуются.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: medium
+delivery_scope: custom_pilot
+publication_status: approved
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence: []
+pilot_formats: []
+related_solutions: []

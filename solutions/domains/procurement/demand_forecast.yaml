@@ -1,0 +1,60 @@
+id: procurement.demand_forecast
+name: Прогнозирование потребности
+domain: procurement
+process: supply_planning
+problem: Закупки реагируют на спрос с запозданием или создают излишки.
+approach: Построить базовый прогноз и сравнить с кандидатными методами на отложенном периоде, учитывая
+  сезонность и дефицит.
+deliverables:
+- Прогноз потребности и интервалы/оценки ошибок с явной базовой линией
+expected_benefits:
+- Проверка потенциала снижения дефицита и избытка
+goals:
+- cost
+- quality
+industries:
+- retail
+- wholesale
+- manufacturing
+buyers:
+- procurement_head
+- logistics_head
+- assortment_head
+data_requirements:
+- source: sales_history
+  requirement: Достаточная история спроса, акции и сезонные факторы
+- source: inventory
+  requirement: Остатки, периоды отсутствия товара
+- source: delivery_constraints
+  requirement: Сроки пополнения
+capabilities:
+- data_connectors
+- analytics
+- forecasting
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: forecast_error
+    measurement: MAE или WAPE на отложенном периоде; сравнение с базовым прогнозом
+  - id: service_level
+    measurement: Ретроспективная доля удовлетворённого спроса при согласованных правилах
+limitations:
+- Продажи при дефиците не отражают полный спрос; требуют проверки достаточность истории и стабильность
+  режима.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: low
+delivery_scope: discovery
+publication_status: approved
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence: []
+pilot_formats: []
+related_solutions: []

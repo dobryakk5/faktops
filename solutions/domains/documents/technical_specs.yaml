@@ -1,0 +1,59 @@
+id: documents.technical_specs
+name: Анализ технических спецификаций
+domain: documents
+process: document_processing
+problem: Характеристики и обязательные требования сложно извлечь из длинных документов.
+approach: Извлечение параметров с единицами и цитатами, сравнение с эталонами и каталогом.
+deliverables:
+- Структурированная таблица требований, несоответствий и неизвестных полей
+expected_benefits:
+- Ускорение экспертной подготовки предложений
+goals:
+- time
+- quality
+industries:
+- manufacturing
+- wholesale
+buyers:
+- tender_head
+- procurement_head
+- commercial_director
+data_requirements:
+- source: technical_specs
+  requirement: Спецификации, таблицы и приложения
+- source: product_catalog
+  requirement: Актуальные параметры номенклатуры
+capabilities:
+- document_parsing
+- structured_extraction
+- semantic_matching
+- business_rules
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: field_accuracy
+    measurement: Доля верно извлечённых параметров и единиц
+  - id: recall
+    measurement: Полнота обнаружения обязательных требований
+limitations:
+- Инженер проверяет физические параметры, стандарты и ограничения; смысловое сходство не заменяет точное
+  соответствие.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: medium
+delivery_scope: custom_pilot
+publication_status: approved
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence: []
+pilot_formats: []
+related_solutions:
+- sales.tender_analysis
+- sales.proposal_generation

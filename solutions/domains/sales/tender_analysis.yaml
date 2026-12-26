@@ -1,0 +1,64 @@
+id: sales.tender_analysis
+name: Интеллектуальный отбор тендеров
+domain: sales
+process: tenders
+problem: Значительный объём закупочной документации затрудняет отбор подходящих возможностей.
+approach: Извлечь предмет, сроки и обязательные требования; сопоставить каталог и жёсткие ограничения;
+  ранжировать для эксперта.
+deliverables:
+- Список тендеров с основаниями соответствия, ограничениями и ссылками на документацию
+expected_benefits:
+- Экономия времени тендерного отдела
+- Меньше пропущенных подходящих закупок
+goals:
+- revenue
+- time
+industries:
+- manufacturing
+- wholesale
+- professional_services
+buyers:
+- commercial_director
+- tender_head
+data_requirements:
+- source: tender_platforms
+  requirement: Документы закупок, статусы и сроки из разрешённых источников
+- source: product_catalog
+  requirement: Актуальные характеристики и возможности поставки
+- source: price_lists
+  requirement: Правила цен и ограничения
+capabilities:
+- data_connectors
+- document_parsing
+- structured_extraction
+- semantic_matching
+- business_rules
+- analytics
+- quality_evaluation
+pilot:
+  method: Ограниченная согласованная выборка на чтение; сравнение с ручной проверкой или утверждёнными
+    правилами. Порог и объём приёмки фиксируются до начала.
+  metrics:
+  - id: precision
+    measurement: Подходящие по экспертной оценке тендеры / выданные в подборе
+  - id: recall
+    measurement: Найденные релевантные тендеры / все релевантные на размеченной выборке
+  - id: time_per_item
+    measurement: Время анализа комплекта документов
+limitations:
+- Не принимает решение об участии и не подаёт заявку; полнота документов и правомочность источников проверяются.
+maturity: concept
+maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
+  не означает отсутствия наработок.
+priority: high
+delivery_scope: custom_pilot
+publication_status: approved
+deployment_options:
+- local
+- isolated_cloud
+- hybrid
+deployment_note: Вариант определяется по данным, инфраструктуре, нагрузке и требованиям заказчика; внешние
+  модели только для разрешённых данных.
+evidence: []
+pilot_formats: []
+related_solutions: []
