@@ -17,6 +17,11 @@ from tempfile import TemporaryDirectory
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+if __package__:
+    from .validate_storyboard import validate
+else:
+    from validate_storyboard import validate
+
 API_BASE = "https://bettertoken.ai/v1"
 API_KEY = os.environ.get("BETTERTOKEN_API_KEY", "")
 
@@ -177,22 +182,54 @@ def write_steam(directory, frames):
     """Draw a repeating plume over a small, transparent area above the cup."""
     directory.mkdir()
     for frame in range(frames):
-        phase = math.tau * frame / frames
-        plume = Image.new("RGBA", (112, 160))
-        draw = ImageDraw.Draw(plume)
+        seconds = frame / FPS
+        mist = Image.new("L", (112, 160))
+        draw = ImageDraw.Draw(mist)
         for strand in range(3):
-            points = []
-            for height in range(0, 147, 3):
-                spread = height / 147
-                x = 56 + (strand - 1) * (4 + 13 * spread)
-                x += (3 + 15 * spread) * math.sin(phase - height / 23 + strand)
-                points.append((x, 153 - height))
-            for index in range(1, len(points)):
-                rise = index / len(points)
-                alpha = int(62 * math.sin(math.pi * rise) * (0.8 + 0.2 * math.cos(phase + strand)))
-                draw.line(points[index - 1:index + 1], fill=(255, 242, 219, alpha),
-                          width=4 + int(4 * rise))
-        plume.filter(ImageFilter.GaussianBlur(2.4)).save(directory / f"{frame:04d}.png")
+            previous = (56, 153)
+            for height in range(1, 151):
+                rise = height / 150
+                # A curl travels from the rim upwards, spreading as it cools.
+                age = seconds - height / 82
+                x = 56 + (strand - 1) * (5 + 12 * rise)
+                x += (3 + 16 * rise) * math.sin(3.2 * age + strand * 0.8)
+                x += 8 * rise * math.sin(5.3 * age + strand)
+                point = (round(x), 153 - height)
+                opacity = math.sin(math.pi * rise) ** 0.65
+                alpha = int(opacity * (139 + 47 * math.sin(4 * age + strand)))
+                draw.line((previous, point), fill=alpha, width=5 + int(13 * rise))
+                previous = point
+        plume = Image.new("RGBA", mist.size, (255, 246, 224))
+        plume.putalpha(mist.filter(ImageFilter.GaussianBlur(3)))
+        plume.save(directory / f"{frame:04d}.png")
+
+
+def write_paper_motion(directory, frames, effect):
+    """Animate only the printed area in the 1080 × 1920 composition."""
+    directory.mkdir()
+    x, y, width, height = effect["bounds"]
+    if effect["kind"] == "clouds":
+        mask = Image.new("L", (width, height))
+        ImageDraw.Draw(mask).polygon([tuple(point) for point in effect["sky"]], fill=255)
+        mask = mask.filter(ImageFilter.GaussianBlur(1))
+    for frame in range(frames):
+        layer = Image.new("RGBA", (width, height))
+        draw = ImageDraw.Draw(layer)
+        if effect["kind"] == "clouds":
+            for offset, level, speed in [(0, 27, 24), (94, 39, 17), (185, 21, 24)]:
+                center = (offset + speed * frame / FPS) % (width + 100) - 50
+                for dx, dy, radius in [(-23, 0, 9), (-9, -5, 14), (7, -2, 12), (21, 1, 8)]:
+                    cx = center + dx
+                    draw.ellipse((cx - radius, level + dy - radius, cx + radius, level + 6),
+                                 fill=(255, 234, 194, 167))
+            layer = Image.composite(layer.filter(ImageFilter.GaussianBlur(2)), Image.new("RGBA", layer.size), mask)
+        else:
+            progress = min(1, max(0, (frame / FPS - effect["start"]) / 0.85))
+            if progress:
+                draw.arc((8, 8, width - 9, height - 9), 158, 158 + 359 * progress,
+                         fill=(133, 34, 26, 217), width=5)
+        layer.save(directory / f"{frame:04d}.png")
+    return x, y
 
 
 def scene_source(scene, assets, allow_bettertoken):
@@ -207,6 +244,19 @@ def scene_source(scene, assets, allow_bettertoken):
 
 
 def prepare_layers(index, scene, build, fonts):
+    if "paper_motion" in scene:
+        effect = scene["paper_motion"]
+        x, y, width, height = effect["bounds"]
+        if not (0 <= x < x + width <= WIDTH and 0 <= y < y + height <= HEIGHT):
+            raise ValueError("Анимация бумаги выходит за границы кадра")
+        if effect["kind"] == "clouds":
+            if len(effect["sky"]) < 3:
+                raise ValueError("Для облаков нужна маска неба")
+        elif effect["kind"] == "circle":
+            if not 0 <= effect["start"] < scene["frames"] / FPS:
+                raise ValueError("Время появления пометки за пределами сцены")
+        else:
+            raise ValueError("Неизвестный вид анимации бумаги")
     if "steam_origin" in scene:
         x, y = scene["steam_origin"]
         if not (0 <= x <= WIDTH - 112 and 0 <= y <= HEIGHT - 160):
@@ -258,6 +308,12 @@ def render_scene(index, scene, src, build, stamp_position):
         args += ["-framerate", str(FPS), "-i", str(steam_dir / "%04d.png")]
         filters.append(f"[v0][1:v]overlay={int(x)}:{int(y)}:format=auto[v1]")
         layer_count += 1
+    if "paper_motion" in scene:
+        paper_dir = build / f"paper_{index:02d}"
+        x, y = write_paper_motion(paper_dir, frames, scene["paper_motion"])
+        args += ["-framerate", str(FPS), "-i", str(paper_dir / "%04d.png")]
+        filters.append(f"[v{layer_count}][{layer_count + 1}:v]overlay={x}:{y}:format=auto[v{layer_count + 1}]")
+        layer_count += 1
     layer = build / f"editorial_{index:02d}.png"
     if layer.is_file():
         args += ["-i", str(layer)]
@@ -299,7 +355,7 @@ def checksum(path):
 def scene_clip(index, scene, src, build, stamp_position):
     # Hash the actual overlays so a font or title change affects only the scenes using it.
     ingredients = {
-        "renderer": 1, "size": [WIDTH, HEIGHT], "fps": FPS, "frames": scene["frames"],
+        "renderer": 2, "paper_motion": scene.get("paper_motion"), "size": [WIDTH, HEIGHT], "fps": FPS, "frames": scene["frames"],
         "source": checksum(src), "extension": src.suffix.lower(),
         "motion": scene.get("motion", "none"), "steam": scene.get("steam_origin"),
         "stamp_position": stamp_position, "hit": scene.get("stamp", {}).get("frame"),
@@ -383,15 +439,17 @@ def scene_frames(scene):
 
 
 def render(manifest, assets, output, allow_bettertoken=False, fetch_sfx=False, *,
-           check_only=False, voice_window=None):
+           check_only=False, voice_window=None, without_narration=False):
     assets = assets.resolve()
     output = output.absolute()
     scenes = manifest["scenes"]
     if not scenes:
         raise ValueError("В раскадровке нет сцен")
     fonts = {role: assets / manifest["fonts"][role] for role in ("serif", "mono")}
-    voice = assets / manifest["voiceover"]
-    inputs = [voice, *fonts.values(), *(assets / s["file"] for s in scenes)]
+    voice = None if without_narration else assets / manifest["voiceover"]
+    inputs = [*fonts.values(), *(assets / s["file"] for s in scenes)]
+    if voice is not None:
+        inputs.append(voice)
     missing = [path for path in inputs if not path.is_file()]
     if missing:
         raise ValueError("Отсутствуют исходники:\n" + "\n".join(map(str, missing)))
@@ -428,7 +486,7 @@ def render(manifest, assets, output, allow_bettertoken=False, fetch_sfx=False, *
         build = Path(temporary)
         prepared_voice = build / "narration.wav"
         voice_frames = voice_window[1] if voice_window else total_frames
-        tempo = prepare_voice(voice, prepared_voice, voice_frames)
+        tempo = prepare_voice(voice, prepared_voice, voice_frames) if voice is not None else 1.0
         positions = []
         for index, scene in enumerate(scenes):
             path = assets / scene["file"]
@@ -456,7 +514,8 @@ def render(manifest, assets, output, allow_bettertoken=False, fetch_sfx=False, *
         if output.resolve() in {path.resolve() for path in inputs}:
             raise ValueError("Выходной файл совпадает с исходником")
         if check_only:
-            print(f"Проверено сцен: {len(scenes)}, {total_frames} кадров, {duration:g} с. Темп речи ×{tempo:.3f}.")
+            narration = "Без диктора." if voice is None else f"Темп речи ×{tempo:.3f}."
+            print(f"Проверено сцен: {len(scenes)}, {total_frames} кадров, {duration:g} с. {narration}")
             return
         clips = []
         for index, scene in enumerate(scenes):
@@ -464,12 +523,17 @@ def render(manifest, assets, output, allow_bettertoken=False, fetch_sfx=False, *
             clips.append(scene_clip(index, scene, src, build, positions[index]))
         concat = build / "concat.txt"
         concat.write_text("".join(f"file '{clip.name}'\n" for clip in clips), encoding="utf-8")
-        inputs = ["-f", "concat", "-safe", "1", "-i", concat.name, "-i", str(prepared_voice)]
+        inputs = ["-f", "concat", "-safe", "1", "-i", concat.name]
         audio_format = "aformat=sample_rates=48000:channel_layouts=stereo"
-        speech = [f"atempo={tempo:.8f}", "loudnorm=I=-14:TP=-1.5:LRA=11", audio_format, "apad"]
-        if voice_window:
-            start = voice_window[0] * (48000 // FPS)
-            speech.extend([f"atrim=start_sample={start}", "asetpts=PTS-STARTPTS"])
+        if voice is None:
+            inputs += ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
+            speech = [audio_format]
+        else:
+            inputs += ["-i", str(prepared_voice)]
+            speech = [f"atempo={tempo:.8f}", "loudnorm=I=-14:TP=-1.5:LRA=11", audio_format, "apad"]
+            if voice_window:
+                start = voice_window[0] * (48000 // FPS)
+                speech.extend([f"atrim=start_sample={start}", "asetpts=PTS-STARTPTS"])
         filters = [f"[1:a:0]{','.join(speech)}[voice]"]
         labels = ["[voice]"]
         for effect, frame in effects:
@@ -509,12 +573,15 @@ def render(manifest, assets, output, allow_bettertoken=False, fetch_sfx=False, *
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Собрать ролик FaktOps из локальных материалов")
     parser.add_argument("--manifest", type=Path, help="раскадровка выпуска")
+    parser.add_argument("--storyboard", type=Path, help="проверить метаданные композиции по монтажному манифесту")
     parser.add_argument("--assets", type=Path, default=Path.cwd())
     parser.add_argument("--output", type=Path)
     parser.add_argument("--check", action="store_true", help="проверить локальные материалы до монтажа")
     parser.add_argument("--scene", type=int, help="номер сцены для отдельного просмотра")
     parser.add_argument("--image", type=Path, help="заменить иллюстрацию выбранной сцены")
-    parser.add_argument("--voiceover", type=Path, help="запись голоса для выбранной сцены или выпуска")
+    narration = parser.add_mutually_exclusive_group()
+    narration.add_argument("--voiceover", type=Path, help="запись голоса для выбранной сцены или выпуска")
+    narration.add_argument("--without-narration", action="store_true", help="собрать просмотр со звуковыми эффектами до записи диктора")
     parser.add_argument("--fetch-sfx", action="store_true", help="скачать недостающие CC0 MP3 из Freesound")
     parser.add_argument("--allow-bettertoken", action="store_true", help="разрешить генерацию сцен с ai_video")
     args = parser.parse_args(argv)
@@ -527,6 +594,17 @@ def main(argv=None):
         if not isinstance(manifest, dict) or not isinstance(manifest.get("scenes"), list):
             raise ValueError("В раскадровке нужен список scenes")
         lengths = [scene_frames(item) for item in manifest["scenes"]]
+        if args.storyboard:
+            storyboard = json.loads(args.storyboard.read_text(encoding="utf-8"))
+            errors, warnings = validate(storyboard)
+            for warning in warnings:
+                print(f"Раскадровка: {warning}", flush=True)
+            if errors:
+                raise ValueError("Раскадровка: " + "\n".join(errors))
+            expected = [(s["file"], s["frames"]) for s in storyboard["scenes"]]
+            actual = [(s["file"], frames) for s, frames in zip(manifest["scenes"], lengths)]
+            if storyboard.get("fps") != FPS or expected != actual:
+                raise ValueError("Частота кадров, порядок или длительность сцен расходятся с раскадровкой")
         for item in manifest["scenes"]:
             video = item.get("ai_video", {})
             if not isinstance(video, dict):
@@ -543,7 +621,7 @@ def main(argv=None):
             recording = scene.get("voiceover", f"voice{args.scene}.wav")
             if "voiceover" in scene or (args.assets / recording).is_file():
                 manifest["voiceover"] = recording
-            elif not args.voiceover:
+            elif not args.voiceover and not args.without_narration:
                 start = sum(lengths[:args.scene - 1])
                 voice_window = (start, sum(lengths))
                 print(f"Реплика из общей дорожки с {start / FPS:g} с")
@@ -560,7 +638,7 @@ def main(argv=None):
         if output.resolve() == manifest_path.resolve():
             raise ValueError("Выходной файл совпадает с раскадровкой")
         render(manifest, args.assets, output, args.allow_bettertoken, args.fetch_sfx,
-               check_only=args.check, voice_window=voice_window)
+               check_only=args.check, voice_window=voice_window, without_narration=args.without_narration)
     except (OSError, KeyError, ValueError, TypeError, RuntimeError, subprocess.CalledProcessError) as exc:
         parser.exit(1, f"conveyer: {exc}\n")
 

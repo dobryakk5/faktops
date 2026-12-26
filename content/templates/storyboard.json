@@ -1,0 +1,31 @@
+{
+  "episode_id": "REPLACE",
+  "status": "draft",
+  "fps": 30,
+  "scenes": [
+    {
+      "id": 1,
+      "file": "frame1.png",
+      "character": "boris",
+      "story_role": "hook",
+      "location": "director_office",
+      "shot_size": "close",
+      "camera_angle": "frontal",
+      "camera_height": "eye_level",
+      "pose": "seated_report",
+      "action": "reading_report",
+      "emotion": "surprise",
+      "motion": [],
+      "frames": 90,
+      "headline": "ЗАГОЛОВОК",
+      "references": [
+        {
+          "role": "identity",
+          "path": "characters/boris/reference.png"
+        }
+      ],
+      "intentional_repeat": false,
+      "repeat_reason": ""
+    }
+  ]
+}

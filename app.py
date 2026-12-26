@@ -172,7 +172,16 @@ def old_cases():
     return RedirectResponse("/use-cases.html", status_code=301)
 
 
-PUBLIC = {"pilot.html", "use-cases.html", "local-ai.html", "privacy.html", "site.js", "catalog.js", "solutions-site.css", "robots.txt", "sitemap.xml"}
+PUBLIC = {
+    "pilot.html", "use-cases.html", "local-ai.html", "privacy.html",
+    "avtomatizaciya-biznes-processov.html", "kak-vybrat-podryadchika-po-ii.html",
+    "kalkulyator-ii.html", "kalkulyator-ii.js", "site.js", "catalog.js",
+    "bezopasnost-ii-agentov.html", "prompt-injection.html", "materialy.html",
+    "ushcherb-ot-ii-avtomatizacii.html",
+    "effekt-ot-vnedreniya-ii.html",
+    "diagnostika.html",
+    "solutions-site.css", "site-navigation.css", "site-navigation.js", "robots.txt", "sitemap.xml",
+}
 
 
 @app.get("/solutions/{domain}/")

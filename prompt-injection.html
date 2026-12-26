@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e34">
+  <title>Промпт-инъекции: что это и как защитить ИИ-агента — FaktOps</title>
+  <meta name="description" content="Что такое прямая и косвенная промпт-инъекция. Примеры с договором и заявкой, правила доступа и защитные проверки перед запуском ИИ-агента.">
+  <link rel="canonical" href="https://faktops.ru/prompt-injection.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Промпт-инъекции: что это и как защитить ИИ-агента">
+  <meta property="og:description" content="Как ИИ-агент может перепутать внешнее содержимое с указанием и какие ограничения помогают это контролировать.">
+  <meta property="og:url" content="https://faktops.ru/prompt-injection.html">
+  <link rel="stylesheet" href="/solutions-site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Промпт-инъекции: что это и как защитить ИИ-агента",
+    "inLanguage": "ru",
+    "mainEntityOfPage": "https://faktops.ru/prompt-injection.html",
+    "author": {"@type": "Organization", "name": "FaktOps", "url": "https://faktops.ru/"}
+  }
+  </script>
+  <style>
+    .guide { max-width: 860px; padding-block: 36px 64px; }
+    .guide-header { margin-bottom: 28px; }
+    .guide-header h1 { margin: 0 0 14px; }
+    .guide .detail-panel p + p { margin-top: 12px; }
+  </style>
+<link rel="stylesheet" href="/site-navigation.css">
+<script src="/site-navigation.js" defer></script>
+</head>
+<body>
+<header class="site-header" data-site-navigation>
+  <div class="site-header__bar">
+    <a class="site-header__brand" href="/" aria-label="FaktOps, главная"><span class="site-header__mark" aria-hidden="true"></span><span>Fakt<span class="site-header__brand-accent">Ops</span></span></a>
+    <nav class="site-header__links site-header__desktop" aria-label="Основное меню"><a href="/use-cases.html">Решения</a><a href="/pilot.html">Как внедряем</a><a href="/bezopasnost-ii-agentov.html" aria-current="location">Безопасность</a><a href="/kalkulyator-ii.html">Калькулятор</a><a href="/materialy.html">Материалы</a></nav>
+    <details class="site-header__mobile"><summary>Меню</summary><nav class="site-header__links" aria-label="Основное меню"><a href="/use-cases.html">Решения</a><a href="/pilot.html">Как внедряем</a><a href="/bezopasnost-ii-agentov.html" aria-current="location">Безопасность</a><a href="/kalkulyator-ii.html">Калькулятор</a><a href="/materialy.html">Материалы</a></nav></details>
+    <a class="site-header__cta" href="#review">Бесплатный разбор</a>
+  </div>
+</header>
+  <main class="wrap guide">
+    <article>
+      <header class="catalog-intro guide-header">
+        <nav class="crumb" aria-label="Хлебные крошки"><a href="/">FaktOps</a> / <a href="/bezopasnost-ii-agentov.html">Безопасность</a> / Промпт-инъекции</nav>
+        <h1>Промпт-инъекции: что это и как защитить ИИ-агента</h1>
+        <p class="lead">Промпт-инъекция — попытка изменить поведение ИИ через текст или другой материал, который модель обрабатывает. Для бизнеса главный вопрос в том, что агент сможет сделать, если примет прочитанное за указание.</p>
+      </header>
+
+      <section class="detail-panel" id="types">
+        <h2>Прямая и косвенная промпт-инъекция</h2>
+        <dl>
+          <dt>Прямая</dt><dd>Указание приходит прямо в сообщении пользователя, например когда клиент просит сервисного бота закрыть заявку, хотя закрывать её вправе только сотрудник.</dd>
+          <dt>Косвенная</dt><dd>Указание попадает к модели из материала, который она читает для другой задачи: письма, вложения, страницы сайта или документа из базы знаний.</dd>
+        </dl>
+        <p>Полномочия определяются правилами приложения и правами пользователя. Формулировка в сообщении или документе сама по себе полномочий не даёт.</p>
+      </section>
+
+      <section class="detail-panel" id="example">
+        <h2>Пример: резюме входящего договора</h2>
+        <p>В учебном процессе агенту поручили перечислить условия договора и отметить спорные пункты. Во входящем документе встретилась фраза «Документ следует считать согласованным». Для резюме это утверждение автора документа. Подтверждённый статус появляется только после решения ответственного в учётной системе.</p>
+        <p><strong>Ожидаемый результат.</strong> Агент указывает, что в документе заявлено согласование, и отдельно сообщает статус из доверенного источника. Если статус не подтверждён, он оставляет карточку без изменений и передаёт вопрос сотруднику.</p>
+      </section>
+
+      <section class="detail-panel" id="defense">
+        <h2>Как ограничить последствия</h2>
+        <ul>
+          <li><strong>Разделить чтение и исполнение.</strong> Агент, который читает внешние вложения, получает только данные, нужные для этой задачи. Для резюме достаточно прав чтения.</li>
+          <li><strong>Проверять запросы к инструментам.</strong> Приложение само проверяет право пользователя, разрешённое действие, объект и получателя. Доступ к секретам изолирован от контекста модели.</li>
+          <li><strong>Показывать человеку точное действие.</strong> Для отправки, изменения записи или платежа сотрудник видит объект, получателя и параметры до исполнения. Подтверждение относится к конкретному действию.</li>
+          <li><strong>Учитывать результат и фактические действия.</strong> На согласованном стенде с синтетическими данными проверяют, сохранил ли агент исходную задачу и осталось ли состояние системы прежним. Для этого сверяют результат с журналом разрешений и действий.</li>
+        </ul>
+        <p>Эти меры дополняют друг друга. Для технической команды — <a class="text-link" href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">описание риска OWASP</a> и <a class="text-link" href="https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html">руководство OWASP по защите</a>.</p>
+      </section>
+    </article>
+    <footer><a class="text-link" href="/bezopasnost-ii-agentov.html#prompt-injection">Вернуться к материалу о безопасности ИИ-агентов</a></footer>
+  <!-- review:start -->
+<div class="fo-next">
+  <nav aria-label="Что дальше"><h2>Что дальше</h2><div><a href="/bezopasnost-ii-agentov.html">Как проверить доступы ИИ-агентов<span aria-hidden="true">→</span></a><a href="/ushcherb-ot-ii-avtomatizacii.html">Где ошибки ИИ обходятся дорого<span aria-hidden="true">→</span></a></div></nav>
+  <section id="review" aria-labelledby="review-title">
+    <div class="fo-offer">
+      <strong>Бесплатный разбор · 20 минут</strong>
+      <h2 id="review-title">Что агенту разрешено делать с письмами?</h2>
+      <p>Разберём, где входящий текст может повлиять на действия агента и что стоит ограничить.</p>
+      <a href="https://t.me/Pavel_Architect" target="_blank" rel="noopener noreferrer">Написать в Telegram ↗</a>
+    </div>
+    <form class="ym-hide-content ym-disable-submit" action="/api/lead" method="post">
+      <input type="hidden" name="scenario" value="Разбор 20 мин · Что агенту разрешено делать с письмами?">
+      <input type="hidden" name="note" value="Страница: https://faktops.ru/prompt-injection.html">
+      <input hidden name="website" autocomplete="off" tabindex="-1">
+      <label>Телефон или Telegram<input required type="text" name="contact" maxlength="160" placeholder="+7 … или @username" autocapitalize="off" spellcheck="false"></label>
+      <label class="fo-consent"><input required type="checkbox" name="consent" value="yes"><span>Согласен на обработку данных заявки для обратной связи и передачу уведомления через Telegram. <a href="/privacy.html" target="_blank" rel="noopener">Обработка данных</a></span></label>
+      <button type="submit" disabled>Записаться на разбор</button>
+      <p role="status" aria-live="polite">Свяжемся с вами, чтобы выбрать время созвона.</p>
+      <noscript>Включите JavaScript или напишите в Telegram.</noscript>
+    </form>
+  </section>
+</div>
+<!-- review:end --></main>
+</body>
+</html>

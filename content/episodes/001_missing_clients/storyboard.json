@@ -1,0 +1,144 @@
+{
+  "episode_id": "001_missing_clients",
+  "status": "draft",
+  "fps": 30,
+  "scenes": [
+    {
+      "id": 1,
+      "file": "frame1.png",
+      "character": "boris",
+      "story_role": "hook",
+      "location": "director_office",
+      "shot_size": "close",
+      "camera_angle": "frontal",
+      "camera_height": "eye_level",
+      "pose": "seated_report",
+      "action": "reading_report",
+      "emotion": "surprise",
+      "motion": [
+        "steam",
+        "circle"
+      ],
+      "frames": 117,
+      "headline": "ИСЧЕЗНУВШИЕ КЛИЕНТЫ",
+      "references": [
+        {
+          "role": "identity",
+          "path": "Подозрительный отчёт Бориса-2.png"
+        }
+      ],
+      "intentional_repeat": false,
+      "repeat_reason": ""
+    },
+    {
+      "id": 2,
+      "file": "frame2.png",
+      "character": "ginger_manager",
+      "story_role": "problem",
+      "location": "sales_office",
+      "shot_size": "medium",
+      "camera_angle": "three_quarter",
+      "camera_height": "eye_level",
+      "pose": "seated_handset",
+      "action": "answering_phone",
+      "emotion": "concentration",
+      "motion": [
+        "steam"
+      ],
+      "frames": 183,
+      "headline": "ОБЕЩАЛИ ПЕРЕЗВОНИТЬ. НО ЭТО НЕ ТОЧНО",
+      "references": [
+        {
+          "role": "identity",
+          "path": ".local/episode-01-archive/frame2.png"
+        },
+        {
+          "role": "style",
+          "path": "Аркадий читает FaktOps.png"
+        }
+      ],
+      "intentional_repeat": false,
+      "repeat_reason": ""
+    },
+    {
+      "id": 3,
+      "file": "frame3.png",
+      "character": "arkady",
+      "story_role": "comparison",
+      "location": "arkady_office",
+      "shot_size": "medium",
+      "camera_angle": "three_quarter",
+      "camera_height": "slightly_above",
+      "pose": "seated_broadsheet",
+      "action": "reading_summary",
+      "emotion": "calm",
+      "motion": [
+        "steam",
+        "clouds"
+      ],
+      "frames": 222,
+      "headline": "КОМУ НЕ ПЕРЕЗВОНИЛИ",
+      "references": [
+        {
+          "role": "identity",
+          "path": "Аркадий читает FaktOps.png"
+        }
+      ],
+      "intentional_repeat": false,
+      "repeat_reason": ""
+    },
+    {
+      "id": 4,
+      "file": "frame4.png",
+      "character": "boris",
+      "story_role": "decision",
+      "location": "director_office",
+      "shot_size": "close",
+      "camera_angle": "frontal",
+      "camera_height": "eye_level",
+      "pose": "paw_under_chin",
+      "action": "deciding",
+      "emotion": "determination",
+      "motion": [
+        "steam"
+      ],
+      "frames": 108,
+      "headline": "ЗАТЕСТИМ.",
+      "references": [
+        {
+          "role": "identity",
+          "path": "Подозрительный отчёт Бориса-2.png"
+        }
+      ],
+      "intentional_repeat": false,
+      "repeat_reason": ""
+    },
+    {
+      "id": 5,
+      "file": "frame5.png",
+      "character": "boris",
+      "story_role": "resolution",
+      "location": "director_office",
+      "shot_size": "medium",
+      "camera_angle": "three_quarter_side",
+      "camera_height": "slightly_above",
+      "pose": "seated_handset",
+      "action": "calling_client",
+      "emotion": "relief",
+      "motion": [
+        "steam",
+        "circle"
+      ],
+      "frames": 240,
+      "headline": "ПРОПАВШИЕ КЛИЕНТЫ НАЙДЕНЫ",
+      "references": [
+        {
+          "role": "identity",
+          "path": "Подозрительный отчёт Бориса-2.png"
+        }
+      ],
+      "intentional_repeat": false,
+      "repeat_reason": ""
+    }
+  ]
+}

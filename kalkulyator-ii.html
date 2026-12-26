@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e34">
+  <title>Калькулятор стоимости и окупаемости внедрения ИИ — FaktOps</title>
+  <meta name="description" content="Рассчитайте стоимость внедрения ИИ по работам и ставке, ежемесячный эффект от возвращённых заявок и срок окупаемости с учётом поддержки.">
+  <link rel="canonical" href="https://faktops.ru/kalkulyator-ii.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Калькулятор стоимости и окупаемости внедрения ИИ">
+  <meta property="og:description" content="Оцените стоимость внедрения и сколько обращений нужно, чтобы окупить проект за год.">
+  <meta property="og:url" content="https://faktops.ru/kalkulyator-ii.html">
+  <link rel="stylesheet" href="/solutions-site.css">
+  <script src="/kalkulyator-ii.js" defer></script>
+  <style>
+    .calculator { padding-block: 36px 64px; }
+    .calculator .catalog-intro { margin-bottom: 24px; }
+    .calculator .catalog-intro h1 { margin-bottom: 14px; }
+    .calc-form, .calc-grid { display: grid; gap: 16px; }
+    .calc-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+    .calc-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .calc-layout { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; }
+    .calc-card { margin-bottom: 0; }
+    .calc-card > p { margin-bottom: 15px; }
+    .calculator label { display: grid; gap: 5px; font-size: .92rem; font-weight: 650; }
+    .calculator input, .calculator select {
+      width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px;
+      border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: white; font: inherit;
+    }
+    .calculator :is(input, select, summary):focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .calculator input[aria-invalid="true"] { border-color: var(--red); }
+    .calculator summary { cursor: pointer; font-weight: 700; }
+    .calculator details > :not(summary) { margin-top: 12px; }
+    .calc-help { color: var(--muted); font-size: .91rem; }
+    .calc-error { color: var(--red); margin-top: 12px; }
+    .calc-result { background: var(--deep); color: white; }
+    .calc-result .calc-help, .calc-result dd { color: #e2eeec; }
+    .calc-payback { font-size: clamp(26px, 4vw, 40px); line-height: 1.15; font-weight: 800; color: var(--mint); }
+    .calc-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #496467; }
+    .calc-row dt, .calc-row dd { margin: 0; }
+    .calc-row dd { text-align: right; font-variant-numeric: tabular-nums; }
+    .calc-cost { margin-top: 14px; font-weight: 750; }
+    .calculator footer { margin-top: 22px; }
+    @media (max-width: 760px) { .calc-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 420px) { .calc-fields { grid-template-columns: 1fr; } }
+  </style>
+<link rel="stylesheet" href="/site-navigation.css">
+<script src="/site-navigation.js" defer></script>
+</head>
+<body>
+<header class="site-header" data-site-navigation>
+  <div class="site-header__bar">
+    <a class="site-header__brand" href="/" aria-label="FaktOps, главная"><span class="site-header__mark" aria-hidden="true"></span><span>Fakt<span class="site-header__brand-accent">Ops</span></span></a>
+    <nav class="site-header__links site-header__desktop" aria-label="Основное меню"><a href="/use-cases.html">Решения</a><a href="/pilot.html">Как внедряем</a><a href="/bezopasnost-ii-agentov.html">Безопасность</a><a href="/kalkulyator-ii.html" aria-current="page">Калькулятор</a><a href="/materialy.html">Материалы</a></nav>
+    <details class="site-header__mobile"><summary>Меню</summary><nav class="site-header__links" aria-label="Основное меню"><a href="/use-cases.html">Решения</a><a href="/pilot.html">Как внедряем</a><a href="/bezopasnost-ii-agentov.html">Безопасность</a><a href="/kalkulyator-ii.html" aria-current="page">Калькулятор</a><a href="/materialy.html">Материалы</a></nav></details>
+    <a class="site-header__cta" href="#review">Бесплатный разбор</a>
+  </div>
+</header>
+  <main class="wrap calculator">
+    <header class="catalog-intro">
+      <nav class="crumb" aria-label="Хлебные крошки"><a href="/">FaktOps</a> / <a href="/use-cases.html">Решения</a> / Калькулятор ИИ</nav>
+      <h1>Стоимость и окупаемость внедрения ИИ</h1>
+      <p class="lead">Оцените разовые работы и проверьте, сможет ли ИИ окупиться за счёт обращений, которые сейчас остаются без ответа.</p>
+    </header>
+
+    <noscript><p class="detail-panel">Включите JavaScript, чтобы калькулятор пересчитывал результаты.</p></noscript>
+    <form class="calc-form" id="ai-calculator" hidden>
+      <div class="calc-grid calc-layout">
+        <section class="detail-panel calc-card">
+          <h2>Обращения и продажи</h2>
+          <div class="calc-grid calc-fields">
+            <label>Пример для отрасли
+              <select name="preset" aria-describedby="preset-note">
+                <option value="custom">Свои данные</option>
+                <option value="jewelry">Ювелирный магазин</option>
+                <option value="dental">Стоматология</option>
+                <option value="repair">Ремонт</option>
+                <option value="school">Онлайн-школа</option>
+                <option value="coffee" selected>Кофейня</option>
+              </select>
+            </label>
+            <p class="calc-help" id="preset-note">Значения в примерах условные. Подставьте данные своего бизнеса.</p>
+            <label>Обращений в неделю
+              <input name="weekly" type="number" min="0" max="10000000" step="1" value="60" required>
+            </label>
+            <label>Без ответа за неделю
+              <input name="missed" type="number" min="0" max="60" step="1" value="9" aria-describedby="calc-error" required>
+            </label>
+            <label>Конверсия в сделку, %
+              <input name="conversion" type="number" min="0" max="100" step="any" value="20" required>
+            </label>
+            <label>Средний чек, ₽
+              <input name="ticket" type="number" min="0" max="1000000000" step="any" value="500" required>
+            </label>
+            <label>Маржа с продажи, %
+              <input name="margin" type="number" min="0" max="100" step="any" value="30" required>
+            </label>
+            <label>Доля обращений, которые вернёт ИИ, %
+              <input name="recovery" type="number" min="0" max="100" step="any" value="80" required>
+            </label>
+            <label>Модель, сервер и поддержка, ₽/мес.
+              <input name="monthly" type="number" min="0" max="1000000000" step="any" value="15000" required>
+            </label>
+          </div>
+          <p class="calc-error" id="calc-error" role="status" hidden></p>
+        </section>
+
+        <section class="detail-panel calc-card calc-result" aria-live="polite" aria-labelledby="calc-result-title">
+          <h2 id="calc-result-title">Окупаемость</h2>
+          <p class="calc-payback" id="payback"></p>
+          <dl>
+            <div class="calc-row"><dt>Внедрение, разово</dt><dd id="upfront"></dd></div>
+            <div class="calc-row"><dt>Обращений без ответа в месяц</dt><dd id="lost"></dd></div>
+            <div class="calc-row"><dt>Маржинальный доход от возвращённых обращений в месяц</dt><dd id="contribution"></dd></div>
+            <div class="calc-row"><dt>Эффект в месяц после расходов</dt><dd id="net"></dd></div>
+            <div class="calc-row"><dt>Обращений в день для окупаемости за год</dt><dd id="daily-target"></dd></div>
+            <div class="calc-row"><dt>Сейчас обращений в день</dt><dd id="daily-current"></dd></div>
+          </dl>
+          <p class="calc-help" id="target-note"></p>
+          <a class="btn primary" href="/pilot.html">Обсудить цифры на пилоте</a>
+        </section>
+      </div>
+
+      <section class="detail-panel calc-card" aria-labelledby="cost-title">
+        <h2 id="cost-title">Из чего складывается стоимость внедрения</h2>
+        <p>Укажите трудоёмкость и ставку за час. Начальные значения показывают пример расчёта. Если у вас есть предложение подрядчика, введите его сумму в поле «Готовая смета».</p>
+        <div class="calc-grid">
+          <label>Разбор процесса и проектирование, ч
+            <input name="discovery" data-hours type="number" min="0" max="100000" step="any" value="15" required>
+          </label>
+          <label>Настройка агента и базы знаний, ч
+            <input name="setup" data-hours type="number" min="0" max="100000" step="any" value="40" required>
+          </label>
+          <label>Интеграции с CRM и каналами, ч
+            <input name="integration" data-hours type="number" min="0" max="100000" step="any" value="35" required>
+          </label>
+          <label>Проверка сценариев и доступов, ч
+            <input name="verification" data-hours type="number" min="0" max="100000" step="any" value="25" required>
+          </label>
+          <label>Обучение команды и запуск, ч
+            <input name="handover" data-hours type="number" min="0" max="100000" step="any" value="10" required>
+          </label>
+          <label>Расчётная ставка, ₽/ч
+            <input name="rate" type="number" min="0" max="1000000" step="any" value="2000" required>
+          </label>
+          <label>Прочие разовые расходы, ₽
+            <input name="extras" type="number" min="0" max="1000000000" step="any" value="0" required>
+          </label>
+          <label>Резерв на доработки, %
+            <input name="reserve" type="number" min="0" max="100" step="any" value="0" required>
+          </label>
+          <label>Готовая смета, ₽
+            <input name="quote" type="number" min="0" max="1000000000000" step="any" placeholder="По желанию">
+          </label>
+        </div>
+        <p class="calc-cost" id="cost-summary" aria-live="polite"></p>
+        <p class="calc-error" id="cost-error" role="status" hidden></p>
+      </section>
+
+      <details class="detail-panel calc-card">
+        <summary>Как устроен расчёт</summary>
+        <p><strong>Стоимость внедрения:</strong> часы × ставка + прочие разовые расходы. Резерв начисляется на эту сумму. Готовая смета, если указана, используется для расчёта окупаемости.</p>
+        <p><strong>Эффект в месяц:</strong> обращения без ответа за неделю × 52 ÷ 12 × доля возвращённых обращений × конверсия × средний чек × маржа. Из результата вычитаются ежемесячные расходы.</p>
+        <p><strong>Срок окупаемости:</strong> разовая стоимость ÷ положительный ежемесячный эффект. Целевой поток за год рассчитан при той же доле обращений без ответа, конверсии, марже и расходах. Учитывайте сезонность, время выхода на плановый объём и различия в конверсии возвращённых обращений.</p>
+        <p class="calc-help">Расчёт предварительный. Введённые числа обрабатываются в браузере.</p>
+      </details>
+    </form>
+    <footer><a class="text-link" href="/avtomatizaciya-biznes-processov.html">Как выбрать первый процесс для автоматизации</a></footer>
+  <!-- review:start -->
+<div class="fo-next">
+  <nav aria-label="Что дальше"><h2>Что дальше</h2><div><a href="/effekt-ot-vnedreniya-ii.html">Как измерить эффект внедрения ИИ<span aria-hidden="true">→</span></a><a href="/pilot.html#pilot-plan">Как проходит пилот по неделям<span aria-hidden="true">→</span></a></div></nav>
+  <section id="review" aria-labelledby="review-title">
+    <div class="fo-offer">
+      <strong>Бесплатный разбор · 20 минут</strong>
+      <h2 id="review-title">Проверим расчёт вместе?</h2>
+      <p>Обсудим затраты и допущения, которые сильнее всего влияют на окупаемость. Цифры из калькулятора останутся у вас.</p>
+      <a href="https://t.me/Pavel_Architect" target="_blank" rel="noopener noreferrer">Написать в Telegram ↗</a>
+    </div>
+    <form class="ym-hide-content ym-disable-submit" action="/api/lead" method="post">
+      <input type="hidden" name="scenario" value="Разбор 20 мин · Проверим расчёт вместе?">
+      <input type="hidden" name="note" value="Страница: https://faktops.ru/kalkulyator-ii.html">
+      <input hidden name="website" autocomplete="off" tabindex="-1">
+      <label>Телефон или Telegram<input required type="text" name="contact" maxlength="160" placeholder="+7 … или @username" autocapitalize="off" spellcheck="false"></label>
+      <label class="fo-consent"><input required type="checkbox" name="consent" value="yes"><span>Согласен на обработку данных заявки для обратной связи и передачу уведомления через Telegram. <a href="/privacy.html" target="_blank" rel="noopener">Обработка данных</a></span></label>
+      <button type="submit" disabled>Записаться на разбор</button>
+      <p role="status" aria-live="polite">Свяжемся с вами, чтобы выбрать время созвона.</p>
+      <noscript>Включите JavaScript или напишите в Telegram.</noscript>
+    </form>
+  </section>
+</div>
+<!-- review:end --></main>
+</body>
+</html>

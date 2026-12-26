@@ -12,7 +12,16 @@ def main():
     if output == ROOT or output.exists() and (not output.is_dir() or any(output.iterdir())):
         parser.error('Choose a new or empty staging directory')
     output.mkdir(parents=True, exist_ok=True)
-    for name in ('index.html','use-cases.html','local-ai.html','pilot.html','privacy.html','robots.txt','sitemap.xml','site.js','catalog.js','solutions-site.css'):
+    for name in (
+        'index.html', 'use-cases.html', 'local-ai.html', 'pilot.html', 'privacy.html',
+        'avtomatizaciya-biznes-processov.html', 'kak-vybrat-podryadchika-po-ii.html',
+        'kalkulyator-ii.html', 'kalkulyator-ii.js', 'robots.txt', 'sitemap.xml',
+        'bezopasnost-ii-agentov.html', 'prompt-injection.html', 'materialy.html',
+        'ushcherb-ot-ii-avtomatizacii.html',
+        'effekt-ot-vnedreniya-ii.html',
+        'diagnostika.html',
+        'site.js', 'catalog.js', 'solutions-site.css', 'site-navigation.css', 'site-navigation.js',
+    ):
         shutil.copy2(ROOT/name, output/name)
     shutil.copytree(ROOT/'public-solutions', output/'solutions')
     print(f'Staged static site in {output}')

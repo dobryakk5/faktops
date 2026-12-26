@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Что автоматизировать в моей компании? Мини-диагностика | FaktOps</title>
+<meta name="description" content="Ответьте на пять вопросов и получите два сценария автоматизации для вашей компании, первый шаг и показатель для оценки результата. Без регистрации.">
+<link rel="canonical" href="https://faktops.ru/diagnostika.html">
+<link rel="stylesheet" href="/solutions-site.css">
+<style>
+.diagnosis{max-width:950px;margin:48px auto 0}
+.diagnosis h1{font-size:clamp(34px,5vw,56px);max-width:790px;text-wrap:balance}
+.diagnosis .lead{font-size:17px}
+#quiz{margin-top:28px;padding:clamp(18px,4vw,36px);background:white;border:1px solid var(--line);border-radius:24px;scroll-margin-top:86px}
+#quiz h2{font-size:clamp(23px,3vw,31px);margin:18px 0 22px;outline:none}
+#quiz .rail{display:flex;align-items:center;gap:6px;color:var(--green);font-size:14px;font-weight:700}
+.rail span{margin-right:10px}
+.rail i{height:6px;flex:1;background:var(--line);border-radius:5px}
+.rail i.done{background:var(--green)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.options button,.options a{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;border:1px solid #c9dbd5;background:#f6faf8;padding:18px;border-radius:14px;line-height:1.35;color:var(--deep);font-weight:650}
+.options button::after,.options a::after{content:"→";color:var(--green);font-size:21px}
+.options :is(button,a):hover,.options .selected{background:#e2f6ec;border-color:var(--green)}
+#quiz .back{border:none;background:none;color:var(--green);font-weight:650;padding:12px 0 0;margin-top:12px;min-height:44px}
+#quiz .plan{padding:20px;background:#e7f5ed;border-radius:16px;margin:18px 0}
+#quiz .plan p{color:var(--deep);margin-top:8px}
+#quiz .plan h3{font-size:19px}
+#quiz .options small{display:block;color:var(--green);margin-bottom:6px}
+#quiz .summary{font-size:15px;margin-bottom:16px}
+#quiz .btn{margin-right:20px}
+.diagnosis .fo-next{margin-top:26px}
+@media(max-width:650px){.diagnosis{margin-top:26px}.options{grid-template-columns:1fr;gap:9px}.options button,.options a{padding:13px 15px}.diagnosis .lead{font-size:16px;margin-top:12px}#quiz{margin-top:18px}}
+</style>
+<link rel="stylesheet" href="/site-navigation.css">
+<script src="/site-navigation.js" defer></script>
+</head>
+<body>
+<header class="site-header" data-site-navigation>
+  <div class="site-header__bar">
+    <a class="site-header__brand" href="/" aria-label="FaktOps, главная"><span class="site-header__mark" aria-hidden="true"></span><span>Fakt<span class="site-header__brand-accent">Ops</span></span></a>
+    <nav class="site-header__links site-header__desktop" aria-label="Основное меню"><a href="/use-cases.html">Решения</a><a href="/pilot.html">Как внедряем</a><a href="/bezopasnost-ii-agentov.html">Безопасность</a><a href="/kalkulyator-ii.html">Калькулятор</a><a href="/materialy.html">Материалы</a></nav>
+    <details class="site-header__mobile"><summary>Меню</summary><nav class="site-header__links" aria-label="Основное меню"><a href="/use-cases.html">Решения</a><a href="/pilot.html">Как внедряем</a><a href="/bezopasnost-ii-agentov.html">Безопасность</a><a href="/kalkulyator-ii.html">Калькулятор</a><a href="/materialy.html">Материалы</a></nav></details>
+    <a class="site-header__cta" href="#review">Бесплатный разбор</a>
+  </div>
+</header>
+<main class="wrap diagnosis">
+  <div class="eyebrow">Мини-диагностика · 5 вопросов</div>
+  <h1>Что автоматизировать в моей компании?</h1>
+  <p class="lead">Выберите одну задачу. Покажем два подходящих решения и подскажем, с чего начать. Для просмотра результата контакт не нужен.</p>
+  <section id="quiz" class="ym-hide-content" aria-labelledby="question">
+    <noscript>Для диагностики включите JavaScript или откройте <a href="/use-cases.html">каталог решений</a>.</noscript>
+  </section>
+<!-- review:start -->
+<div class="fo-next">
+  <section id="review" aria-labelledby="review-title">
+    <div class="fo-offer">
+      <strong>Бесплатный разбор · 20 минут</strong>
+      <h2 id="review-title">Обсудим вашу задачу?</h2>
+      <p>За 20 минут определим первый шаг. Если вы завершили диагностику, вместе с заявкой отправим ваши ответы и рекомендации в Telegram специалисту FaktOps.</p>
+      <a href="https://t.me/Pavel_Architect" target="_blank" rel="noopener noreferrer">Написать в Telegram ↗</a>
+    </div>
+    <form class="ym-hide-content ym-disable-submit" action="/api/lead" method="post">
+      <input type="hidden" name="scenario" value="Разбор 20 мин · Обсудим вашу задачу?">
+      <input type="hidden" name="note" value="Страница: https://faktops.ru/diagnostika.html">
+      <input hidden name="website" autocomplete="off" tabindex="-1">
+      <label>Телефон или Telegram<input required type="text" name="contact" maxlength="160" placeholder="+7 … или @username" autocapitalize="off" spellcheck="false"></label>
+      <label class="fo-consent"><input required type="checkbox" name="consent" value="yes"><span>Согласен на обработку данных заявки для обратной связи и передачу уведомления через Telegram. <a href="/privacy.html" target="_blank" rel="noopener">Обработка данных</a></span></label>
+      <button type="submit" disabled>Записаться на разбор</button>
+      <p role="status" aria-live="polite">Свяжемся с вами, чтобы выбрать время созвона.</p>
+      <noscript>Включите JavaScript или напишите в Telegram.</noscript>
+    </form>
+  </section>
+</div>
+<!-- review:end --></main>
+<script>
+(() => {
+  // Each symptom points to a specific catalogue page and a measurable outcome.
+  const areas = [
+    ['Продажи','sales',[
+      ['Заявки остаются без ответа','unhandled_leads','Необработанные заявки','доля заявок без ответа'],
+      ['Забываем перезвонить','callbacks','Обещанные обратные звонки','доля просроченных звонков'],
+      ['Долго готовим предложения','proposal_generation','Подготовка коммерческих предложений','время от запроса до отправки предложения']]],
+    ['Поддержка клиентов','customer_service',[
+      ['Клиенты обращаются повторно','repeat_contacts','Повторные обращения и жалобы','доля повторных обращений по одной теме'],
+      ['Вопросы остаются нерешёнными','unresolved_issues','Нерешённые вопросы клиентов','доля вопросов без решения к сроку'],
+      ['Операторы долго ищут ответы','support_assistant','ИИ-ассистент поддержки','время до первого полезного ответа']]],
+    ['Документы','documents',[
+      ['Переносим данные вручную','field_extraction','Извлечение данных из документов','минуты на ввод одного документа'],
+      ['Пропускаем спорные условия','contract_review','Проверка договоров','число пропущенных отклонений на 100 договоров'],
+      ['Сверяем счета и накладные','invoice_document_check','Сверка счетов и накладных','время на сверку одной поставки']]],
+    ['Закупки и запасы','procurement',[
+      ['Сложно сравнить поставщиков','supplier_comparison','Сравнение предложений поставщиков','время на сравнение предложений'],
+      ['Один товар называется по-разному','sku_matching','Сопоставление номенклатур','доля позиций, требующих ручной сверки'],
+      ['Товар заканчивается неожиданно','demand_forecast','Прогнозирование потребности','число дней без товара за месяц']]],
+    ['Операции и финансы','operations',[
+      ['Не сходятся оплаты и счета','payment_reconciliation','Сверка оплат и счетов','число невыясненных платежей к концу дня'],
+      ['Теряем данные между системами','system_sync','Контроль обмена между системами','доля записей с расхождениями'],
+      ['Тратим много времени на отчёты','management_reporting','Управленческие отчёты','часы на подготовку одного отчёта']]],
+    ['Знания и регламенты','knowledge',[
+      ['Не можем найти инструкцию','corporate_search','Корпоративная база знаний','время поиска правильного ответа'],
+      ['Инструкции противоречат друг другу','document_conflicts','Поиск противоречий','число нерешённых противоречий'],
+      ['Сотрудники пропускают шаги','policy_compliance','Контроль соблюдения регламентов','доля случаев с пропущенными шагами']]]
+  ];
+  const answers = [];
+  const questions = [
+    ['Где больше всего ручной работы?', areas.map(a => a[0])],
+    ['Что мешает больше всего?', []],
+    ['Как часто возникает эта задача?', ['Много раз в день','Несколько раз в неделю','Раз в месяц или реже','Пока не считали']],
+    ['Где хранятся данные по задаче?', ['В CRM, 1С или другой системе','В таблицах и документах','В письмах, чатах или звонках','Единой истории нет']],
+    ['Что произойдёт при ошибке?', ['Легко исправим внутри команды','Клиент получит неверный ответ','Есть риск потерять деньги или данные','Пока трудно оценить']]
+  ];
+  const box = document.querySelector('#quiz');
+  let step = 0;
+  let report = '';
+  function render(move = true) {
+    if (step === questions.length) {
+      result();
+    } else {
+      report = '';
+      if (step === 1) questions[1][1] = areas[answers[0]][2].map(a => a[0]);
+      const [title, options] = questions[step];
+      box.innerHTML = `<div class="rail"><span>Вопрос ${step+1} из 5</span>${questions.map((_,i)=>`<i class="${i<=step?'done':''}"></i>`).join('')}</div>
+        <h2 tabindex="-1" id="question">${title}</h2>
+        <div class="options">${options.map((text,i)=>`<button type="button" class="${answers[step]===i?'selected':''}" data-choice="${i}">${text}</button>`).join('')}</div>
+        ${step?'<button class="back" data-back>← Назад</button>':''}`;
+    }
+    if (move) {
+      box.querySelector('h2').focus({preventScroll:true});
+      box.scrollIntoView({behavior:'instant'});
+    }
+  }
+  function result() {
+    const [area,issue,freq,data,risk] = answers;
+    const [,domain,tasks] = areas[area];
+    const [,slug,name,metric] = tasks[issue];
+    const audit = ['operations/manual_work_audit','Поиск ручных операций'];
+    const extra = data===3 || freq>=2 ? audit : risk>0 && slug!=='policy_compliance'
+      ? ['knowledge/policy_compliance','Контроль соблюдения регламентов']
+      : data===0 && slug!=='system_sync' ? ['operations/system_sync','Контроль обмена между системами']
+      : data===1 && slug!=='field_extraction' ? ['documents/field_extraction','Извлечение данных из документов']
+      : data===2 && slug!=='corporate_search' ? ['knowledge/corporate_search','Поиск по базе знаний'] : audit;
+    const start = data===3 ? 'По первым записям оцените частоту задачи и время на неё.' : ['Сравните 30 недавних случаев с результатом пробной обработки.','Разберите десять последних случаев вместе с исполнителем.','Сначала оцените годовые затраты времени и цену одной ошибки. Для редкой задачи может хватить чек-листа.','Неделю записывайте число случаев и время работы по каждому.'][freq];
+    const source = ['Возьмите выгрузку из системы без прямого доступа к ней.','Соберите примеры в одной таблице и отметьте обязательные поля.','Подготовьте обезличенные фрагменты обращений и проверенные ответы.','Заведите журнал с датой, ответственным и результатом каждого случая.'][data];
+    const guard = ['Выборочно проверяйте результат и фиксируйте исправления.','Пусть сотрудник проверяет каждый ответ до отправки клиенту.','Тестируйте на копии данных. Платежи и изменения подтверждает сотрудник.','Начните с подсказок без права менять данные. Разберите с командой последствия ошибок.'][risk];
+    const why = {
+      'operations/manual_work_audit':'Замерьте ручную работу, чтобы сравнить стоимость внедрения с возможной экономией.',
+      'knowledge/policy_compliance':'Для важных действий задайте правила проверки и назначьте ответственного.',
+      'operations/system_sync':'Проверьте, все ли записи доходят до нужной системы без потерь и дублей.',
+      'documents/field_extraction':'Сначала соберите нужные поля из разных документов в одну таблицу.',
+      'knowledge/corporate_search':'Соберите проверенные ответы и инструкции, чтобы сотрудникам было проще их находить.'
+    }[extra[0]];
+    const summary = questions.map((q,i)=>q[1][answers[i]]);
+    report = [summary.join(' · '),'Решения: '+name+' и '+extra[1],'Метрика: '+metric,start,source,guard].join('\n');
+    box.innerHTML = `<div class="eyebrow">Ваш результат</div><h2 tabindex="-1" id="question">${name}</h2>
+      <p class="summary">${summary.join(' · ')}</p>
+      <div class="options"><a href="/solutions/${domain}/${slug}/" target="_blank" rel="noopener"><span><small>Основное решение</small>${name}</span></a>
+      <a href="/solutions/${extra[0]}/" target="_blank" rel="noopener"><span><small>Дополнительно</small>${extra[1]}</span></a></div>
+      <p style="margin-top:14px"><b>Почему второе решение?</b> ${why}</p>
+      <div class="plan"><h3>С чего начать</h3><p>${data===3?source+' '+start:start+' '+source}</p><p>${guard}</p><p><b>Показатель для сравнения до и после</b> — ${metric}.</p></div>
+      <a class="btn primary" href="#review">Обсудить результат бесплатно ↓</a>
+      <button class="back" data-back>Изменить ответы</button> · <button class="back" data-reset>Начать заново</button>`;
+  }
+  box.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button.hasAttribute('data-reset')) { answers.length = 0; step = 0; }
+    else if (button.hasAttribute('data-back')) step--;
+    else {
+      const choice = Number(button.dataset.choice);
+      if (choice !== answers[step]) answers.length = step;
+      answers[step++] = choice;
+    }
+    render();
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelector('#review form').addEventListener('formdata', event => {
+      if (!report) return;
+      const fields = event.formData;
+      fields.set('scenario', 'Разбор 20 мин · Мини-диагностика · '+areas[answers[0]][0]);
+      fields.set('note', fields.get('note')+'\n'+report);
+    });
+  });
+  render(false);
+})();
+</script>
+</body>
+</html>

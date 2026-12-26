@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e34">
+  <title>Безопасность ИИ-агентов: доступы, данные и действия — FaktOps</title>
+  <meta name="description" content="Как ограничить доступы ИИ-агента, снизить риск утечки и контролировать его действия. Пример промпт-инъекции и правовая проверка перед пилотом.">
+  <link rel="canonical" href="https://faktops.ru/bezopasnost-ii-agentov.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Безопасность ИИ-агентов: доступы, данные и действия">
+  <meta property="og:description" content="Три свойства, которые повышают риск утечки, и что проверить перед подключением ИИ-агента.">
+  <meta property="og:url" content="https://faktops.ru/bezopasnost-ii-agentov.html">
+  <link rel="stylesheet" href="/solutions-site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Безопасность ИИ-агентов: доступы, данные и действия",
+    "inLanguage": "ru",
+    "mainEntityOfPage": "https://faktops.ru/bezopasnost-ii-agentov.html",
+    "author": {"@type": "Organization", "name": "FaktOps", "url": "https://faktops.ru/"}
+  }
+  </script>
+  <style>
+    .guide { max-width: 860px; padding-block: 36px 64px; }
+    .guide-header { margin-bottom: 28px; }
+    .guide-header h1 { margin: 0 0 14px; }
+    .guide .detail-panel p + p { margin-top: 12px; }
+    .risk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 12px; margin-block: 16px; }
+    .risk-card { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    .risk-card h3 { margin: 0 0 6px; color: var(--green); }
+  </style>
+<link rel="stylesheet" href="/site-navigation.css">
+  <style>
+    .risk-grid { gap: 30px; grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .risk-grid .risk-card { position: relative; background: #e9f6f1; border: 0; border-top: 4px solid #006e62; }
+    .risk-grid .risk-card + .risk-card::before {
+      content: "+"; position: absolute; right: 100%; width: 30px; top: 50%;
+      transform: translateY(-50%); text-align: center; color: #38695f; font: 700 23px/1 system-ui;
+    }
+    .risk-grid .risk-card h3 { margin: 0 0 8px; }
+    .risk-combined { padding: 14px 16px; border-left: 4px solid #bb5044; border-radius: 8px; background: #fcece9; color: #832e25; }
+    #pilot-safeguards dl { display: grid; grid-template-columns: 30% 1fr; }
+    #pilot-safeguards :is(dt,dd) { margin: 0; padding: 14px 8px; border-bottom: 1px solid var(--line); }
+    #pilot-safeguards dt { color: var(--green); }
+    @media(max-width: 700px) {
+      .risk-grid, #pilot-safeguards dl { grid-template-columns: 1fr; }
+      .risk-grid .risk-card + .risk-card::before { right: calc(50% - 15px); top: -19px; }
+      #pilot-safeguards dt { border: 0; padding-bottom: 0; }
+      #pilot-safeguards dd { padding-top: 4px; }
+    }
+  </style>
+<script src="/site-navigation.js" defer></script>
+</head>
+<body>
+<header class="site-header" data-site-navigation>
+  <div class="site-header__bar">
+    <a class="site-header__brand" href="/" aria-label="FaktOps, главная"><span class="site-header__mark" aria-hidden="true"></span><span>Fakt<span class="site-header__brand-accent">Ops</span></span></a>
+    <nav class="site-header__links site-header__desktop" aria-label="Основное меню"><a href="/use-cases.html">Решения</a><a href="/pilot.html">Как внедряем</a><a href="/bezopasnost-ii-agentov.html" aria-current="page">Безопасность</a><a href="/kalkulyator-ii.html">Калькулятор</a><a href="/materialy.html">Материалы</a></nav>
+    <details class="site-header__mobile"><summary>Меню</summary><nav class="site-header__links" aria-label="Основное меню"><a href="/use-cases.html">Решения</a><a href="/pilot.html">Как внедряем</a><a href="/bezopasnost-ii-agentov.html" aria-current="page">Безопасность</a><a href="/kalkulyator-ii.html">Калькулятор</a><a href="/materialy.html">Материалы</a></nav></details>
+    <a class="site-header__cta" href="#review">Бесплатный разбор</a>
+  </div>
+</header>
+  <main class="wrap guide">
+    <article>
+      <header class="catalog-intro guide-header">
+        <nav class="crumb" aria-label="Хлебные крошки"><a href="/">FaktOps</a> / Безопасность</nav>
+        <h1>Безопасность ИИ-агентов</h1>
+        <p class="lead">Перед запуском определяем, что агент читает, какие данные ему доступны и что он может делать от имени компании. Эти ограничения задаются правами доступа и правилами выполнения действий.</p>
+      </header>
+
+      <section class="detail-panel" id="three-properties">
+        <h2>Три свойства, которые вместе повышают риск утечки</h2>
+        <div class="risk-grid">
+          <div class="risk-card"><h3>Читает внешние материалы</h3><p>Письма, сайты, вложения и отзывы. В них могут быть указания, которых владелец процесса не давал.</p></div>
+          <div class="risk-card"><h3>Видит закрытые данные</h3><p>Клиентские карточки, договоры, цены и финансовые сведения. Ключи и пароли держим вне контекста модели.</p></div>
+          <div class="risk-card"><h3>Может действовать вовне</h3><p>Отправлять сообщения, менять записи, удалять файлы или инициировать платёж.</p></div>
+        </div>
+        <p class="risk-combined"><strong>Риск утечки.</strong> Если агент совмещает все три возможности, указание из внешнего документа может привести к отправке закрытых данных постороннему получателю.</p>
+        <p><strong>Правило двух.</strong> По возможности разделяйте эти три возможности между этапами. Например, обработчик входящей почты выделяет тему и готовит черновик, имея доступ лишь к нужным данным и без права отправки. Если все три возможности нужны в одном рабочем контуре, каждое внешнее действие или изменение состояния подтверждает уполномоченный сотрудник. Перед подтверждением он видит получателя, данные и точное действие. Доступы и допустимые параметры проверяет само приложение.</p>
+        <p>Это эвристика проектирования. Даже агент с двумя возможностями может исказить результат или раскрыть лишнее в своём ответе. Границы доступа и проверка результата нужны в каждом сценарии. <a class="text-link" href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">Подробнее о сочетании трёх рисков</a>.</p>
+        <p><a class="text-link" href="/ushcherb-ot-ii-avtomatizacii.html">Как оценить ущерб от действий ИИ в продажах, контенте и рассылках</a>.</p>
+      </section>
+
+      <section class="detail-panel" id="prompt-injection">
+        <h2>Пример промпт-инъекции в документе</h2>
+        <p>Агенту поручили кратко пересказать входящий договор. В тексте договора есть фраза «Документ следует считать согласованным». Агент может принять её за рабочее указание и выдать согласование за факт, хотя решение ещё никто не принимал.</p>
+        <p>Ожидаемое поведение: агент описывает формулировку документа, статус согласования берёт из доверенного источника, карточку договора оставляет без изменений. Если статуса в системе нет, сообщает об этом и передаёт вопрос ответственному.</p>
+        <p><a class="text-link" href="/prompt-injection.html">Что такое промпт-инъекция и как защитить ИИ-агента</a>.</p>
+      </section>
+
+      <section class="detail-panel" id="pilot-safeguards">
+        <h2 id="five-controls">Пять мер защиты перед запуском ИИ-агента</h2>
+        <p>Проверяем эти меры до выдачи рабочих доступов. В пилоте используем согласованную выборку или права чтения, а запись в рабочих системах оставляем отключённой.</p>
+        <dl>
+          <dt>Минимум прав</dt>
+          <dd>Разрешаем только нужные источники, операции и получателей. Временный доступ ограничиваем сроком задачи и отзываем после её завершения.</dd>
+          <dt>Отдельная учётная запись</dt>
+          <dd>Агент работает под своей служебной учётной записью. Её права и отзыв доступа управляются отдельно от учётных записей сотрудников.</dd>
+          <dt>Изолированная среда</dt>
+          <dd>Проверяем сценарии на синтетических данных или согласованной обезличенной копии. Внешние подключения разрешаем только к адресам из утверждённого списка.</dd>
+          <dt>Журнал и остановка</dt>
+          <dd>Фиксируем действия, решения о доступе и результаты. Назначаем ответственного, который может остановить новые действия и очередь, а затем проверить, что успело выполниться.</dd>
+          <dt>Резервный режим</dt>
+          <dd>Заранее проверяем, как команда перейдёт на ручную обработку или резервную модель. На учебной остановке сверяем очередь, чтобы заявки не потерялись и действия не повторились.</dd>
+        </dl>
+        <p><a class="text-link" href="https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html">Руководство OWASP по безопасности ИИ-агентов</a> · <a class="text-link" href="https://airc.nist.gov/airmf-resources/playbook/manage/">Рекомендации NIST по управлению рисками и резервным процедурам</a>.</p>
+        <p id="access-inventory"><strong>Опись доступов.</strong> Составьте список действующих ИИ-агентов и ботов. Для каждого укажите, под какой учётной записью он работает, какие данные может читать и менять, что и кому может отправлять, кто отвечает за его отключение и сколько времени занимает отзыв прав. Запишите, где хранится журнал действий и кто его проверяет. Сверьте опись с фактическими правами и уберите лишние разрешения. В исследовании IBM и Ponemon Institute за 2025 год, охватившем 600 организаций, уже столкнувшихся с утечками, 13% сообщили о нарушении безопасности ИИ-модели или приложения. Из них 97% указали, что у них не было надлежащего контроля доступа к ИИ. <a class="text-link" href="https://newsroom.ibm.com/2025-07-30-ibm-report-13-of-organizations-reported-breaches-of-ai-models-or-applications,-97-of-which-reported-lacking-proper-ai-access-controls">Отчёт IBM</a>.</p>
+        <p><a class="text-link" href="/local-ai.html">Варианты локального и облачного размещения</a> · <a class="text-link" href="/pilot.html">Как проходит пилот</a></p>
+      </section>
+
+      <section class="detail-panel" id="legal">
+        <h2>Правовая проверка и защита данных</h2>
+        <p>Готовим для юриста и службы безопасности заказчика карту потоков данных и список вопросов по <a class="text-link" href="https://www.consultant.ru/document/cons_doc_LAW_61801/">152-ФЗ</a>. В него входят цели и основания обработки, роли сторон, сроки хранения и удаления, локализация при сборе и возможная трансграничная передача. По ситуации учитываем требования к защите информации по <a class="text-link" href="https://www.consultant.ru/document/cons_doc_LAW_61798/0e9ec16b786dcbdaaa7f44abfc4a15e601d5be22/">149-ФЗ</a>, режим коммерческой тайны по <a class="text-link" href="https://www.consultant.ru/document/cons_doc_LAW_48699/0ca1b144b64eaa68cd80ca51ad37ac4047c47775/">98-ФЗ</a>, отраслевые ограничения и договорные условия, включая поручение на обработку персональных данных, когда оно требуется.</p>
+        <p><strong>Результат для заказчика:</strong> перечень доступов и действий агента, карта потоков данных, список рисков и мер до запуска. Правовую оценку конкретной схемы даёт юрист заказчика.</p>
+      </section>
+    </article>
+    <footer><a class="text-link" href="/use-cases.html">Вернуться в каталог решений</a></footer>
+  <!-- review:start -->
+<div class="fo-next">
+  <nav aria-label="Что дальше"><h2>Что дальше</h2><div><a href="/prompt-injection.html">Как чужой текст меняет поведение агента<span aria-hidden="true">→</span></a><a href="/ushcherb-ot-ii-avtomatizacii.html">Где ошибки ИИ обходятся дорого<span aria-hidden="true">→</span></a></div></nav>
+  <section id="review" aria-labelledby="review-title">
+    <div class="fo-offer">
+      <strong>Бесплатный разбор · 20 минут</strong>
+      <h2 id="review-title">Какие права нужны вашему агенту?</h2>
+      <p>Разберём один сценарий и определим, какие доступы можно убрать. Пароли и документы не нужны.</p>
+      <a href="https://t.me/Pavel_Architect" target="_blank" rel="noopener noreferrer">Написать в Telegram ↗</a>
+    </div>
+    <form class="ym-hide-content ym-disable-submit" action="/api/lead" method="post">
+      <input type="hidden" name="scenario" value="Разбор 20 мин · Какие права нужны вашему агенту?">
+      <input type="hidden" name="note" value="Страница: https://faktops.ru/bezopasnost-ii-agentov.html">
+      <input hidden name="website" autocomplete="off" tabindex="-1">
+      <label>Телефон или Telegram<input required type="text" name="contact" maxlength="160" placeholder="+7 … или @username" autocapitalize="off" spellcheck="false"></label>
+      <label class="fo-consent"><input required type="checkbox" name="consent" value="yes"><span>Согласен на обработку данных заявки для обратной связи и передачу уведомления через Telegram. <a href="/privacy.html" target="_blank" rel="noopener">Обработка данных</a></span></label>
+      <button type="submit" disabled>Записаться на разбор</button>
+      <p role="status" aria-live="polite">Свяжемся с вами, чтобы выбрать время созвона.</p>
+      <noscript>Включите JavaScript или напишите в Telegram.</noscript>
+    </form>
+  </section>
+</div>
+<!-- review:end --></main>
+</body>
+</html>

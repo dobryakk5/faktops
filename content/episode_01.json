@@ -2,38 +2,202 @@
   "voiceover": "voice.wav",
   "subtitles": "subs.ass",
   "freesound": {
-    "sfx_newspaper.mp3": {"id": 360646, "max_duration": 4}
+    "sfx_newspaper.mp3": {
+      "id": 360646,
+      "max_duration": 4
+    }
   },
-  "fonts": {"serif": "fonts/PTSerif-Bold.ttf", "mono": "fonts/JetBrainsMono-Bold.ttf"},
+  "fonts": {
+    "serif": "fonts/PTSerif-Bold.ttf",
+    "mono": "fonts/JetBrainsMono-Bold.ttf"
+  },
   "scenes": [
     {
-      "file": "frame1.png", "frames": 90, "motion": "none",
-      "headline": "ИСЧЕЗНУВШИЕ КЛИЕНТЫ", "headline_height": 152,
+      "file": "frame1.png",
+      "frames": 117,
+      "motion": "none",
+      "headline": "ИСЧЕЗНУВШИЕ КЛИЕНТЫ",
+      "headline_height": 112,
       "narration": "У Бориса начали исчезать клиенты.",
-      "sfx": [{"file": "sfx_newspaper.mp3", "volume": 0.30}]
+      "sfx": [
+        {
+          "file": "sfx_newspaper.mp3",
+          "volume": 0.3
+        }
+      ],
+      "headline_text_only": true,
+      "steam_origin": [
+        124,
+        1443
+      ],
+      "paper_motion": {
+        "kind": "circle",
+        "bounds": [
+          620,
+          1257,
+          307,
+          196
+        ],
+        "start": 1.25
+      }
     },
     {
-      "file": "frame2.png", "frames": 150, "motion": "none",
-      "headline": "ОБЕЩАЛИ ПЕРЕЗВОНИТЬ.\nНО ЭТО НЕ ТОЧНО", "headline_height": 152,
+      "file": "frame2.png",
+      "frames": 183,
+      "motion": "none",
+      "headline": "ОБЕЩАЛИ ПЕРЕЗВОНИТЬ.\nНО ЭТО НЕ ТОЧНО",
+      "headline_height": 230,
       "narration": "Менеджеры обещали перезвонить. Иногда даже перезванивали.",
-      "sfx": [{"file": "sfx_phone.wav", "volume": 0.25}]
+      "sfx": [
+        {
+          "file": "sfx_phone.wav",
+          "volume": 0.25
+        }
+      ],
+      "steam_origin": [
+        219,
+        1318
+      ]
     },
     {
-      "file": "frame3.png", "frames": 210, "motion": "none",
-      "headline": "ТЕМ ВРЕМЕНЕМ У АРКАДИЯ", "headline_height": 152,
-      "narration": "А у Аркадия FaktOps сам сверял обещания в разговорах с историей звонков."
+      "file": "frame3.png",
+      "frames": 222,
+      "motion": "none",
+      "headline": "КОМУ НЕ ПЕРЕЗВОНИЛИ",
+      "headline_height": 104,
+      "narration": "А у Аркадия FaktOps сам сверял обещания в разговорах с историей звонков.",
+      "sfx": [
+        {
+          "file": "sfx_newspaper.mp3",
+          "volume": 0.1
+        }
+      ],
+      "steam_origin": [
+        390,
+        680
+      ],
+      "paper_motion": {
+        "kind": "clouds",
+        "bounds": [
+          430,
+          1070,
+          224,
+          132
+        ],
+        "sky": [
+          [
+            65,
+            20
+          ],
+          [
+            146,
+            20
+          ],
+          [
+            220,
+            12
+          ],
+          [
+            200,
+            72
+          ],
+          [
+            177,
+            81
+          ],
+          [
+            163,
+            62
+          ],
+          [
+            147,
+            84
+          ],
+          [
+            129,
+            71
+          ],
+          [
+            115,
+            90
+          ],
+          [
+            101,
+            73
+          ],
+          [
+            94,
+            80
+          ],
+          [
+            90,
+            32
+          ],
+          [
+            86,
+            69
+          ],
+          [
+            76,
+            73
+          ],
+          [
+            59,
+            59
+          ],
+          [
+            36,
+            68
+          ]
+        ]
+      }
     },
     {
-      "file": "frame4.png", "frames": 60, "motion": "none",
-      "headline": "ЗАТЕСТИМ.", "headline_height": 86,
-      "narration": "Затестим, — решил Борис."
+      "file": "frame4.png",
+      "frames": 108,
+      "motion": "none",
+      "headline": "ЗАТЕСТИМ.",
+      "headline_height": 152,
+      "narration": "Затестим, — решил Борис.",
+      "headline_text_only": true,
+      "sfx": [
+        {
+          "file": "sfx_stamp_soft.wav",
+          "volume": 0.17
+        }
+      ],
+      "steam_origin": [
+        87,
+        1373
+      ]
     },
     {
-      "file": "frame5.png", "frames": 240, "motion": "none",
-      "headline": "ПРОПАВШИЕ НАЙДЕНЫ", "headline_height": 86,
-      "steam_origin": [252, 1296],
-      "narration": "Борис собирался искать новых клиентов. Оказалось, сначала стоило перезвонить старым.",
-      "sfx": [{"file": "sfx_newspaper.mp3", "volume": 0.18}]
+      "file": "frame5.png",
+      "frames": 240,
+      "motion": "none",
+      "headline": "ПРОПАВШИЕ КЛИЕНТЫ НАЙДЕНЫ",
+      "headline_height": 152,
+      "steam_origin": [
+        76,
+        1378
+      ],
+      "narration": "Пропавшие клиенты найдены. Всё это время они находились на другом конце телефонной линии.",
+      "sfx": [
+        {
+          "file": "sfx_newspaper.mp3",
+          "volume": 0.18
+        }
+      ],
+      "paper_motion": {
+        "kind": "circle",
+        "bounds": [
+          618,
+          1563,
+          350,
+          97
+        ],
+        "start": 1.35
+      }
     }
   ]
 }

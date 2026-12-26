@@ -31,14 +31,19 @@ python3 -m content plan --week 2026-12-21 --regions 213 --output content/FIRST_C
 
 Положите свою раскадровку в `manifest.json` рядом с кадрами в папке `--assets`. Если файла нет, сборщик использует [episode_01.json](./episode_01.json). Явно переданный `--manifest` имеет приоритет.
 
-Для текущего черновика с Борисом первая команда проверяет материалы, вторая собирает выпуск, третья выводит отдельно финальную сцену с Борисом.
+Для редакции «Исчезнувших клиентов» из интеграционного комплекта используйте `content/.local/episode-01-archive`. [Композиционная раскадровка](episodes/001_missing_clients/storyboard.json) хранит планы, ракурсы и референсы. [Монтажный манифест](episode_01.json) задаёт титры, звук и параметры рендера.
 
 ```sh
-episode=content/.local/episode-01-25s
-python3 -m content.conveyer --assets "$episode" --check
-python3 -m content.conveyer --assets "$episode" --output "$episode/faktops-episode-01-25s.mp4"
-python3 -m content.conveyer --assets "$episode" --scene 5 --output "$episode/scene-05.mp4"
+episode=content/.local/episode-01-archive
+storyboard=content/episodes/001_missing_clients/storyboard.json
+python3 -m content.validate_storyboard "$storyboard" --history content/episodes/index.json --assets-root content
+python3 -m content.preview_contact_sheet "$storyboard" --assets "$episode" --output "$episode/contact-sheet.png"
+python3 -m content.conveyer --assets "$episode" --storyboard "$storyboard" --without-narration --check
+python3 -m content.conveyer --assets "$episode" --storyboard "$storyboard" --without-narration --output "$episode/faktops-episode-01-preview.mp4"
+python3 -m content.conveyer --assets "$episode" --storyboard "$storyboard" --output "$episode/faktops-episode-01.mp4"
 ```
+
+Для полного выпуска используется синхронизированная дорожка `voice.wav`. Другую запись можно передать как `--voiceover`. Ссылка на [текст диктора](episode_01_prompts.md#озвучка-целиком). Сборщик поддерживает аудиоформаты, которые читает FFmpeg.
 
 `--check` локально проверяет кадры, шрифты, размещение надписей, озвучку и тайминги эффектов. Пропущенные необязательные звуки выводятся в терминал. В этом режиме нет загрузок, платной генерации и кодирования видео.
 
@@ -48,12 +53,12 @@ python3 -m content.conveyer --assets "$episode" --scene 5 --output "$episode/sce
 
 ## Просмотр отдельной сцены
 
-[Пять промптов и реплики диктора](./episode_01_prompts.md) соответствуют файлам `frame1.png`–`frame5.png`. Для отдельной сцены укажите файл реплики через `--voiceover` или поле `voiceover` самой сцены. Без этих настроек сборщик ищет `voiceN.wav`, затем берёт фрагмент общей обработанной записи по границам сцены. Для сцены 5 это 17–25 с выпуска. Субтитры всего выпуска при таком просмотре отключены. По умолчанию результат записывается в `scene_05.mp4` в текущей папке.
+[Пять промптов и реплики диктора](./episode_01_prompts.md) соответствуют файлам `frame1.png`–`frame5.png`. Для отдельной сцены укажите файл реплики через `--voiceover` или поле `voiceover` самой сцены. Без этих настроек сборщик ищет `voiceN.wav`, затем берёт фрагмент общей обработанной записи по границам сцены. Для сцены 5 это 21–29 с выпуска. Субтитры всего выпуска при таком просмотре отключены. По умолчанию результат записывается в `scene_05.mp4` в текущей папке.
 
 ```sh
 python3 -m content.conveyer --scene 5 \
-  --assets content/.local/episode-01-25s \
-  --output content/.local/episode-01-25s/scene-05.mp4
+  --assets content/.local/episode-01-archive \
+  --output content/.local/episode-01-archive/scene-05.mp4
 ```
 
 Сборщик подрезает паузы по краям записи, выравнивает громкость и сводит голос с эффектами. Для небольшой подгонки он может ускорить реплику до 10%. Если этого мало, сборка сообщает длительность реплики и сцены. Исходная запись сохраняется. Поля `steam_origin`, `note.bounds` и позиции штампа в раскадровке заданы в пикселях 1080 × 1920. При замене композиции их нужно сверить с новой иллюстрацией.

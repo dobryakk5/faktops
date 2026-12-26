@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e34">
+  <title>Как измерить эффект от внедрения ИИ — 5 показателей | FaktOps</title>
+  <meta name="description" content="Как сравнить работу до и после внедрения ИИ по срокам, качеству, полной стоимости, рискам и готовности команды. Пример расчёта на 500 заявках.">
+  <link rel="canonical" href="https://faktops.ru/effekt-ot-vnedreniya-ii.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Как измерить эффект от внедрения ИИ">
+  <meta property="og:description" content="Пять показателей для оценки пилота и пример расчёта экономии на обработке заявок.">
+  <meta property="og:url" content="https://faktops.ru/effekt-ot-vnedreniya-ii.html">
+  <link rel="stylesheet" href="/solutions-site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Как измерить эффект от внедрения ИИ",
+    "inLanguage": "ru",
+    "mainEntityOfPage": "https://faktops.ru/effekt-ot-vnedreniya-ii.html",
+    "author": {"@type": "Organization", "name": "FaktOps", "url": "https://faktops.ru/"}
+  }
+  </script>
+  <style>
+    .effect { max-width: 960px; padding-block: 36px 64px; }
+    .effect header { margin-bottom: 28px; }
+    .effect h1 { margin-bottom: 14px; }
+    .effect p + p { margin-top: 12px; }
+    .effect table { width: 100%; border-collapse: separate; border-spacing: 0 6px; line-height: 1.5; }
+    .effect th, .effect td { padding: 14px; text-align: left; vertical-align: top; }
+    .effect thead th { background: var(--deep); color: white; }
+    .effect tr > :first-child { border-radius: 10px 0 0 10px; }
+    .effect tr > :last-child { border-radius: 0 10px 10px 0; }
+    .effect tbody th { background: #dff5eb; color: #075c50; }
+    .effect tbody td { background: #f2f6f5; }
+    .effect tbody td:last-child { background: #fff0e9; color: #843321; width: 36%; }
+    .effect td strong { display: none; }
+    .effect .balance { background: var(--deep); color: white; padding: 18px; border-radius: 12px; }
+    .effect .balance strong { color: var(--mint); }
+    @media(max-width: 700px) {
+      .effect table, .effect tbody, .effect tr { display: block; }
+      .effect thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+      .effect tbody tr { margin-top: 14px; border-radius: 12px; overflow: hidden; }
+      .effect tbody tr > * { display: block; border-radius: 0; }
+      .effect tbody td:last-child { width: 100%; }
+      .effect td strong { display: block; font-size: .9rem; margin-bottom: 4px; }
+    }
+  </style>
+<link rel="stylesheet" href="/site-navigation.css">
+<script src="/site-navigation.js" defer></script>
+</head>
+<body>
+<header class="site-header" data-site-navigation>
+  <div class="site-header__bar">
+    <a class="site-header__brand" href="/" aria-label="FaktOps, главная"><span class="site-header__mark" aria-hidden="true"></span><span>Fakt<span class="site-header__brand-accent">Ops</span></span></a>
+    <nav class="site-header__links site-header__desktop" aria-label="Основное меню"><a href="/use-cases.html">Решения</a><a href="/pilot.html">Как внедряем</a><a href="/bezopasnost-ii-agentov.html">Безопасность</a><a href="/kalkulyator-ii.html">Калькулятор</a><a href="/materialy.html" aria-current="location">Материалы</a></nav>
+    <details class="site-header__mobile"><summary>Меню</summary><nav class="site-header__links" aria-label="Основное меню"><a href="/use-cases.html">Решения</a><a href="/pilot.html">Как внедряем</a><a href="/bezopasnost-ii-agentov.html">Безопасность</a><a href="/kalkulyator-ii.html">Калькулятор</a><a href="/materialy.html" aria-current="location">Материалы</a></nav></details>
+    <a class="site-header__cta" href="#review">Бесплатный разбор</a>
+  </div>
+</header>
+  <main class="wrap effect">
+    <article>
+      <header class="catalog-intro">
+        <nav class="crumb" aria-label="Хлебные крошки"><a href="/">FaktOps</a> / <a href="/materialy.html">Материалы</a> / Эффект от внедрения ИИ</nav>
+        <h1>Как измерить эффект от внедрения ИИ</h1>
+        <p class="lead">Бот готовит предложение за минуту, а клиент по-прежнему ждёт его два дня. Всё это время заявка стоит в очереди на согласование скидки. Чтобы понять пользу ИИ, проследите путь заявки от первого обращения до результата у клиента.</p>
+      </header>
+      <section class="detail-panel" id="baseline">
+        <h2>С чем сравнивать результат пилота</h2>
+        <p>Выберите событие, которое завершает процесс. Для отдела продаж это может быть получение клиентом согласованного предложения. Для поддержки — решение вопроса, подтверждённое клиентом.</p>
+        <p>До запуска зафиксируйте исходные показатели и порог успеха. Для сравнения возьмите заявки одинаковой сложности из тех же каналов за сопоставимые периоды. Отдельно посчитайте долю незавершённых заявок, иначе зависшие задачи выпадут из оценки сроков.</p>
+      </section>
+      <section class="detail-panel" id="metrics">
+        <h2 id="metrics-title">Пять показателей для решения о внедрении</h2>
+        <table role="table" aria-labelledby="metrics-title">
+          <thead role="rowgroup">
+            <tr role="row"><th scope="col" role="columnheader">Показатель</th><th scope="col" role="columnheader">Что проверить</th><th scope="col" role="columnheader">Когда остановить расширение</th></tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader">Полный срок</th>
+              <td role="cell"><strong aria-hidden="true">Что проверить</strong>Сколько времени проходит от обращения до результата, включая ожидание и согласования? Сравните медиану и срок для самых долгих 10% заявок.</td>
+              <td role="cell"><strong aria-hidden="true">Когда остановить расширение</strong>Бот отвечает быстрее, но клиент ждёт столько же или очередь растёт на следующем шаге.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">Качество</th>
+              <td role="cell"><strong aria-hidden="true">Что проверить</strong>Сколько исправлений, возвратов и жалоб приходится на 100 заявок? Какие ошибки повторяются?</td>
+              <td role="cell"><strong aria-hidden="true">Когда остановить расширение</strong>Ускорение сопровождается ростом повторных обращений или критическими ошибками.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">Полная стоимость</th>
+              <td role="cell"><strong aria-hidden="true">Что проверить</strong>Сколько стоит одна завершённая заявка с учётом труда, проверки, исправлений, модели, инфраструктуры и поддержки?</td>
+              <td role="cell"><strong aria-hidden="true">Когда остановить расширение</strong>Расходы на проверку и эксплуатацию поглощают экономию, а качество и сроки остаются прежними.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">Риск</th>
+              <td role="cell"><strong aria-hidden="true">Что проверить</strong>Сколько действий требовало подтверждения, сколько прошло проверку и сколько система заблокировала? Сверьте эти события с журналом.</td>
+              <td role="cell"><strong aria-hidden="true">Когда остановить расширение</strong>Действие прошло без обязательной проверки или по журналу нельзя установить, кто его одобрил.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">Готовность команды</th>
+              <td role="cell"><strong aria-hidden="true">Что проверить</strong>Сможет ли команда отработать день без ИИ? На учебном отключении проверьте, кто подхватит очередь и как учтёт уже выполненные действия.</td>
+              <td role="cell"><strong aria-hidden="true">Когда остановить расширение</strong>Сотрудники не могут продолжить работу вручную, теряют заявки или дублируют отправки.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="detail-panel" id="example">
+        <h2>Пример расчёта на 500 заявках в месяц</h2>
+        <p>Условный пример. До пилота компания тратила 150&nbsp;000 ₽ в месяц на обработку 500 завершённых заявок. После запуска тот же объём обошёлся в 95&nbsp;000 ₽ на основную работу, 20&nbsp;000 ₽ на проверку и исправления и 15&nbsp;000 ₽ на модель, сервер и поддержку.</p>
+        <p class="balance">Стоимость заявки снизилась с 300 до 260 ₽. <strong>Экономия за месяц — 20&nbsp;000 ₽</strong> при том же объёме. Если запуск стоил 120&nbsp;000 ₽ и экономия сохранится, простая окупаемость составит 6 месяцев.</p>
+        <p>В примере расходы на работу команды действительно снизились. Если сотрудники освободили время при прежней зарплате, учтите высвобождённые часы отдельно. Посмотрите, сколько дополнительных заявок команда смогла обработать за это время.</p>
+      </section>
+      <section class="detail-panel" id="decision">
+        <h2>Когда расширять пилот</h2>
+        <p>Для примера со скидкой можно договориться о такой цели. Сократить медианный срок отправки предложения с двух рабочих дней до одного, удержать долю возвратов в пределах 3% и подтверждать каждую нестандартную скидку у руководителя.</p>
+        <p>Если срок остался прежним, измерьте ожидание на каждом шаге согласования. Если хотя бы одна нестандартная скидка ушла без одобрения, приостановите автоматическую отправку и проверьте правила. Расширяйте пилот, когда достигнута цель и соблюдены ограничения.</p>
+        <p><a class="text-link" href="/pilot.html#acceptance">Критерии приёмки пилота</a> · <a class="text-link" href="/kalkulyator-ii.html">Расчёт окупаемости для пропущенных обращений</a></p>
+      </section>
+    </article>
+    <footer><a class="text-link" href="/materialy.html">Все материалы о внедрении ИИ</a></footer>
+  <!-- review:start -->
+<div class="fo-next">
+  <nav aria-label="Что дальше"><h2>Что дальше</h2><div><a href="/kalkulyator-ii.html">Рассчитать стоимость и окупаемость<span aria-hidden="true">→</span></a><a href="/pilot.html#pilot-plan">Как проходит пилот по неделям<span aria-hidden="true">→</span></a></div></nav>
+  <section id="review" aria-labelledby="review-title">
+    <div class="fo-offer">
+      <strong>Бесплатный разбор · 20 минут</strong>
+      <h2 id="review-title">Как понять, что пилот сработал?</h2>
+      <p>Выберем показатель, исходный замер и условие остановки для вашего процесса.</p>
+      <a href="https://t.me/Pavel_Architect" target="_blank" rel="noopener noreferrer">Написать в Telegram ↗</a>
+    </div>
+    <form class="ym-hide-content ym-disable-submit" action="/api/lead" method="post">
+      <input type="hidden" name="scenario" value="Разбор 20 мин · Как понять, что пилот сработал?">
+      <input type="hidden" name="note" value="Страница: https://faktops.ru/effekt-ot-vnedreniya-ii.html">
+      <input hidden name="website" autocomplete="off" tabindex="-1">
+      <label>Телефон или Telegram<input required type="text" name="contact" maxlength="160" placeholder="+7 … или @username" autocapitalize="off" spellcheck="false"></label>
+      <label class="fo-consent"><input required type="checkbox" name="consent" value="yes"><span>Согласен на обработку данных заявки для обратной связи и передачу уведомления через Telegram. <a href="/privacy.html" target="_blank" rel="noopener">Обработка данных</a></span></label>
+      <button type="submit" disabled>Записаться на разбор</button>
+      <p role="status" aria-live="polite">Свяжемся с вами, чтобы выбрать время созвона.</p>
+      <noscript>Включите JavaScript или напишите в Telegram.</noscript>
+    </form>
+  </section>
+</div>
+<!-- review:end --></main>
+</body>
+</html>
