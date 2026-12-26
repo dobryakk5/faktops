@@ -1,6 +1,7 @@
 id: sales.callbacks
 name: Обещанные обратные звонки
 domain: sales
+process: lead_management
 problem: Менеджер обещал перезвонить, но факт и срок не проверяются.
 approach: Извлечение обещания и срока из разговора, сопоставление исходящих звонков и задач CRM.
 deliverables:

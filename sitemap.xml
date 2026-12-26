@@ -1,2 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://faktops.ru/</loc></url><url><loc>https://faktops.ru/use-cases.html</loc></url><url><loc>https://faktops.ru/local-ai.html</loc></url><url><loc>https://faktops.ru/pilot.html</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://faktops.ru/</loc></url>
+<url><loc>https://faktops.ru/use-cases.html</loc></url>
+<url><loc>https://faktops.ru/local-ai.html</loc></url>
+<url><loc>https://faktops.ru/pilot.html</loc></url>
+<url><loc>https://faktops.ru/solutions/sales/</loc></url>
+<url><loc>https://faktops.ru/solutions/sales/callbacks/</loc></url>
+<url><loc>https://faktops.ru/solutions/sales/unhandled_leads/</loc></url>
+<url><loc>https://faktops.ru/solutions/sales/offer_delivery/</loc></url>
+<url><loc>https://faktops.ru/solutions/sales/negotiation_analysis/</loc></url>
+<url><loc>https://faktops.ru/solutions/sales/prospect_research/</loc></url>
+<url><loc>https://faktops.ru/solutions/sales/tender_analysis/</loc></url>
+<url><loc>https://faktops.ru/solutions/sales/proposal_generation/</loc></url>
+<url><loc>https://faktops.ru/solutions/customer_service/</loc></url>
+<url><loc>https://faktops.ru/solutions/customer_service/repeat_contacts/</loc></url>
+<url><loc>https://faktops.ru/solutions/customer_service/unresolved_issues/</loc></url>
+<url><loc>https://faktops.ru/solutions/customer_service/branch_comparison/</loc></url>
+<url><loc>https://faktops.ru/solutions/customer_service/service_quality/</loc></url>
+<url><loc>https://faktops.ru/solutions/customer_service/support_assistant/</loc></url>
+<url><loc>https://faktops.ru/solutions/operations/</loc></url>
+<url><loc>https://faktops.ru/solutions/operations/paid_service/</loc></url>
+<url><loc>https://faktops.ru/solutions/operations/payment_reconciliation/</loc></url>
+<url><loc>https://faktops.ru/solutions/operations/renewals/</loc></url>
+<url><loc>https://faktops.ru/solutions/operations/system_sync/</loc></url>
+<url><loc>https://faktops.ru/solutions/operations/manual_work_audit/</loc></url>
+<url><loc>https://faktops.ru/solutions/operations/anomaly_monitoring/</loc></url>
+<url><loc>https://faktops.ru/solutions/operations/management_reporting/</loc></url>
+<url><loc>https://faktops.ru/solutions/documents/</loc></url>
+<url><loc>https://faktops.ru/solutions/documents/field_extraction/</loc></url>
+<url><loc>https://faktops.ru/solutions/documents/contract_review/</loc></url>
+<url><loc>https://faktops.ru/solutions/documents/invoice_document_check/</loc></url>
+<url><loc>https://faktops.ru/solutions/documents/template_drafting/</loc></url>
+<url><loc>https://faktops.ru/solutions/documents/technical_specs/</loc></url>
+<url><loc>https://faktops.ru/solutions/knowledge/</loc></url>
+<url><loc>https://faktops.ru/solutions/knowledge/corporate_search/</loc></url>
+<url><loc>https://faktops.ru/solutions/knowledge/policy_compliance/</loc></url>
+<url><loc>https://faktops.ru/solutions/knowledge/knowledge_gaps/</loc></url>
+<url><loc>https://faktops.ru/solutions/knowledge/document_conflicts/</loc></url>
+<url><loc>https://faktops.ru/solutions/procurement/</loc></url>
+<url><loc>https://faktops.ru/solutions/procurement/supplier_comparison/</loc></url>
+<url><loc>https://faktops.ru/solutions/procurement/sku_matching/</loc></url>
+<url><loc>https://faktops.ru/solutions/procurement/assortment/</loc></url>
+<url><loc>https://faktops.ru/solutions/procurement/demand_forecast/</loc></url>
+<url><loc>https://faktops.ru/solutions/procurement/supply_optimization/</loc></url>
+</urlset>

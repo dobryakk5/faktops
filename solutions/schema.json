@@ -242,6 +242,10 @@
     "legacy_anchor": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "process": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
     }
   },
   "required": [
@@ -268,6 +272,7 @@
     "deployment_note",
     "evidence",
     "pilot_formats",
-    "related_solutions"
+    "related_solutions",
+    "process"
   ]
 }

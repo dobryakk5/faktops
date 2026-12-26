@@ -1,6 +1,7 @@
 id: procurement.supply_optimization
 name: Оптимизация цепочек поставок
 domain: procurement
+process: supply_planning
 problem: Распределение запасов и поставок не учитывает одновременно стоимость, сроки и ограничения.
 approach: Формализовать цель и ограничения; моделировать допустимые варианты математической оптимизацией,
   не LLM-расчётом.
@@ -49,7 +50,7 @@ maturity_note: Отдельный проверяемый технический 
   не означает отсутствия наработок.
 priority: low
 delivery_scope: discovery
-publication_status: draft
+publication_status: approved
 deployment_options:
 - local
 - isolated_cloud

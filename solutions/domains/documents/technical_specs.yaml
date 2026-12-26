@@ -1,6 +1,7 @@
 id: documents.technical_specs
 name: Анализ технических спецификаций
 domain: documents
+process: document_processing
 problem: Характеристики и обязательные требования сложно извлечь из длинных документов.
 approach: Извлечение параметров с единицами и цитатами, сравнение с эталонами и каталогом.
 deliverables:
@@ -43,8 +44,8 @@ maturity: concept
 maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
   не означает отсутствия наработок.
 priority: medium
-delivery_scope: discovery
-publication_status: draft
+delivery_scope: custom_pilot
+publication_status: approved
 deployment_options:
 - local
 - isolated_cloud

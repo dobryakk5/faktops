@@ -1,6 +1,7 @@
 id: sales.offer_delivery
 name: Коммерческие предложения и документы
 domain: sales
+process: commercial_offers
 problem: Сотрудник обещал отправить КП, счёт или договор, но отправка не проверяется.
 approach: Извлечение договорённости; сверка с журналом писем, ЭДО и CRM.
 deliverables:

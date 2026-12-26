@@ -1,6 +1,7 @@
 id: knowledge.knowledge_gaps
 name: Выявление пробелов в базе знаний
 domain: knowledge
+process: knowledge_management
 problem: Частые вопросы остаются без актуальных или доступных ответов.
 approach: Группировка реальных вопросов, проверка полноты источников и передача пробелов владельцу знаний.
 deliverables:
@@ -44,8 +45,8 @@ maturity: concept
 maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
   не означает отсутствия наработок.
 priority: medium
-delivery_scope: discovery
-publication_status: draft
+delivery_scope: custom_pilot
+publication_status: approved
 deployment_options:
 - local
 - isolated_cloud

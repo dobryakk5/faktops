@@ -1,6 +1,7 @@
 id: documents.template_drafting
 name: Подготовка типовых документов
 domain: documents
+process: document_processing
 problem: Типовые документы оформляются вручную из повторяющихся данных.
 approach: Собрать проверенные поля, выбрать утверждённый шаблон и создать черновик.
 deliverables:
@@ -43,8 +44,8 @@ maturity: concept
 maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
   не означает отсутствия наработок.
 priority: medium
-delivery_scope: discovery
-publication_status: draft
+delivery_scope: custom_pilot
+publication_status: approved
 deployment_options:
 - local
 - isolated_cloud

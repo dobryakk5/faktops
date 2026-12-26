@@ -1,6 +1,7 @@
 id: operations.paid_service
 name: Оплаченная, но не предоставленная услуга
 domain: operations
+process: process_control
 problem: Оплата получена, а доступ или услуга не активированы.
 approach: Сверить оплату, действующий договор и фактический статус услуги по срокам.
 deliverables:

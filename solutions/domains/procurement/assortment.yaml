@@ -1,6 +1,7 @@
 id: procurement.assortment
 name: Управление товарной матрицей
 domain: procurement
+process: product_catalog
 problem: Трудно определить, какие позиции целесообразно добавить, сохранить или пересмотреть.
 approach: Ретроспективный анализ спроса, оборачиваемости, маржи, доступности и ограничений; рекомендации
   для эксперта.
@@ -47,7 +48,7 @@ maturity_note: Отдельный проверяемый технический 
   не означает отсутствия наработок.
 priority: low
 delivery_scope: discovery
-publication_status: draft
+publication_status: approved
 deployment_options:
 - local
 - isolated_cloud

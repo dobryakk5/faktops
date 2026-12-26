@@ -1,6 +1,7 @@
 id: operations.management_reporting
 name: Управленческие отчёты с объяснением отклонений
 domain: operations
+process: management_reporting
 problem: Руководитель вручную собирает сведения из разных систем.
 approach: Детерминированный расчёт KPI и формирование текстовых пояснений по подтверждённым изменениям.
 deliverables:
@@ -45,8 +46,8 @@ maturity: concept
 maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
   не означает отсутствия наработок.
 priority: medium
-delivery_scope: discovery
-publication_status: draft
+delivery_scope: custom_pilot
+publication_status: approved
 deployment_options:
 - local
 - isolated_cloud

@@ -1,6 +1,7 @@
 id: customer_service.repeat_contacts
 name: Повторные обращения и жалобы
 domain: customer_service
+process: service_requests
 problem: Повторные звонки по одной проблеме учитываются как отдельные события.
 approach: Группировка по клиенту, теме и периоду с проверкой события решения.
 deliverables:

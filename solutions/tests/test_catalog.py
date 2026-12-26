@@ -60,7 +60,7 @@ class TestCatalog(unittest.TestCase):
             ('catalog.yaml',lambda d:d['solutions'].append(d['solutions'][0]),'duplicate index entry'),
             ('domains/sales/callbacks.yaml',lambda d:d['industries'].append('no_such_sector'),'unknown refs'),
             ('domains/sales/callbacks.yaml',lambda d:d.update(maturity='deployed',evidence=[e for e in d['evidence'] if e['kind']=='website_offer']),'maturity requires evidence'),
-            ('domains/sales/tender_analysis.yaml',lambda d:d.update(publication_status='approved',delivery_scope='discovery'),'research-only offer'),
+            ('domains/sales/tender_analysis.yaml',lambda d:d.update(process='unknown'),'unknown value'),
             ('domains/sales/callbacks.yaml',lambda d:d.pop('legacy_anchor'),'legacy_anchor'),
             ('domains/sales/callbacks.yaml',lambda d:d['pilot']['metrics'].append({'id':d['pilot']['metrics'][0]['id'],'measurement':'Другой метод'}),'duplicate reference'),
             ('domains/sales/callbacks.yaml',lambda d:d.update(related_solutions=['sales.missing']),'unknown refs'),

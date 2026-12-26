@@ -1,6 +1,7 @@
 id: customer_service.unresolved_issues
 name: Нерешённые вопросы клиентов
 domain: customer_service
+process: service_requests
 problem: В CRM заявка закрыта, хотя клиент повторно сообщает о проблеме.
 approach: Сопоставить смысл обращения, статус CRM и доступные события устранения.
 deliverables:

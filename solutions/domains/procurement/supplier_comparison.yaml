@@ -1,6 +1,7 @@
 id: procurement.supplier_comparison
 name: Сравнение предложений поставщиков
 domain: procurement
+process: supplier_selection
 problem: Предложения разнородны, ручное сравнение цен и условий занимает время.
 approach: Извлечь позиции и условия, нормализовать единицы, сравнить стоимость по согласованным правилам.
 deliverables:
@@ -45,8 +46,8 @@ maturity: concept
 maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
   не означает отсутствия наработок.
 priority: medium
-delivery_scope: discovery
-publication_status: draft
+delivery_scope: custom_pilot
+publication_status: approved
 deployment_options:
 - local
 - isolated_cloud

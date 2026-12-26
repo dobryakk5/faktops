@@ -1,6 +1,7 @@
 id: operations.system_sync
 name: Ошибки обмена между системами
 domain: operations
+process: system_integration
 problem: CRM, сайт и 1С расходятся; ошибку замечают после жалобы.
 approach: Сверить согласованные поля, журналы событий и допустимые интервалы синхронизации.
 deliverables:

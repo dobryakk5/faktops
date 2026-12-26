@@ -1,6 +1,7 @@
 id: customer_service.branch_comparison
 name: Проблемные филиалы
 domain: customer_service
+process: service_quality
 problem: Общие отчёты скрывают различия качества между объектами.
 approach: Сравнение тем жалоб и обращений с нормировкой по объёму клиентов или операций.
 deliverables:

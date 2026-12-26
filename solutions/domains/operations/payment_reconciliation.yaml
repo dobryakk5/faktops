@@ -1,6 +1,7 @@
 id: operations.payment_reconciliation
 name: Расхождения в оплатах и счетах
 domain: operations
+process: financial_reconciliation
 problem: В платёжной системе оплата есть, в учётной системе счёт неоплачен.
 approach: Сопоставление счетов, сумм, дат, статусов и допустимых лагов обмена.
 deliverables:

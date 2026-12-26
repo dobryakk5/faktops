@@ -1,6 +1,7 @@
 id: documents.field_extraction
 name: Извлечение данных из документов
 domain: documents
+process: document_processing
 problem: Сотрудники вручную переносят реквизиты и поля из документов в системы.
 approach: OCR/разбор электронных файлов; извлечение и валидация полей по заданной схеме.
 deliverables:
@@ -42,8 +43,8 @@ maturity: concept
 maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
   не означает отсутствия наработок.
 priority: high
-delivery_scope: discovery
-publication_status: draft
+delivery_scope: custom_pilot
+publication_status: approved
 deployment_options:
 - local
 - isolated_cloud

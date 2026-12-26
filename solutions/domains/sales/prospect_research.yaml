@@ -1,6 +1,7 @@
 id: sales.prospect_research
 name: Поиск и квалификация потенциальных клиентов
 domain: sales
+process: prospecting
 problem: Менеджеры тратят время на компании без подходящего профиля.
 approach: Собрать разрешённые публичные сведения о компании, сопоставить с ICP и зафиксировать основания.
 deliverables:
@@ -44,8 +45,8 @@ maturity: concept
 maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
   не означает отсутствия наработок.
 priority: medium
-delivery_scope: discovery
-publication_status: draft
+delivery_scope: custom_pilot
+publication_status: approved
 deployment_options:
 - local
 - isolated_cloud

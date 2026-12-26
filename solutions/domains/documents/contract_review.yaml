@@ -1,6 +1,7 @@
 id: documents.contract_review
 name: Проверка договоров по правилам компании
 domain: documents
+process: contract_lifecycle
 problem: Юристы вручную ищут отклонения от шаблонов и обязательных условий.
 approach: Извлечь условия и сопоставить с утверждённым чек-листом, эталонами и версиями регламентов.
 deliverables:
@@ -45,8 +46,8 @@ maturity: concept
 maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
   не означает отсутствия наработок.
 priority: high
-delivery_scope: discovery
-publication_status: draft
+delivery_scope: custom_pilot
+publication_status: approved
 deployment_options:
 - local
 - isolated_cloud

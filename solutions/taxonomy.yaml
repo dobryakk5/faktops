@@ -18,6 +18,26 @@ domains:
   procurement:
     name: Закупки и логистика
     description: Поставщики, товарные справочники, ассортимент, спрос и поставки.
+processes:
+  lead_management: Обработка заявок и контактов
+  commercial_offers: Подготовка и отправка коммерческих предложений
+  tenders: Отбор тендеров
+  prospecting: Поиск и квалификация клиентов
+  negotiations: Анализ переговоров
+  service_requests: Обработка обращений и жалоб
+  service_quality: Контроль качества обслуживания
+  process_control: Контроль исполнения и отклонений
+  financial_reconciliation: Сверка финансовых операций
+  contract_lifecycle: Работа с договорами
+  system_integration: Интеграции и обмен данными
+  automation: Автоматизация ручных операций
+  management_reporting: Управленческая отчётность
+  document_processing: Обработка и подготовка документов
+  knowledge_management: Управление корпоративными знаниями
+  compliance: Контроль регламентов
+  supplier_selection: Выбор поставщиков
+  product_catalog: Управление номенклатурой и ассортиментом
+  supply_planning: Планирование спроса и поставок
 buyers:
   commercial_director: Коммерческий директор
   sales_head: Руководитель продаж

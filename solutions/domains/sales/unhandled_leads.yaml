@@ -1,6 +1,7 @@
 id: sales.unhandled_leads
 name: Необработанные заявки
 domain: sales
+process: lead_management
 problem: Входящий звонок или заявка остаются без реакции.
 approach: Сверка входящих с ответами, CRM и допустимым временем реакции.
 deliverables:

@@ -1,6 +1,7 @@
 id: sales.proposal_generation
 name: Подготовка коммерческих предложений
 domain: sales
+process: commercial_offers
 problem: Менеджер вручную собирает предложение из заявки, каталога и шаблона.
 approach: Извлечь требования, подобрать подтверждённые позиции, рассчитать цены по утверждённым правилам
   и собрать черновик.
@@ -48,8 +49,8 @@ maturity: concept
 maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
   не означает отсутствия наработок.
 priority: medium
-delivery_scope: discovery
-publication_status: draft
+delivery_scope: custom_pilot
+publication_status: approved
 deployment_options:
 - local
 - isolated_cloud

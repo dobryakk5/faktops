@@ -1,6 +1,7 @@
 id: procurement.demand_forecast
 name: Прогнозирование потребности
 domain: procurement
+process: supply_planning
 problem: Закупки реагируют на спрос с запозданием или создают излишки.
 approach: Построить базовый прогноз и сравнить с кандидатными методами на отложенном периоде, учитывая
   сезонность и дефицит.
@@ -47,7 +48,7 @@ maturity_note: Отдельный проверяемый технический 
   не означает отсутствия наработок.
 priority: low
 delivery_scope: discovery
-publication_status: draft
+publication_status: approved
 deployment_options:
 - local
 - isolated_cloud

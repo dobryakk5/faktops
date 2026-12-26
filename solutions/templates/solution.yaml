@@ -2,6 +2,7 @@
 id: sales.example
 name: Название решения понятным бизнес-языком
 domain: sales
+process: lead_management
 problem: Описать конкретную повторяющуюся проблему бизнеса.
 approach: Описать входные данные, проверку и ожидаемый результат.
 deliverables:

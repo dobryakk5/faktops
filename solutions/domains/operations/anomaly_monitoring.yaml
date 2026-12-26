@@ -1,6 +1,7 @@
 id: operations.anomaly_monitoring
 name: Выявление аномалий в процессах
 domain: operations
+process: process_control
 problem: Отклонения от нормального хода операций выявляются поздно.
 approach: Сравнить метрики по устойчивой базе, учесть сезонность и сформировать проверяемые сигналы.
 deliverables:
@@ -45,8 +46,8 @@ maturity: concept
 maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
   не означает отсутствия наработок.
 priority: medium
-delivery_scope: discovery
-publication_status: draft
+delivery_scope: custom_pilot
+publication_status: approved
 deployment_options:
 - local
 - isolated_cloud

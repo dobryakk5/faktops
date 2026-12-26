@@ -1,6 +1,7 @@
 id: operations.manual_work_audit
 name: Поиск ручных операций для автоматизации
 domain: operations
+process: automation
 problem: Сотрудники многократно выполняют однотипные действия и объяснения.
 approach: Классификация операций и обращений, расчёт частоты, верификация с сотрудниками и замеры времени.
 deliverables:

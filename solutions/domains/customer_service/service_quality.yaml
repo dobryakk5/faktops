@@ -1,6 +1,7 @@
 id: customer_service.service_quality
 name: Контроль качества обслуживания
 domain: customer_service
+process: service_quality
 problem: Ручная оценка разговоров охватывает малую часть обращений.
 approach: Проверка согласованных пунктов чек-листа с цитатами и исключениями.
 deliverables:
@@ -43,8 +44,8 @@ maturity: concept
 maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
   не означает отсутствия наработок.
 priority: high
-delivery_scope: discovery
-publication_status: draft
+delivery_scope: custom_pilot
+publication_status: approved
 deployment_options:
 - local
 - isolated_cloud

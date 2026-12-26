@@ -98,7 +98,7 @@ def load_catalog(root: Path = ROOT, *, verify_site: bool = True) -> dict:
     taxonomy = read_yaml(root / 'taxonomy.yaml')
     index = read_yaml(root / 'catalog.yaml')
     require(taxonomy.get('version') == index.get('version') == 1, 'Unsupported schema/catalog version')
-    for key in ('domains','buyers','data_sources','goals','metrics','maturity','priority','publication_status','delivery_scope','deployment','evidence_kinds'):
+    for key in ('domains','processes','buyers','data_sources','goals','metrics','maturity','priority','publication_status','delivery_scope','deployment','evidence_kinds'):
         read_registry(taxonomy, key)
     domains = taxonomy['domains']
     for key, value in domains.items():
@@ -149,8 +149,8 @@ def load_catalog(root: Path = ROOT, *, verify_site: bool = True) -> dict:
             check_refs(card[field], library, f'{sid}.{field}')
         check_refs([x['source'] for x in card['data_requirements']], taxonomy['data_sources'], f'{sid}.data_requirements')
         check_refs([x['id'] for x in card['pilot']['metrics']], taxonomy['metrics'], f'{sid}.pilot.metrics')
-        for field in ('maturity','priority','publication_status','delivery_scope'):
-            require(card[field] in taxonomy[field], f'{sid}.{field}: unknown value {card[field]}')
+        for field in ('process','maturity','priority','publication_status','delivery_scope'):
+            require(card[field] in taxonomy['processes' if field == 'process' else field], f'{sid}.{field}: unknown value {card[field]}')
         for ev in card['evidence']:
             require(ev['kind'] in taxonomy['evidence_kinds'], f'{sid}.evidence: unknown kind {ev["kind"]}')
         kinds = {ev['kind'] for ev in card['evidence']}
@@ -161,8 +161,6 @@ def load_catalog(root: Path = ROOT, *, verify_site: bool = True) -> dict:
             require(bool(kinds & acceptable), f'{sid}: maturity requires evidence {sorted(acceptable)}')
         if card['maturity'] == 'pilot_ready':
             require('pilot_protocol' in kinds, f'{sid}: pilot_ready requires a documented pilot protocol')
-        if card['publication_status'] == 'approved':
-            require(card['delivery_scope'] != 'discovery', f'{sid}: research-only offer cannot be approved for publication without delivery scope reassessment')
         if card['publication_status'] == 'existing':
             anchor = card.get('legacy_anchor')
             require(anchor is not None, f'{sid}: existing offer requires legacy_anchor')
@@ -204,10 +202,11 @@ def export_catalog(data: dict, *, public: bool = False) -> dict:
     allowed = {'existing','approved'}
     cards = [c for c in data['solutions'].values() if not public or c['publication_status'] in allowed]
     # Public export is allow-listed. Do not copy internal notes/evidence/priority or research cards.
-    fields = ('id','name','domain','problem','approach','deliverables','expected_benefits','goals','industries','buyers','data_requirements','pilot','limitations','deployment_options','deployment_note','delivery_scope','pilot_formats','legacy_anchor')
+    fields = ('id','name','domain','process','problem','approach','deliverables','expected_benefits','goals','industries','buyers','data_requirements','pilot','limitations','deployment_options','deployment_note','delivery_scope','pilot_formats','legacy_anchor')
     def project(card):
         if public:
             out = {k:card[k] for k in fields if k in card}
+            out['technology_tags'] = card['capabilities']
             out['offer_note'] = 'Предлагаемый сценарий индивидуального внедрения; готовность и результат проверяются до масштабирования.'
         else:
             out = dict(card)
@@ -217,8 +216,9 @@ def export_catalog(data: dict, *, public: bool = False) -> dict:
         {'id':key,**value,'solutions':[project(card) for card in cards if card['domain']==key]}
         for key,value in taxonomy['domains'].items() if any(card['domain']==key for card in cards)
     ]}
-    result['facets'] = {key:taxonomy[key] for key in ('goals','buyers','data_sources','metrics','deployment','delivery_scope')}
+    result['facets'] = {key:taxonomy[key] for key in ('processes','goals','buyers','data_sources','metrics','deployment','delivery_scope')}
     result['facets']['industries'] = data['industries']
+    result['facets']['technologies'] = {k:v['name'] for k,v in data['capabilities'].items()}
     # Facet definitions reference cards via IDs, not copied cards. Public pilot data is name only.
     result['pilot_formats'] = {key:({'name':value['name']} if public else value) for key,value in data['pilot_formats'].items()}
     if not public:

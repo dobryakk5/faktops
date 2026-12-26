@@ -1,6 +1,7 @@
 id: operations.renewals
 name: Продления договоров и начисления
 domain: operations
+process: contract_lifecycle
 problem: Договор истекает без продления или предусмотренное начисление отсутствует.
 approach: Сверить сроки, статусы и события начисления с утверждёнными правилами.
 deliverables:

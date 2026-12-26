@@ -1,6 +1,7 @@
 id: knowledge.policy_compliance
 name: Контроль соблюдения регламентов
 domain: knowledge
+process: compliance
 problem: Неочевидно, какие пункты регламентов фактически соблюдаются.
 approach: Формализовать проверяемые требования, извлечь свидетельства из событий и сопоставить по правилам.
 deliverables:
@@ -48,8 +49,8 @@ maturity: concept
 maturity_note: Отдельный проверяемый технический артефакт по этому сценарию в текущем реестре ещё не зарегистрирован;
   не означает отсутствия наработок.
 priority: medium
-delivery_scope: discovery
-publication_status: draft
+delivery_scope: custom_pilot
+publication_status: approved
 deployment_options:
 - local
 - isolated_cloud
