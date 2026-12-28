@@ -41,6 +41,38 @@ class ValidationTest(unittest.TestCase):
     def test_invalid_motion(self):
         self.data['scenes'][0]['motion']=['one','two','three']
         self.assertTrue(mod.validate(self.data)[0])
+    def test_story_motion(self):
+        board = json.loads((BASE/'episodes/003_missing_invoice/storyboard-v2.json').read_text())
+        scene = board['scenes'][0]
+        scene['motion'] = ['read_phone', 'raise_brows', 'squint']
+        self.assertEqual(mod.validate(board)[0], [])
+        for motion in ([], ['Steam', 'blink']):
+            scene['motion'] = motion
+            self.assertIn('сюжетное действие', mod.validate(board)[0][0])
+        scene['motion'] = ['read_phone']
+        scene.pop('video_prompt')
+        self.assertIn('video_prompt', mod.validate(board)[0][0])
+    def test_boris_ending(self):
+        board = json.loads((BASE/'episodes/003_missing_invoice/storyboard-v4.json').read_text())
+        self.assertIn('ending', board)
+        self.assertEqual(mod.validate(board)[0], [])
+        board['ending']['reward'] = ' '
+        self.assertIn('ending', mod.validate(board)[0][0])
+        board['ending']['reward'] = 'Форель'
+        board['scenes'][-1]['character'] = 'ginger_manager'
+        self.assertIn('Бориса', mod.validate(board)[0][0])
+
+    def test_refreshments(self):
+        board = json.loads((BASE/'episodes/003_missing_invoice/storyboard-v5.json').read_text())
+        self.assertEqual(mod.validate(board)[0], [])
+        for scene in board['scenes']:
+            if scene['surface'] != 'boris_desk':
+                scene['refreshments'] = True
+                self.assertIn('личном столе Бориса', mod.validate(board)[0][0])
+                scene['refreshments'] = False
+        board['scenes'][0]['refreshments'] = 'false'
+        self.assertIn('refreshments', mod.validate(board)[0][0])
+
     def test_invalid_input(self):
         self.assertTrue(mod.validate({'scenes':[{}]})[0])
 

@@ -11,6 +11,23 @@ from unittest.mock import patch
 
 @unittest.skipUnless(find_spec("PIL"), "Монтаж требует Pillow")
 class ConveyerTest(unittest.TestCase):
+    def test_paper_and_steam_move_in_export_layers(self):
+        from PIL import Image, ImageChops
+        from content import conveyer
+
+        scenes = json.loads(conveyer.DEFAULT_MANIFEST.read_text())["scenes"]
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            conveyer.write_steam(root / "steam", 31)
+            for scene in scenes:
+                if "paper_motion" in scene:
+                    conveyer.write_paper_motion(root / scene["file"], 70, scene["paper_motion"])
+            for folder in root.iterdir():
+                files = sorted(folder.glob("*.png"))
+                with Image.open(files[0]) as first, Image.open(files[-1]) as last:
+                    delta = ImageChops.difference(first.getchannel("A"), last.getchannel("A"))
+                    self.assertIsNotNone(delta.getbbox(), folder.name)
+
     def test_scene_voice_selection(self):
         from content.conveyer import main
 

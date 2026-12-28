@@ -1,0 +1,262 @@
+{
+  "id": "FaktOps-001-v5",
+  "fps": 30,
+  "audio": "cut-v2/mix.wav",
+  "fonts": {
+    "serif": "fonts/PTSerif-Bold.ttf",
+    "mono": "fonts/JetBrainsMono-Bold.ttf"
+  },
+  "scenes": [
+    {
+      "file": "v5/surprise.mp4",
+      "trim": 30,
+      "frames": 84,
+      "headline": "КУДА ИСЧЕЗЛИ 17 КЛИЕНТОВ?",
+      "accent": "17"
+    },
+    {
+      "file": "kling/2.mp4",
+      "trim": 37,
+      "frames": 129,
+      "headline": "ОБЕЩАЛИ ПЕРЕЗВОНИТЬ",
+      "aside": "НО ЭТО НЕ ТОЧНО",
+      "asideFrame": 70,
+      "flow": {
+        "from": 21,
+        "left": "Обещание",
+        "right": "Тишина"
+      }
+    },
+    {
+      "file": "kling/3.mp4",
+      "trim": 19,
+      "frames": 198,
+      "headline": "КОМУ НЕ ПЕРЕЗВОНИЛИ?",
+      "report": {
+        "from": 57,
+        "title": "ОБРАТНЫЕ ЗВОНКИ",
+        "rows": [
+          [
+            "Обещали звонок",
+            23
+          ],
+          [
+            "Перезвонили",
+            6
+          ],
+          [
+            "Ждут звонка",
+            17
+          ]
+        ],
+        "stamp": "ВЫЯВЛЕНО АВТОМАТИЧЕСКИ"
+      }
+    },
+    {
+      "file": "kling/4.mp4",
+      "trim": 51,
+      "frames": 48,
+      "headline": "«Затестим»",
+      "band": 305,
+      "impact": true,
+      "thought": "Подумал Борис"
+    },
+    {
+      "file": "v5/phone-veo.mp4",
+      "trim": 0,
+      "frames": 216,
+      "headline": "КЛИЕНТЫ НАЙДЕНЫ",
+      "aside": "НА ДРУГОМ КОНЦЕ ЛИНИИ",
+      "asideFrame": 167,
+      "flow": {
+        "from": 48,
+        "left": "Звонок",
+        "right": "Заказ"
+      }
+    },
+    {
+      "file": "boris-paid.png",
+      "still": true,
+      "trim": 0,
+      "frames": 87,
+      "headline": "КЛИЕНТЫ ОПЛАТИЛИ ЗАКАЗЫ",
+      "receipt": "ОПЛАЧЕНО",
+      "sound": "sfx_cash_register.wav"
+    }
+  ],
+  "captions": [
+    [
+      2,
+      35,
+      "У Бориса начали"
+    ],
+    [
+      35,
+      81,
+      "исчезать клиенты."
+    ],
+    [
+      86,
+      121,
+      "Менеджеры обещали"
+    ],
+    [
+      121,
+      151,
+      "перезвонить."
+    ],
+    [
+      155,
+      177,
+      "Иногда даже"
+    ],
+    [
+      177,
+      208,
+      "перезванивали."
+    ],
+    [
+      215,
+      251,
+      "А у Аркадия"
+    ],
+    [
+      255,
+      290,
+      "ФактОпс сам сверял"
+    ],
+    [
+      290,
+      354,
+      "обещания в разговорах"
+    ],
+    [
+      354,
+      417,
+      "с историей звонков."
+    ],
+    [
+      463,
+      496,
+      "Пропавшие клиенты"
+    ],
+    [
+      496,
+      519,
+      "найдены."
+    ],
+    [
+      531,
+      552,
+      "Всё это время"
+    ],
+    [
+      552,
+      584,
+      "они находились"
+    ],
+    [
+      596,
+      630,
+      "на другом конце"
+    ],
+    [
+      630,
+      681,
+      "телефонной линии."
+    ]
+  ],
+  "direction": [
+    {
+      "spokenPhrase": "исчезать клиенты.",
+      "viewerTakeaway": "Борис опускает газету от удивления",
+      "object": "Газета",
+      "action": "reaction",
+      "result": "Борис опускает газету от удивления",
+      "scale": 1,
+      "beats": {
+        "cut": 1
+      },
+      "assets": [
+        "v5/surprise.mp4"
+      ]
+    },
+    {
+      "spokenPhrase": "перезвонить.",
+      "viewerTakeaway": "Обещание осталось без ответа",
+      "object": "Телефон",
+      "action": "reaction",
+      "result": "Обещание осталось без ответа",
+      "scale": 1.08,
+      "beats": {
+        "cut": 2.3
+      },
+      "assets": [
+        "kling/2.mp4"
+      ]
+    },
+    {
+      "spokenPhrase": "обещания в разговорах",
+      "viewerTakeaway": "17 клиентов ждут звонка",
+      "object": "Сводка",
+      "action": "compare",
+      "result": "17 клиентов ждут звонка",
+      "scale": 1.06,
+      "beats": {
+        "cut": 1,
+        "paper": 1.9,
+        "first": 2.5,
+        "second": 3.1,
+        "link": 3.7,
+        "difference": 4.3,
+        "stamp": 4.9,
+        "mark": 5.5
+      },
+      "assets": [
+        "kling/3.mp4"
+      ]
+    },
+    {
+      "spokenPhrase": "с историей звонков.",
+      "viewerTakeaway": "Борис решает проверить звонки",
+      "object": "Борис",
+      "action": "reaction",
+      "result": "Борис решает проверить звонки",
+      "scale": 1,
+      "beats": {
+        "cut": 0.5
+      },
+      "assets": [
+        "kling/4.mp4"
+      ]
+    },
+    {
+      "spokenPhrase": "Пропавшие клиенты",
+      "viewerTakeaway": "Обратный звонок приводит к заказу",
+      "object": "Трубка",
+      "action": "reaction",
+      "result": "Обратный звонок приводит к заказу",
+      "scale": 1.07,
+      "beats": {
+        "cut": 3.3
+      },
+      "assets": [
+        "v5/phone-veo.mp4"
+      ]
+    },
+    {
+      "spokenPhrase": "телефонной линии.",
+      "viewerTakeaway": "Клиенты оплатили заказы",
+      "object": "Монеты",
+      "action": "reaction",
+      "result": "Клиенты оплатили заказы",
+      "scale": 1,
+      "beats": {
+        "cut": 0.7
+      },
+      "assets": [
+        "boris-paid.png"
+      ]
+    }
+  ]
+}

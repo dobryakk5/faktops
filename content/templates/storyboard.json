@@ -2,6 +2,11 @@
   "episode_id": "REPLACE",
   "status": "draft",
   "fps": 30,
+  "motion_profile": "story",
+  "ending": {
+    "reward": "Жареная форель после оплаты счёта",
+    "reaction": "Борис вдыхает аромат рыбы и довольно щурится"
+  },
   "scenes": [
     {
       "id": 1,
@@ -15,17 +20,55 @@
       "pose": "seated_report",
       "action": "reading_report",
       "emotion": "surprise",
-      "motion": [],
+      "motion": [
+        "trace_row",
+        "look_up_surprised"
+      ],
+      "video_prompt": "Boris traces a row on the report with a furry paw, stops and raises his head in surprise. Keep the report on the table and the camera fixed. No speech or text.",
       "frames": 90,
       "headline": "ЗАГОЛОВОК",
+      "narration": "Борис открыл отчёт.",
       "references": [
         {
           "role": "identity",
-          "path": "characters/boris/reference.png"
+          "path": "Борис читает утреннюю газету-1.png"
         }
       ],
       "intentional_repeat": false,
-      "repeat_reason": ""
+      "repeat_reason": "",
+      "surface": "boris_desk",
+      "refreshments": false
+    },
+    {
+      "id": 2,
+      "file": "frame2.png",
+      "character": "boris",
+      "story_role": "payoff",
+      "location": "director_office",
+      "shot_size": "medium",
+      "camera_angle": "three_quarter",
+      "camera_height": "desk_level",
+      "pose": "seated_relaxed",
+      "action": "admire_fish",
+      "emotion": "delight",
+      "motion": [
+        "inhale",
+        "smile_eyes_closed"
+      ],
+      "video_prompt": "Boris leans toward the fried trout, breathes in its aroma and settles back with a contented smile, eyes closed. Keep the camera fixed. No speech or text.",
+      "frames": 84,
+      "headline": "УЖИН ПО СЧЁТУ",
+      "narration": "А к ужину счёт уже оплатили.",
+      "references": [
+        {
+          "role": "identity",
+          "path": "Борис читает утреннюю газету-1.png"
+        }
+      ],
+      "intentional_repeat": false,
+      "repeat_reason": "",
+      "surface": "boris_desk",
+      "refreshments": true
     }
   ]
 }

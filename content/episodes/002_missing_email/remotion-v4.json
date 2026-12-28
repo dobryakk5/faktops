@@ -1,0 +1,250 @@
+{
+  "id": "FaktOps-002-v4",
+  "fps": 30,
+  "captionSize": 45,
+  "audio": "mix-voice.wav",
+  "fonts": {
+    "serif": "fonts/PTSerif-Bold.ttf",
+    "mono": "fonts/JetBrainsMono-Bold.ttf"
+  },
+  "scenes": [
+    {
+      "file": "scene1.mp4",
+      "trim": 0,
+      "frames": 90,
+      "headline": "ПИСЬМО, КОТОРОГО НЕ БЫЛО",
+      "accent": "НЕ БЫЛО"
+    },
+    {
+      "file": "v4/mouse-veo.mp4",
+      "trim": 0,
+      "frames": 150,
+      "headline": "КП ОТПРАВЛЕНО"
+    },
+    {
+      "file": "scene3.mp4",
+      "trim": 0,
+      "frames": 81,
+      "headline": "ВХОДЯЩИЕ • 0",
+      "accent": "0"
+    },
+    {
+      "file": "scene4.mp4",
+      "trim": 0,
+      "frames": 210,
+      "headline": "ПРОВЕРКА ПОЧТЫ",
+      "report": {
+        "from": 62,
+        "title": "ОТПРАВКА ПРЕДЛОЖЕНИЙ",
+        "rows": [
+          [
+            "По данным CRM",
+            38
+          ],
+          [
+            "В отправленных",
+            30
+          ],
+          [
+            "Расхождений",
+            8
+          ]
+        ],
+        "stamp": "ВЫЯВЛЕНО АВТОМАТИЧЕСКИ"
+      }
+    },
+    {
+      "file": "scene5.mp4",
+      "trim": 20,
+      "frames": 90,
+      "headline": "А ЧТО У НАС?"
+    },
+    {
+      "file": "v4/drafts-veo.mp4",
+      "trim": 0,
+      "frames": 198,
+      "headline": "ПИСЬМО НАШЛОСЬ",
+      "drafts": {
+        "from": 117,
+        "count": 13
+      },
+      "accent": "НАШЛОСЬ"
+    }
+  ],
+  "captions": [
+    [
+      0,
+      44,
+      "У Бориса сорвалась"
+    ],
+    [
+      44,
+      90,
+      "крупная сделка."
+    ],
+    [
+      90,
+      137,
+      "Коммерческое предложение"
+    ],
+    [
+      137,
+      171,
+      "отправили."
+    ],
+    [
+      171,
+      240,
+      "По крайней мере, в CRM."
+    ],
+    [
+      240,
+      321,
+      "Клиент об этом не знал."
+    ],
+    [
+      321,
+      397,
+      "А у Аркадия ФактОпс"
+    ],
+    [
+      397,
+      472,
+      "сам сверял статусы в CRM"
+    ],
+    [
+      472,
+      531,
+      "с отправленными письмами."
+    ],
+    [
+      531,
+      586,
+      "Борис решил проверить"
+    ],
+    [
+      586,
+      621,
+      "и у себя."
+    ],
+    [
+      621,
+      676,
+      "Предложение нашлось."
+    ],
+    [
+      676,
+      740,
+      "Оно было в черновиках."
+    ],
+    [
+      740,
+      819,
+      "Вместе с ещё двенадцатью."
+    ]
+  ],
+  "direction": [
+    {
+      "spokenPhrase": "У Бориса сорвалась",
+      "viewerTakeaway": "Сделка потеряна",
+      "object": "Телефон Бориса",
+      "action": "stamp",
+      "result": "СДЕЛКА СОРВАЛАСЬ",
+      "scale": 1.18,
+      "beats": {
+        "cut": 0.57,
+        "stamp": 1.52
+      },
+      "assets": [
+        "scene1.mp4"
+      ]
+    },
+    {
+      "spokenPhrase": "отправили.",
+      "viewerTakeaway": "Отправку отметили только в CRM",
+      "object": "Конверт",
+      "action": "dispatch",
+      "result": "Отправлено",
+      "scale": 1.12,
+      "beats": {
+        "cut": 1.45,
+        "letter": 1.68,
+        "send": 2.34,
+        "check": 3,
+        "status": 3.75
+      },
+      "assets": [
+        "v4/mouse-veo.mp4"
+      ]
+    },
+    {
+      "spokenPhrase": "Клиент об этом не знал.",
+      "viewerTakeaway": "Почта пуста",
+      "object": "Входящие",
+      "action": "stamp",
+      "result": "ПИСЕМ НЕТ",
+      "scale": 1.18,
+      "beats": {
+        "cut": 0.76,
+        "stamp": 1.37
+      },
+      "assets": [
+        "scene3.mp4"
+      ]
+    },
+    {
+      "spokenPhrase": "сам сверял статусы в CRM",
+      "viewerTakeaway": "Увидеть разницу по двум источникам",
+      "object": "Сводка",
+      "action": "compare",
+      "result": "8 расхождений",
+      "scale": 1.11,
+      "beats": {
+        "cut": 1.12,
+        "paper": 2.06,
+        "first": 2.68,
+        "second": 3.3,
+        "link": 3.94,
+        "difference": 4.52,
+        "stamp": 5.1,
+        "mark": 5.85
+      },
+      "assets": [
+        "scene4.mp4"
+      ]
+    },
+    {
+      "spokenPhrase": "Борис решил проверить",
+      "viewerTakeaway": "Борис проверит свою почту",
+      "object": "Отчёт",
+      "action": "reaction",
+      "result": "Борис сомневается",
+      "scale": 1.16,
+      "beats": {
+        "cut": 1.53
+      },
+      "assets": [
+        "scene5.mp4"
+      ]
+    },
+    {
+      "spokenPhrase": "Оно было в черновиках.",
+      "viewerTakeaway": "Менеджер забыл ещё двенадцать писем",
+      "object": "Черновики",
+      "action": "folder",
+      "result": "ЧЕРНОВИКИ",
+      "scale": 1.13,
+      "beats": {
+        "cut": 1.16,
+        "letter": 1.88,
+        "open": 2.57,
+        "stack": 3.28,
+        "count": 4.04,
+        "close": 4.82
+      },
+      "assets": [
+        "v4/drafts-veo.mp4"
+      ]
+    }
+  ]
+}

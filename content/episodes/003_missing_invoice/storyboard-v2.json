@@ -1,0 +1,208 @@
+{
+  "episode_id": "003_missing_invoice",
+  "status": "draft",
+  "fps": 30,
+  "scenes": [
+    {
+      "id": 1,
+      "file": "frame1.png",
+      "character": "boris",
+      "story_role": "hook",
+      "location": "director_office",
+      "shot_size": "close",
+      "camera_angle": "three_quarter",
+      "camera_height": "eye_level",
+      "pose": "seated_phone_low",
+      "action": "reading_invoice_request",
+      "emotion": "quiet_satisfaction",
+      "frames": 120,
+      "headline": "КЛИЕНТ САМ ПОПРОСИЛ СЧЁТ",
+      "narration": "Клиент сам попросил счёт. Борис уже ждал оплату.",
+      "motion": [
+        "read_phone",
+        "raise_brows_and_squint"
+      ],
+      "references": [
+        {
+          "role": "identity",
+          "path": "Борис читает утреннюю газету-1.png"
+        },
+        {
+          "role": "style",
+          "path": ".local/coremind-test/boris-v2.jpg"
+        }
+      ],
+      "intentional_repeat": false,
+      "repeat_reason": "",
+      "video_prompt": "Boris lowers his gaze to read his smartphone, eyebrows lift visibly with pleasant surprise, then he raises his chin a little and narrows his eyes with satisfied confidence. Keep both paws holding the phone. One continuous shot, locked tripod, no zoom, no cuts. Preserve the reference watercolor illustration, fur markings, spectacles, costume, feline anatomy and warm palette. Keep furniture, food, table and background still. Compact rounded furry paws, no human fingers. No lip movement, no dialogue, no text or graphics, silent.",
+      "clip": "scene1.mp4",
+      "scale": 1.09,
+      "stamp_text": "Выставьте счёт, пожалуйста",
+      "reaction_prompt": "His only action is smiling with his eyes while reading the mobile phone in both paws. Eyes glance down briefly. A subtle eyebrow lift, then cheeks push up into a warm pleased SMILE with BOTH EYES CLOSED in satisfaction from second two through the end. He tilts chin up slightly and holds the happy eyes-closed expression. Lips sealed. Keep his paws in their starting pose holding the phone. Keep every object perfectly still. No new objects. One continuous shot, locked tripod, fixed background, no camera motion or zoom. Preserve the reference watercolor, feline anatomy and costume, no talking or text. Silent."
+    },
+    {
+      "id": 2,
+      "file": "frame2.png",
+      "character": "ginger_manager",
+      "story_role": "irony",
+      "location": "sales_office",
+      "shot_size": "medium",
+      "camera_angle": "side",
+      "camera_height": "desk_level",
+      "pose": "reclined_paw_on_mouse",
+      "action": "closing_invoice_task",
+      "emotion": "confidence",
+      "frames": 150,
+      "headline": "СЕГОДНЯ ВЫСТАВИМ",
+      "narration": "«Сегодня выставим», — пообещал менеджер. И закрыл задачу.",
+      "motion": [
+        "click_mouse",
+        "lean_back"
+      ],
+      "references": [
+        {
+          "role": "identity",
+          "path": ".local/episode-02/frame2.png"
+        },
+        {
+          "role": "style",
+          "path": ".local/coremind-test/boris-v2.jpg"
+        }
+      ],
+      "intentional_repeat": false,
+      "repeat_reason": "",
+      "video_prompt": "The ginger manager leans slightly forward, distinctly presses and releases the computer mouse once with his furry paw by the monitor, then visibly leans back in his chair and tips his chin up with a smug closed-mouth smile. Complete by second 4.5. One continuous shot, locked tripod, no zoom, no cuts. Preserve the reference watercolor illustration, fur markings, spectacles, costume, feline anatomy and warm palette. Keep furniture, food, table and background still. Compact rounded furry paws, no human fingers. No lip movement, no dialogue, no text or graphics, silent.",
+      "clip": "scene2.mp4",
+      "scale": 1.06,
+      "stamp_text": "✓ ЗАДАЧА ЗАКРЫТА"
+    },
+    {
+      "id": 3,
+      "file": "frame3.png",
+      "character": "arkady",
+      "story_role": "comparison",
+      "location": "arkady_office",
+      "shot_size": "medium",
+      "camera_angle": "over_shoulder",
+      "camera_height": "eye_level",
+      "pose": "seated_with_summary_on_desk",
+      "action": "showing_invoice_evidence",
+      "emotion": "calm",
+      "frames": 180,
+      "headline": "ГДЕ СЧЁТ?",
+      "narration": "У Аркадия ФактОпс сверял такие обещания с реестром счетов.",
+      "motion": [
+        "point_at_summary",
+        "look_at_colleague"
+      ],
+      "references": [
+        {
+          "role": "identity",
+          "path": "Аркадий читает FaktOps.png"
+        },
+        {
+          "role": "style",
+          "path": ".local/coremind-test/boris-v2.jpg"
+        }
+      ],
+      "intentional_repeat": false,
+      "repeat_reason": "",
+      "video_prompt": "The black cat slides his dark paw a short distance across the report on the table to indicate a printed row, keeping it in contact with the sheet. His gaze moves from the paper to his colleague on the left with a distinct turn of his head. All gestures within the first three seconds, then hold. His mouth stays shut continuously. Keep paw DOWN on paper all the time, no raised paws. Cup is cold. No steam. One continuous shot, locked tripod, fixed background, no camera motion or zoom. Preserve the reference watercolor, feline anatomy and costume, no talking or text. Silent.",
+      "clip": "scene3.mp4",
+      "scale": 1.05,
+      "report": {
+        "from": 69,
+        "title": "СВЕРКА ПО СДЕЛКЕ",
+        "mode": "statuses",
+        "rows": [
+          [
+            "Разговор",
+            "Счёт обещан"
+          ],
+          [
+            "Реестр",
+            "Счёта нет"
+          ],
+          [
+            "Есть",
+            "расхождение"
+          ]
+        ],
+        "stamp": "НУЖНА ПРОВЕРКА"
+      }
+    },
+    {
+      "id": 4,
+      "file": "frame4.png",
+      "character": "boris",
+      "story_role": "verification",
+      "location": "director_office",
+      "shot_size": "close",
+      "camera_angle": "over_shoulder",
+      "camera_height": "high",
+      "pose": "leaning_over_open_register",
+      "action": "checking_invoice_register",
+      "emotion": "disbelief",
+      "frames": 180,
+      "headline": "ЗАДАЧА ЗАКРЫТА",
+      "narration": "Борис проверил свою сделку. Задача закрыта. Счёта нет.",
+      "motion": [
+        "trace_row",
+        "look_up_surprised"
+      ],
+      "references": [
+        {
+          "role": "identity",
+          "path": "Борис читает утреннюю газету-1.png"
+        },
+        {
+          "role": "style",
+          "path": ".local/coremind-test/boris-v2.jpg"
+        }
+      ],
+      "intentional_repeat": false,
+      "repeat_reason": "",
+      "stamp_text": "СЧЁТ НЕ ВЫСТАВЛЕН",
+      "video_prompt": "Boris looks down, slides the foreground paw from the loose sheet onto the open ledger and traces a row across its right page. He stops, raises his head sharply with wide astonished eyes and holds the surprised look. Ledger stays open, no page turn. One continuous shot, locked tripod, no zoom, no cuts. Preserve the reference watercolor illustration, fur markings, spectacles, costume, feline anatomy and warm palette. Keep furniture, food, table and background still. Compact rounded furry paws, no human fingers. No lip movement, no dialogue, no text or graphics, silent.",
+      "clip": "scene4.mp4",
+      "scale": 1.07
+    },
+    {
+      "id": 5,
+      "file": "frame5.png",
+      "character": "boris",
+      "story_role": "resolution",
+      "location": "director_office",
+      "shot_size": "medium",
+      "camera_angle": "frontal",
+      "camera_height": "desk_level",
+      "pose": "standing_by_printer",
+      "action": "holding_issued_invoice",
+      "emotion": "dry_satisfaction",
+      "frames": 225,
+      "headline": "СЧЁТ НАШЁЛ АДРЕСАТА",
+      "narration": "Счёт выставили и отправили. Платёж пришёл за минуту. Счёт ждали три дня.",
+      "motion": [
+        "lift_invoice",
+        "nod"
+      ],
+      "references": [
+        {
+          "role": "identity",
+          "path": "Борис читает утреннюю газету-1.png"
+        },
+        {
+          "role": "style",
+          "path": ".local/coremind-test/boris-v2.jpg"
+        }
+      ],
+      "intentional_repeat": false,
+      "repeat_reason": "",
+      "video_prompt": "In first two seconds Boris raises the invoice with both paws together a short distance towards chest height. Keep the whole sheet below his chin, facing viewer. Hold it steady while he gives one clear satisfied downward nod and lifts his head again around second four. Hold this pleased pose to the end. Three short furry toe tips visible on each edge. One continuous shot, locked tripod, no zoom, no cuts. Preserve the reference watercolor illustration, fur markings, spectacles, costume, feline anatomy and warm palette. Keep furniture, food, table and background still. Compact rounded furry paws, no human fingers. No lip movement, no dialogue, no text or graphics, silent.",
+      "clip": "scene5.mp4",
+      "scale": 1.06,
+      "stamp_text": "ОПЛАЧЕНО"
+    }
+  ],
+  "motion_profile": "story"
+}

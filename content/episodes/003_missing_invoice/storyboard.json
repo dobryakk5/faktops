@@ -1,0 +1,160 @@
+{
+  "episode_id": "003_missing_invoice",
+  "status": "draft",
+  "fps": 30,
+  "scenes": [
+    {
+      "id": 1,
+      "file": "frame1.png",
+      "character": "boris",
+      "story_role": "hook",
+      "location": "director_office",
+      "shot_size": "close",
+      "camera_angle": "three_quarter",
+      "camera_height": "eye_level",
+      "pose": "seated_phone_low",
+      "action": "reading_invoice_request",
+      "emotion": "quiet_satisfaction",
+      "frames": 120,
+      "headline": "КЛИЕНТ САМ ПОПРОСИЛ СЧЁТ",
+      "narration": "Клиент сам попросил счёт. Борис уже ждал оплату.",
+      "motion": [
+        "blink",
+        "steam"
+      ],
+      "references": [
+        {
+          "role": "identity",
+          "path": "Борис читает утреннюю газету-1.png"
+        },
+        {
+          "role": "style",
+          "path": ".local/coremind-test/boris-v2.jpg"
+        }
+      ],
+      "intentional_repeat": false,
+      "repeat_reason": ""
+    },
+    {
+      "id": 2,
+      "file": "frame2.png",
+      "character": "ginger_manager",
+      "story_role": "irony",
+      "location": "sales_office",
+      "shot_size": "medium",
+      "camera_angle": "side",
+      "camera_height": "desk_level",
+      "pose": "reclined_paw_on_mouse",
+      "action": "closing_invoice_task",
+      "emotion": "confidence",
+      "frames": 150,
+      "headline": "СЕГОДНЯ ВЫСТАВИМ",
+      "narration": "«Сегодня выставим», — пообещал менеджер. И закрыл задачу.",
+      "motion": [
+        "mouse_button"
+      ],
+      "references": [
+        {
+          "role": "identity",
+          "path": ".local/episode-02/frame2.png"
+        },
+        {
+          "role": "style",
+          "path": ".local/coremind-test/boris-v2.jpg"
+        }
+      ],
+      "intentional_repeat": false,
+      "repeat_reason": ""
+    },
+    {
+      "id": 3,
+      "file": "frame3.png",
+      "character": "arkady",
+      "story_role": "comparison",
+      "location": "arkady_office",
+      "shot_size": "medium",
+      "camera_angle": "over_shoulder",
+      "camera_height": "eye_level",
+      "pose": "seated_with_summary_on_desk",
+      "action": "showing_invoice_evidence",
+      "emotion": "calm",
+      "frames": 180,
+      "headline": "ГДЕ СЧЁТ?",
+      "narration": "У Аркадия ФактОпс сверял такие обещания с реестром счетов.",
+      "motion": [],
+      "references": [
+        {
+          "role": "identity",
+          "path": "Аркадий читает FaktOps.png"
+        },
+        {
+          "role": "style",
+          "path": ".local/coremind-test/boris-v2.jpg"
+        }
+      ],
+      "intentional_repeat": false,
+      "repeat_reason": ""
+    },
+    {
+      "id": 4,
+      "file": "frame4.png",
+      "character": "boris",
+      "story_role": "verification",
+      "location": "director_office",
+      "shot_size": "close",
+      "camera_angle": "over_shoulder",
+      "camera_height": "high",
+      "pose": "leaning_over_open_register",
+      "action": "checking_invoice_register",
+      "emotion": "disbelief",
+      "frames": 180,
+      "headline": "ЗАДАЧА ЗАКРЫТА",
+      "narration": "Борис проверил свою сделку. Задача закрыта. Счёта нет.",
+      "motion": [],
+      "references": [
+        {
+          "role": "identity",
+          "path": "Борис читает утреннюю газету-1.png"
+        },
+        {
+          "role": "style",
+          "path": ".local/coremind-test/boris-v2.jpg"
+        }
+      ],
+      "intentional_repeat": false,
+      "repeat_reason": "",
+      "stamp_text": "СЧЁТ НЕ ВЫСТАВЛЕН"
+    },
+    {
+      "id": 5,
+      "file": "frame5.png",
+      "character": "boris",
+      "story_role": "resolution",
+      "location": "director_office",
+      "shot_size": "medium",
+      "camera_angle": "frontal",
+      "camera_height": "desk_level",
+      "pose": "standing_by_printer",
+      "action": "holding_issued_invoice",
+      "emotion": "dry_satisfaction",
+      "frames": 225,
+      "headline": "СЧЁТ НАШЁЛ АДРЕСАТА",
+      "narration": "Счёт выставили и отправили. Платёж пришёл за минуту. Счёт ждали три дня.",
+      "motion": [
+        "steam"
+      ],
+      "references": [
+        {
+          "role": "identity",
+          "path": "Борис читает утреннюю газету-1.png"
+        },
+        {
+          "role": "style",
+          "path": ".local/coremind-test/boris-v2.jpg"
+        }
+      ],
+      "intentional_repeat": false,
+      "repeat_reason": ""
+    }
+  ]
+}

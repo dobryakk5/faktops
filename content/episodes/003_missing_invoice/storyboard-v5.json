@@ -1,0 +1,263 @@
+{
+  "episode_id": "003_missing_invoice",
+  "status": "draft",
+  "fps": 30,
+  "scenes": [
+    {
+      "id": 1,
+      "file": "frame1.png",
+      "character": "boris",
+      "story_role": "hook",
+      "location": "director_office",
+      "shot_size": "close",
+      "camera_angle": "three_quarter",
+      "camera_height": "eye_level",
+      "pose": "seated_phone_low",
+      "action": "reading_invoice_request",
+      "emotion": "quiet_satisfaction",
+      "frames": 120,
+      "headline": "КЛИЕНТ САМ ПОПРОСИЛ СЧЁТ",
+      "narration": "Клиент сам попросил счёт. Борис уже ждал оплату.",
+      "motion": [
+        "read_phone",
+        "raise_brows_and_squint"
+      ],
+      "references": [
+        {
+          "role": "identity",
+          "path": "Борис читает утреннюю газету-1.png"
+        },
+        {
+          "role": "style",
+          "path": ".local/coremind-test/boris-v2.jpg"
+        }
+      ],
+      "intentional_repeat": false,
+      "repeat_reason": "",
+      "video_prompt": "Boris lowers his gaze to read his smartphone, eyebrows lift visibly with pleasant surprise, then he raises his chin a little and narrows his eyes with satisfied confidence. Keep both paws holding the phone. One continuous shot, locked tripod, no zoom, no cuts. Preserve the reference watercolor illustration, fur markings, spectacles, costume, feline anatomy and warm palette. Keep furniture, food, table and background still. Compact rounded furry paws, no human fingers. No lip movement, no dialogue, no text or graphics, silent.",
+      "clip": "scene1.mp4",
+      "scale": 1.09,
+      "stamp_text": "Выставьте счёт, пожалуйста",
+      "reaction_prompt": "His only action is smiling with his eyes while reading the mobile phone in both paws. Eyes glance down briefly. A subtle eyebrow lift, then cheeks push up into a warm pleased SMILE with BOTH EYES CLOSED in satisfaction from second two through the end. He tilts chin up slightly and holds the happy eyes-closed expression. Lips sealed. Keep his paws in their starting pose holding the phone. Keep every object perfectly still. No new objects. One continuous shot, locked tripod, fixed background, no camera motion or zoom. Preserve the reference watercolor, feline anatomy and costume, no talking or text. Silent.",
+      "surface": "boris_desk",
+      "refreshments": true
+    },
+    {
+      "id": 2,
+      "file": "frame2.png",
+      "character": "ginger_manager",
+      "story_role": "irony",
+      "location": "sales_office",
+      "shot_size": "medium",
+      "camera_angle": "side",
+      "camera_height": "desk_level",
+      "pose": "reclined_paw_on_mouse",
+      "action": "closing_invoice_task",
+      "emotion": "confidence",
+      "frames": 150,
+      "headline": "СЕГОДНЯ ВЫСТАВИМ",
+      "narration": "«Сегодня выставим», — пообещал менеджер. И закрыл задачу.",
+      "motion": [
+        "click_mouse",
+        "lean_back"
+      ],
+      "references": [
+        {
+          "role": "identity",
+          "path": ".local/episode-02/frame2.png"
+        },
+        {
+          "role": "style",
+          "path": ".local/coremind-test/boris-v2.jpg"
+        }
+      ],
+      "intentional_repeat": false,
+      "repeat_reason": "",
+      "video_prompt": "The ginger manager leans slightly forward, distinctly presses and releases the computer mouse once with his furry paw by the monitor, then visibly leans back in his chair and tips his chin up with a smug closed-mouth smile. Complete by second 4.5. One continuous shot, locked tripod, no zoom, no cuts. Preserve the reference watercolor illustration, fur markings, spectacles, costume, feline anatomy and warm palette. Keep furniture, food, table and background still. Compact rounded furry paws, no human fingers. No lip movement, no dialogue, no text or graphics, silent. Clean office, no food, cups, dishes or steam on work surfaces. Light intact wallpaper.",
+      "clip": "scene2.mp4",
+      "scale": 1.06,
+      "stamp_text": "✓ ЗАДАЧА ЗАКРЫТА",
+      "image_prompt": "Edit only the background and table of this exact image. Remove all food, dishes, cups, drinks, saucers, steam and utensils. Replace their entire area with clean matching bare wood continuing the same grain. Preserve placement, framing, all furnishings, light, perspective, characters, papers, anatomy, textures and colors exactly. No new objects or text. Remove the cheese sandwiches, plate and mug with coaster. Keep the computer, mouse and checklist.",
+      "surface": "manager_desk",
+      "refreshments": false
+    },
+    {
+      "id": 3,
+      "file": "frame3.png",
+      "character": "arkady",
+      "story_role": "comparison",
+      "location": "arkady_office",
+      "shot_size": "medium",
+      "camera_angle": "over_shoulder",
+      "camera_height": "eye_level",
+      "pose": "seated_with_summary_on_desk",
+      "action": "showing_invoice_evidence",
+      "emotion": "calm",
+      "frames": 180,
+      "headline": "ГДЕ СЧЁТ?",
+      "narration": "У Аркадия ФактОпс сверял такие обещания с реестром счетов.",
+      "motion": [
+        "point_at_summary",
+        "look_at_colleague"
+      ],
+      "references": [
+        {
+          "role": "identity",
+          "path": "Аркадий читает FaktOps.png"
+        },
+        {
+          "role": "style",
+          "path": ".local/coremind-test/boris-v2.jpg"
+        }
+      ],
+      "intentional_repeat": false,
+      "repeat_reason": "",
+      "video_prompt": "The black cat slides his dark paw a short distance across the report on the table to indicate a printed row, keeping it in contact with the sheet. His gaze moves from the paper to his colleague on the left with a distinct turn of his head. All gestures within the first three seconds, then hold. His mouth stays shut continuously. Keep paw DOWN on paper all the time, no raised paws. Cup is cold. No steam. One continuous shot, locked tripod, fixed background, no camera motion or zoom. Preserve the reference watercolor, feline anatomy and costume, no talking or text. Silent. Clean office, no food, cups, dishes or steam on work surfaces. Light intact wallpaper.",
+      "clip": "scene3.mp4",
+      "scale": 1.05,
+      "report": {
+        "from": 69,
+        "title": "СВЕРКА ПО СДЕЛКЕ",
+        "mode": "statuses",
+        "rows": [
+          [
+            "Разговор",
+            "Счёт обещан"
+          ],
+          [
+            "Реестр",
+            "Счёта нет"
+          ],
+          [
+            "Есть",
+            "расхождение"
+          ]
+        ],
+        "stamp": "НУЖНА ПРОВЕРКА"
+      },
+      "image_prompt": "Edit only the background and table of this exact image. Remove all food, dishes, cups, drinks, saucers, steam and utensils. Replace their entire area with clean matching bare wood continuing the same grain. Preserve placement, framing, all furnishings, light, perspective, characters, papers, anatomy, textures and colors exactly. No new objects or text. Remove lemon tart with saucer, coffee and saucer. Keep the report and pen holder.",
+      "surface": "arkady_desk",
+      "refreshments": false
+    },
+    {
+      "id": 4,
+      "file": "frame4.png",
+      "character": "boris",
+      "story_role": "verification",
+      "location": "director_office",
+      "shot_size": "close",
+      "camera_angle": "over_shoulder",
+      "camera_height": "high",
+      "pose": "leaning_over_open_register",
+      "action": "checking_invoice_register",
+      "emotion": "disbelief",
+      "frames": 180,
+      "headline": "ЗАДАЧА ЗАКРЫТА",
+      "narration": "Борис проверил свою сделку. Задача закрыта. Счёта нет.",
+      "motion": [
+        "trace_row",
+        "look_up_surprised"
+      ],
+      "references": [
+        {
+          "role": "identity",
+          "path": "Борис читает утреннюю газету-1.png"
+        },
+        {
+          "role": "style",
+          "path": ".local/coremind-test/boris-v2.jpg"
+        }
+      ],
+      "intentional_repeat": false,
+      "repeat_reason": "",
+      "stamp_text": "СЧЁТ НЕ ВЫСТАВЛЕН",
+      "video_prompt": "Boris looks down, slides the foreground paw from the loose sheet onto the open ledger and traces a row across its right page. He stops, raises his head sharply with wide astonished eyes and holds the surprised look. Ledger stays open, no page turn. One continuous shot, locked tripod, no zoom, no cuts. Preserve the reference watercolor illustration, fur markings, spectacles, costume, feline anatomy and warm palette. Keep furniture, food, table and background still. Compact rounded furry paws, no human fingers. No lip movement, no dialogue, no text or graphics, silent.",
+      "clip": "scene4.mp4",
+      "scale": 1.07,
+      "surface": "boris_desk",
+      "refreshments": true
+    },
+    {
+      "id": 5,
+      "file": "frame5.png",
+      "character": "boris",
+      "story_role": "resolution",
+      "location": "director_office",
+      "shot_size": "medium",
+      "camera_angle": "frontal",
+      "camera_height": "desk_level",
+      "pose": "standing_by_printer",
+      "action": "holding_issued_invoice",
+      "emotion": "dry_satisfaction",
+      "frames": 141,
+      "headline": "СЧЁТ ОТПРАВЛЕН",
+      "narration": "Счёт выставили и отправили. Платёж пришёл за минуту.",
+      "motion": [
+        "lift_invoice",
+        "nod"
+      ],
+      "references": [
+        {
+          "role": "identity",
+          "path": "Борис читает утреннюю газету-1.png"
+        },
+        {
+          "role": "style",
+          "path": ".local/coremind-test/boris-v2.jpg"
+        }
+      ],
+      "intentional_repeat": false,
+      "repeat_reason": "",
+      "video_prompt": "Boris the silver cat lifts the invoice slightly with both furry paws, proudly holds it still, briefly nods with a contented closed-mouth smile, then stays still. At 3 seconds return to the exact original sheet position and hold steady. Always exactly three short furry toe tips visible per paw. No talking. Preserve sheet, suit and glasses. Keep printer table empty apart from printer. Perfectly fixed camera, no zoom, stationary cream striped wallpaper and furniture, no text, silent.",
+      "clip": "scene5.mp4",
+      "scale": 1.06,
+      "stamp_text": "ОПЛАЧЕНО",
+      "image_prompt": "Edit only the background and table of this exact image. Remove all food, dishes, cups, drinks, saucers, steam and utensils. Replace their entire area with clean matching bare wood continuing the same grain. Preserve placement, framing, all furnishings, light, perspective, characters, papers, anatomy, textures and colors exactly. No new objects or text. Remove the salad plate, fork and tea from the printer table. Keep the printer. Completely redecorate all old cracked wall surfaces with pristine pale ivory wallpaper with a delicate regular narrow vertical cream stripe pattern, freshly renovated. No plaster damage, stains, cracks, peeling or patches anywhere. Keep the warm sunlight and trim.",
+      "surface": "printer_stand",
+      "refreshments": false
+    },
+    {
+      "id": 6,
+      "file": "frame6.png",
+      "character": "boris",
+      "story_role": "payoff",
+      "location": "director_office",
+      "shot_size": "medium_close",
+      "camera_angle": "three_quarter",
+      "camera_height": "eye_level",
+      "pose": "seated_relaxed",
+      "action": "admire_fish",
+      "emotion": "bliss",
+      "frames": 84,
+      "headline": "УЖИН ПО СЧЁТУ",
+      "narration": "Счёт ждали три дня.",
+      "motion": [
+        "look_at_fish",
+        "smile_eyes_closed"
+      ],
+      "references": [
+        {
+          "role": "identity",
+          "path": ".local/episode-03/v1/frame5.png"
+        },
+        {
+          "role": "style",
+          "path": ".local/episode-01-archive/boris-paid.png"
+        }
+      ],
+      "intentional_repeat": false,
+      "repeat_reason": "",
+      "video_prompt": "Boris, the happy silver tabby director, visibly dips his nose down toward the delicious roast trout to breathe in its aroma, then lifts his chin and leans back with his eyes squeezed shut and round fluffy cheeks pushed up in a beaming, blissful closed-mouth smile. Do the whole action during the first 2.4 seconds, then hold his happy smile. Keep both furry paws folded together and still. The cooked fish, plate, coins and entire desk stay completely still. No speech or lip movements. Silent. Fixed tripod, no zoom, no cuts. Preserve facial proportions, paws, costume, glasses, surroundings and painted style exactly. No text.",
+      "clip": "scene6.mp4",
+      "scale": 1.0,
+      "image_prompt": "Create ONE new vertical 9:16 illustrated film still. Same adult Boris as image 1, use image 2 to match his unmistakably contented smile, huge fluffy cheeks, low oval wire glasses and rotund proportions. Preserve silver tabby markings, amber eyes, pink nose, charcoal suit, burgundy dotted tie. Low smiling eyelids, eyes still slightly open. Curled smile and raised cheeks should read clearly. Natural compact furry paws. Rich hand painted vintage editorial watercolor, warm peach window light, subtle hatch marks, tactile fur. Leave top fifth as background, center his face near 40 percent height. Keep reward and face clear of lower quarter. No text, numbers, graphics or watermark, no printer or sheets of paper. Same office in warm peach evening light, seated in his leather chair, paws together under chin, gazing in delight DOWN at his reward: a magnificent whole golden roasted trout with head and tail, lemon slices and dill on an oval white platter directly before him. Fish is the main foreground subject, side view. Place fish horizontally at 59 to 65 percent image height just below paws. Small neat stacks of gold coins and his familiar cup of tea near bottom edge. No loose bills.",
+      "surface": "boris_desk",
+      "refreshments": true
+    }
+  ],
+  "motion_profile": "story",
+  "ending": {
+    "reward": "Форель на блюде после оплаты счёта",
+    "reaction": "Борис вдыхает аромат рыбы и блаженно щурится"
+  }
+}

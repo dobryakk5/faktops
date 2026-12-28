@@ -146,6 +146,189 @@
         }
       ],
       "final_joke": "Пропавшие клиенты найдены. Всё это время они находились на другом конце телефонной линии."
+    },
+    {
+      "episode_id": "002_missing_email",
+      "status": "draft",
+      "title": "Письмо, которого не было",
+      "theme": "Контроль отправки коммерческих предложений",
+      "storyboard": "002_missing_email/storyboard.json",
+      "scenes": [
+        {
+          "character": "boris",
+          "story_role": "hook",
+          "location": "director_office",
+          "shot_size": "medium",
+          "camera_angle": "profile",
+          "camera_height": "eye_level",
+          "pose": "phone_in_paw",
+          "action": "reading_bad_news",
+          "emotion": "shock",
+          "id": 1,
+          "file": "frame1.png",
+          "frames": 90,
+          "headline": "ПИСЬМО, КОТОРОГО НЕ БЫЛО",
+          "narration": "У Бориса сорвалась крупная сделка.",
+          "motion": [
+            "reaction"
+          ],
+          "references": [
+            {
+              "role": "identity",
+              "path": ".local/episode-01-archive/frame5.png"
+            }
+          ],
+          "intentional_repeat": false,
+          "repeat_reason": ""
+        },
+        {
+          "character": "ginger_manager",
+          "story_role": "setup",
+          "location": "sales_office",
+          "shot_size": "medium",
+          "camera_angle": "three_quarter",
+          "camera_height": "slightly_above",
+          "pose": "leaning_forward",
+          "action": "clicking_status",
+          "emotion": "confidence",
+          "id": 2,
+          "file": "frame2.png",
+          "frames": 150,
+          "headline": "КП ОТПРАВЛЕНО",
+          "narration": "Коммерческое предложение отправили. По крайней мере, в CRM.",
+          "motion": [
+            "reaction"
+          ],
+          "references": [
+            {
+              "role": "identity",
+              "path": ".local/episode-01-archive/frame2.png"
+            }
+          ],
+          "intentional_repeat": false,
+          "repeat_reason": ""
+        },
+        {
+          "character": "client",
+          "story_role": "irony",
+          "location": "client_office",
+          "shot_size": "wide",
+          "camera_angle": "side",
+          "camera_height": "eye_level",
+          "pose": "chin_on_paw",
+          "action": "waiting",
+          "emotion": "boredom",
+          "id": 3,
+          "file": "frame3.png",
+          "frames": 81,
+          "headline": "ВХОДЯЩИЕ • 0",
+          "narration": "Клиент об этом не знал.",
+          "motion": [
+            "reaction"
+          ],
+          "references": [
+            {
+              "role": "style",
+              "path": ".local/episode-01-archive/frame2.png"
+            },
+            {
+              "role": "identity",
+              "path": ".local/episode-02/frame3.png"
+            }
+          ],
+          "intentional_repeat": false,
+          "repeat_reason": ""
+        },
+        {
+          "character": "arkady",
+          "story_role": "comparison",
+          "location": "arkady_office",
+          "shot_size": "medium",
+          "camera_angle": "three_quarter",
+          "camera_height": "slightly_above",
+          "pose": "seated_broadsheet",
+          "action": "reading_summary",
+          "emotion": "calm",
+          "id": 4,
+          "file": "frame4.png",
+          "frames": 210,
+          "headline": "ПРОВЕРКА ПОЧТЫ",
+          "narration": "А у Аркадия ФактОпс сам сверял статусы в CRM с отправленными письмами.",
+          "motion": [
+            "reaction"
+          ],
+          "references": [
+            {
+              "role": "identity",
+              "path": ".local/episode-01-archive/frame3.png"
+            }
+          ],
+          "intentional_repeat": true,
+          "repeat_reason": "Повторяющийся мотив газетной проверки из выпуска 001"
+        },
+        {
+          "character": "boris",
+          "story_role": "decision",
+          "location": "director_office",
+          "shot_size": "close",
+          "camera_angle": "frontal",
+          "camera_height": "eye_level",
+          "pose": "seated_report",
+          "action": "reading_report",
+          "emotion": "surprise",
+          "id": 5,
+          "file": "frame5.png",
+          "frames": 90,
+          "headline": "А ЧТО У НАС?",
+          "narration": "Борис решил проверить и у себя.",
+          "motion": [
+            "reaction"
+          ],
+          "references": [
+            {
+              "role": "identity",
+              "path": ".local/episode-01-archive/frame1.png"
+            }
+          ],
+          "intentional_repeat": true,
+          "repeat_reason": "Повторяющийся мотив газетной проверки из выпуска 001"
+        },
+        {
+          "character": "ginger_manager",
+          "story_role": "resolution",
+          "location": "sales_office",
+          "shot_size": "close",
+          "camera_angle": "frontal",
+          "camera_height": "screen_level",
+          "pose": "paws_on_cheeks",
+          "action": "discovering_drafts",
+          "emotion": "disbelief",
+          "id": 6,
+          "file": "frame6.png",
+          "frames": 180,
+          "headline": "ПИСЬМО НАШЛОСЬ",
+          "narration": "Предложение нашлось. Оно было в черновиках. Вместе с ещё двенадцатью.",
+          "motion": [
+            "reaction"
+          ],
+          "references": [
+            {
+              "role": "identity",
+              "path": ".local/episode-01-archive/frame2.png"
+            }
+          ],
+          "intentional_repeat": false,
+          "repeat_reason": ""
+        }
+      ]
+    },
+    {
+      "episode_id": "003_missing_invoice",
+      "status": "draft",
+      "title": "Клиент попросил счёт. И тишина",
+      "theme": "Сверка обещания выставить счёт с реестром счетов",
+      "storyboard": "003_missing_invoice/storyboard-v5.json",
+      "approved_ending": "Ужин по счёту · жареная форель"
     }
   ]
 }

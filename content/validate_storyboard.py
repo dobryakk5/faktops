@@ -6,6 +6,7 @@ from pathlib import Path
 FIELDS = ('location', 'shot_size', 'camera_angle', 'camera_height', 'pose', 'action')
 REQUIRED = ('character', 'story_role', 'file', 'emotion', *FIELDS)
 ROLES = {'identity', 'style', 'composition'}
+BACKGROUND_MOTION = {'steam', 'blink', 'blinking', 'clouds', 'пар', 'моргание'}
 
 def normalized(value):
     return ' '.join(value.casefold().split())
@@ -25,6 +26,16 @@ def validate(data, history=None, assets_root=None):
     scenes = data.get('scenes')
     if not isinstance(scenes, list) or not scenes:
         return errors + ['Требуется непустой массив scenes'], warnings
+    if 'ending' in data:
+        ending = data['ending']
+        if not isinstance(ending, dict) or not all(
+                isinstance(ending.get(key), str) and ending[key].strip()
+                for key in ('reward', 'reaction')):
+            errors.append('Финал: заполните предмет радости и реакцию Бориса в ending')
+        if isinstance(scenes[-1], dict) and scenes[-1].get('character') != 'boris':
+            errors.append('Финал: последний сюжетный план должен показывать Бориса')
+    elif data.get('motion_profile') == 'story':
+        warnings.append('Для нового выпуска укажите в ending, чему и как радуется Борис')
     valid = []
     ids, files = set(), set()
     for pos, scene in enumerate(scenes, 1):
@@ -50,9 +61,22 @@ def validate(data, history=None, assets_root=None):
             errors.append(f'{prefix}: intentional_repeat должно быть boolean')
         if scene.get('intentional_repeat') and not deliberate(scene):
             errors.append(f'{prefix}: объяснить намеренный повтор в repeat_reason')
+        if 'surface' in scene or 'refreshments' in scene:
+            surface = scene.get('surface')
+            if not isinstance(surface, str) or not surface.strip() or type(scene.get('refreshments')) is not bool:
+                errors.append(f'{prefix}: укажите surface и логическое значение refreshments')
+            elif scene['refreshments'] and surface != 'boris_desk':
+                errors.append(f'{prefix}: еда и посуда допустимы только на личном столе Бориса')
         motion = scene.get('motion')
         if not isinstance(motion, list) or not all(isinstance(x, str) and x.strip() for x in motion):
             errors.append(f'{prefix}: motion должен быть массивом названий движений')
+        elif data.get('motion_profile') == 'story':
+            if scene.get('character') != 'none':
+                if not any(normalized(item) not in BACKGROUND_MOTION for item in motion):
+                    errors.append(f'{prefix}: в motion нужно сюжетное действие героя')
+                prompt = scene.get('video_prompt')
+                if not isinstance(prompt, str) or not prompt.strip():
+                    errors.append(f'{prefix}: опишите действие и реакцию в video_prompt')
         elif len(motion) > 2:
             errors.append(f'{prefix}: более двух локальных движений')
         refs = scene.get('references')

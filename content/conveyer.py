@@ -9,7 +9,6 @@ import random
 import shutil
 import subprocess
 import time
-import uuid
 import wave
 from fractions import Fraction
 from pathlib import Path
@@ -18,12 +17,13 @@ from tempfile import TemporaryDirectory
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 if __package__:
+    from .budget import Budget
     from .validate_storyboard import validate
 else:
+    from budget import Budget
     from validate_storyboard import validate
 
 API_BASE = "https://bettertoken.ai/v1"
-API_KEY = os.environ.get("BETTERTOKEN_API_KEY", "")
 
 FPS = 30
 WIDTH, HEIGHT = 1080, 1920
@@ -45,21 +45,29 @@ def image_to_data_uri(path: str) -> str:
     return f"data:{mime};base64,{b64}"
 
 
-def generate_video_bettertoken(image_path: str, cfg: dict) -> str:
+def bettertoken_key():
+    key = os.getenv("BETTERTOKEN_API_KEY", "").strip()
+    if not key:
+        from dotenv import dotenv_values
+
+        config = dotenv_values(Path(__file__).with_name(".env"), encoding="utf-8-sig")
+        key = (config.get("BETTERTOKEN_API_KEY") or config.get("bettertoken") or "").strip()
+    if not key:
+        raise RuntimeError("Задайте BETTERTOKEN_API_KEY в окружении или bettertoken в content/.env")
+    return key
+
+
+def generate_video_bettertoken(image_path: str, cfg: dict, budget: Budget) -> str:
     out_file = Path(cfg["out"])
     if out_file.exists():
         print(f"[CACHE] Использую уже скачанный файл: {out_file}")
         return str(out_file)
 
-    if not API_KEY:
-        raise RuntimeError("Не задан BETTERTOKEN_API_KEY в переменных окружения!")
-
     import requests
 
     headers = {
-        "Authorization": f"Bearer {API_KEY}",
+        "Authorization": f"Bearer {bettertoken_key()}",
         "Content-Type": "application/json",
-        "Idempotency-Key": str(uuid.uuid4()),
     }
 
     model = cfg["model"]
@@ -78,23 +86,29 @@ def generate_video_bettertoken(image_path: str, cfg: dict) -> str:
 
     # У kling-v3 режим задаётся через provider_options, у остальных через output.resolution
     if model == "kling-v3":
+        # Kling derives the aspect ratio from the supplied first frame.
+        payload["output"].pop("aspect_ratio")
+        payload["media"] = [{
+            "id": "first", "type": "image", "role": "first_frame",
+            "source": payload.pop("image_url"),
+        }]
         payload["provider_options"] = {"kling": {"mode": "std"}}
     else:
         payload["output"]["resolution"] = "720p"
 
-    print(f"[API] Отправляю {image_path} в {model}...")
-    resp = requests.post(f"{API_BASE}/videos", headers=headers, json=payload, timeout=60)
-    resp.raise_for_status()
-    task = resp.json()
-    task_id = task["id"]
-    print(f"[API] Задача создана: {task_id}")
+    def post(path, extra):
+        resp = requests.post(API_BASE + path, headers={**headers, **extra}, json=payload, timeout=120)
+        resp.raise_for_status()
+        return resp.json()
 
+    task_id = budget.submit(payload, post)
     # Опрос статуса (до 360 попыток с паузой 5 сек по документации BetterToken)
     for _ in range(360):
         time.sleep(5)
         st_resp = requests.get(f"{API_BASE}/videos/{task_id}", headers=headers, timeout=30)
         st_resp.raise_for_status()
         st_data = st_resp.json()
+        budget.settle(task_id, st_data.get("billing"))
         status = st_data.get("status")
         if status == "completed":
             print(f"[API] Задача {task_id} завершена. Скачиваю MP4...")
@@ -105,6 +119,8 @@ def generate_video_bettertoken(image_path: str, cfg: dict) -> str:
                 with download.open("wb") as f:
                     for chunk in dl.iter_content(chunk_size=65536):
                         f.write(chunk)
+                if not any(t["codec_type"] == "video" for t in probe(download)["streams"]):
+                    raise RuntimeError("В ответе BetterToken нет видео")
                 download.replace(out_file)
             return str(out_file)
         if status in ("failed", "canceled"):
@@ -232,13 +248,13 @@ def write_paper_motion(directory, frames, effect):
     return x, y
 
 
-def scene_source(scene, assets, allow_bettertoken):
+def scene_source(scene, assets, allow_bettertoken, budget):
     src = assets / scene["file"]
     if allow_bettertoken and "ai_video" in scene:
         cfg = scene["ai_video"]
         output = assets / cfg["out"]
         output.parent.mkdir(parents=True, exist_ok=True)
-        src = Path(generate_video_bettertoken(str(src), {**cfg, "out": str(output)}))
+        src = Path(generate_video_bettertoken(str(src), {**cfg, "out": str(output)}, budget))
 
     return src
 
@@ -439,8 +455,9 @@ def scene_frames(scene):
 
 
 def render(manifest, assets, output, allow_bettertoken=False, fetch_sfx=False, *,
-           check_only=False, voice_window=None, without_narration=False):
+           check_only=False, voice_window=None, without_narration=False, budget_rub=0):
     assets = assets.resolve()
+    budget = Budget(assets, budget_rub)
     output = output.absolute()
     scenes = manifest["scenes"]
     if not scenes:
@@ -519,7 +536,7 @@ def render(manifest, assets, output, allow_bettertoken=False, fetch_sfx=False, *
             return
         clips = []
         for index, scene in enumerate(scenes):
-            src = scene_source(scene, assets, allow_bettertoken)
+            src = scene_source(scene, assets, allow_bettertoken, budget)
             clips.append(scene_clip(index, scene, src, build, positions[index]))
         concat = build / "concat.txt"
         concat.write_text("".join(f"file '{clip.name}'\n" for clip in clips), encoding="utf-8")
@@ -583,6 +600,7 @@ def main(argv=None):
     narration.add_argument("--voiceover", type=Path, help="запись голоса для выбранной сцены или выпуска")
     narration.add_argument("--without-narration", action="store_true", help="собрать просмотр со звуковыми эффектами до записи диктора")
     parser.add_argument("--fetch-sfx", action="store_true", help="скачать недостающие CC0 MP3 из Freesound")
+    parser.add_argument("--budget-rub", default="0")
     parser.add_argument("--allow-bettertoken", action="store_true", help="разрешить генерацию сцен с ai_video")
     args = parser.parse_args(argv)
     try:
@@ -638,7 +656,7 @@ def main(argv=None):
         if output.resolve() == manifest_path.resolve():
             raise ValueError("Выходной файл совпадает с раскадровкой")
         render(manifest, args.assets, output, args.allow_bettertoken, args.fetch_sfx,
-               check_only=args.check, voice_window=voice_window, without_narration=args.without_narration)
+               check_only=args.check, budget_rub=args.budget_rub, voice_window=voice_window, without_narration=args.without_narration)
     except (OSError, KeyError, ValueError, TypeError, RuntimeError, subprocess.CalledProcessError) as exc:
         parser.exit(1, f"conveyer: {exc}\n")
 

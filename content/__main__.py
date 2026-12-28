@@ -5,6 +5,7 @@ import fcntl
 import json
 import os
 import sqlite3
+import subprocess
 import sys
 from contextlib import closing
 from datetime import date, timedelta
@@ -46,6 +47,8 @@ def parser():
     root = argparse.ArgumentParser(description="Редакционный конвейер FaktOps")
     root.add_argument("--workspace", type=Path, default=Path(os.getenv("CONTENT_WORKSPACE", "content/.local")))
     commands = root.add_subparsers(dest="command", required=True)
+    from .produce import arguments
+    arguments(commands.add_parser("produce", help="смонтировать выпуск по раскадровке и голосу"))
     commands.add_parser("status", help="показать рабочую папку и сохранённые недели")
     proposal = commands.add_parser("propose", help="создать редактируемое предложение через OpenRouter")
     proposal.add_argument("--seed", type=Path, default=DEFAULT_SEED)
@@ -74,6 +77,10 @@ def parser():
 def main(argv=None):
     args = parser().parse_args(argv)
     try:
+        if args.command == "produce":
+            from .produce import run
+            run(args)
+            return 0
         if args.command == "propose":
             if args.output.exists():
                 raise ValueError(f"Файл уже существует: {args.output}")
@@ -129,7 +136,7 @@ def main(argv=None):
                 else:
                     print(report, end="")
                 return 0 if complete else 2
-    except (ValueError, OSError, sqlite3.Error, ProviderError) as exc:
+    except (ValueError, OSError, RuntimeError, subprocess.CalledProcessError, sqlite3.Error, ProviderError) as exc:
         print(f"content: {exc}", file=sys.stderr)
         return 2
 
